@@ -383,3 +383,10 @@ Logg over hvordan KI (Claude Code med BMAD-skills) er brukt i prosjektet. Hver �
 **KI gjorde:** Kartla at alle seks parene var helt like, at arkitektur, research og epics bare fantes i `planning-artifacts/`, og at `DESIGN.md` i roten brukes av koden og Impeccable. Anbefalte `planning-artifacts/` som kilde og `DESIGN.md` bare i roten. Fjernet kopiene og rettet lenkene (0 brutte lenker).
 
 **Jeg bestemte:** `docs/planning-artifacts/` er den ene kilden, og `DESIGN.md` ligger bare i roten. Avvist: `docs/` som kilde, og `DESIGN.md` også i planning-artifacts. Detaljer: [en-kilde-for-brief-prd-ux](../.logs/ali-yousef-abdulla/926-2026-11-27-14-54-56-en-kilde-for-brief-prd-ux.md).
+
+### Retrospektiv for hele v1
+**Ba om:** `bmad-retrospective`. Alle fire epics hadde allerede en retro, så jeg valgte en samlet retro for hele v1.
+
+**KI gjorde:** Lest de fire retroene, `sprint-status.yaml`, 74 øktlogger og `git`/`gh`, og skrevet [epic-v1-retro-2026-11-27.md](implementation-artifacts/epic-v1-retro-2026-11-27.md) med funn (alle med kilde), oppfølging av 18 handlingspunkter (17 er `done`) og atferdssjekk. KI rettet også sitt eget tall: det er 18 stories, ikke 17.
+
+**Jeg bestemte:** verdiktet accepted-with-open-items, og at KI skulle gjøre bokføringen i `issues.md` og skrive prosessregelen om uprøvde premisser i `docs/coaching-plan.md` i samme PR. Detaljer: [retrospektiv-for-hele-v1](../.logs/ali-yousef-abdulla/924-2026-11-27-15-26-25-retrospektiv-for-hele-v1.md).
