@@ -14,7 +14,9 @@ const OWNER = "shared/supabase/client.ts";
 const ALLOWED: Record<string, string[]> = {
   "features/auth/components/login-form.tsx": ["signInWithPassword"],
   "features/auth/components/sign-up-form.tsx": ["signUp"],
-  "features/auth/components/user-menu.tsx": ["signOut"],
+  // «Logg ut» henter tilgangsnøkkelen, logger ut og prøver eventuelt én gang
+  // til med `admin.signOut` (beslutningen 2026-11-29). Se testen under.
+  "features/auth/components/user-menu.tsx": ["getSession", "signOut", "admin"],
 };
 
 const sources = globSync(
@@ -64,4 +66,12 @@ test.each(Object.entries(ALLOWED))(
 test("menyen logger bare ut denne nettleseren", () => {
   const source = read("features/auth/components/user-menu.tsx");
   expect(source).toMatch(/\.signOut\(\s*\{\s*scope:\s*["']local["']\s*\}\s*\)/);
+});
+
+test("menyen bruker admin-API-et bare til å tilbakekalle brukerens egen sesjon", () => {
+  const source = read("features/auth/components/user-menu.tsx");
+  const adminCalls = [...source.matchAll(/\.admin\s*\.\s*(\w+)\(([^)]*)\)/g)].map((m) => [m[1], m[2]]);
+  // Bare signOut med brukerens egen tilgangsnøkkel og scope «local», aldri
+  // andre admin-kall (som krever tjenestenøkkelen og ikke finnes i nettleseren).
+  expect(adminCalls).toEqual([["signOut", 'accessToken, "local"']]);
 });

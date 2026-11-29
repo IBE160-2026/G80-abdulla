@@ -10,6 +10,9 @@ import { createClient } from "@/shared/supabase/client";
 /** Det menyen trenger om den innloggede brukeren. Aldri hele brukerobjektet. */
 export type MenuViewer = { email: string; isModerator: boolean };
 
+/** Ventetid før et nytt forsøk på å tilbakekalle tokenet når «Logg ut» feilet hos Auth. */
+const REVOKE_RETRY_MS = 2_000;
+
 const ITEM =
   "flex min-h-11 w-full cursor-pointer items-center rounded-sm px-3 text-left text-base hover:bg-accent focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary";
 
@@ -42,7 +45,9 @@ function loginHref(pathname: string, search: string, nextParam: string | null) {
  *
  * Topplinja ligger i layouten, som ikke kjenner stien, så `next` bygges her
  * med `usePathname()` og `useSearchParams()`. Komponenten må derfor stå i
- * `<Suspense>`. Nettleserklienten brukes bare til `signOut`.
+ * `<Suspense>`. Nettleserklienten brukes bare til å logge ut: `getSession`
+ * for tilgangsnøkkelen, `signOut` og et eventuelt nytt forsøk med
+ * `admin.signOut`, som også bare tilbakekaller brukerens egen sesjon.
  */
 export function UserMenu({ viewer }: { viewer: MenuViewer | null }) {
   const pathname = usePathname();
@@ -93,9 +98,31 @@ export function UserMenu({ viewer }: { viewer: MenuViewer | null }) {
     closeAndFocusButton();
     // scope "local" logger bare ut denne nettleseren. Lista vises etterpå
     // som for en besøkende.
-    await createClient().auth.signOut({ scope: "local" });
+    const supabase = createClient();
+    // Tilgangsnøkkelen hentes først: signOut fjerner sesjonen i nettleseren før
+    // kallet til Auth, så den finnes ikke lenger hvis kallet feiler.
+    const { data } = await supabase.auth.getSession();
+    const accessToken = data.session?.access_token;
+    const { error } = await supabase.auth.signOut({ scope: "local" });
+    if (error && accessToken) retryRevoke(accessToken);
     router.replace("/");
     router.refresh();
+  }
+
+  /**
+   * Feilet kallet til Auth (nettverk, 5xx), er brukeren logget ut i nettleseren,
+   * men refresh-tokenet er ikke tilbakekalt hos serveren. Da prøver vi én gang
+   * til etter `REVOKE_RETRY_MS`, med samme tilgangsnøkkel (beslutningen
+   * 2026-11-29). Feiler det også, gir vi opp stille: brukeren er uansett logget
+   * ut her, og tokenet utløper. Menyen står i layouten, så forsøket overlever at
+   * siden byttes.
+   */
+  function retryRevoke(accessToken: string) {
+    setTimeout(() => {
+      createClient()
+        .auth.admin.signOut(accessToken, "local")
+        .catch(() => {});
+    }, REVOKE_RETRY_MS);
   }
 
   return (
