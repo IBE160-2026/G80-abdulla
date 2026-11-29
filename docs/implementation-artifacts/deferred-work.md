@@ -73,7 +73,7 @@
 - source_spec: none (reviewet mot `docs/planning-artifacts/epics.md`)
   summary: `app/error.tsx` er bare testet med en håndgitt `retry`, aldri som ekte feilgrense i e2e.
   evidence: Verification gap (verdi lav). Enhetstesten dekker markup og klikk. Å tvinge en serverfeil i e2e (for eksempel med `reset`-prosjektet) er dyrt, så det er utsatt. Next 16.4.5 har `retry` i typene (`error-boundary.d.ts`), så propnavnet er ikke i tvil.
-  status: Delvis løst 2026-11-26. Typetest mot Nexts `ErrorComponent` i `app/error.test.ts`, så propnavnet `retry` ikke kan drive vekk. Den ekte feilgrensen i e2e (en feil i lista via en SQL-fixture i reset-prosjektet) er fortsatt utsatt.
+  status: Delvis løst 2026-11-26. Typetest mot Nexts `ErrorComponent` i `app/error.test.ts`, så propnavnet `retry` ikke kan drive vekk. Den ekte feilgrensen er testet i e2e 2026-11-29: `e2e/reset/feilside.spec.ts` tar fra appen lesetilgangen til `reports_with_counts` (`e2e/fixtures/lista-feiler.sql`), sjekker den norske feilsiden og at «Prøv igjen» henter lista uten ny innlasting når tilgangen er tilbake.
 - source_spec: none (reviewet mot `docs/planning-artifacts/epics.md`)
   summary: Fargen per status i `StatusBadge` (`new`, `in_progress`, `resolved`) er ikke testet.
   evidence: Verification gap (verdi lav). `report-card.test.ts` sjekker bare den skjulte tilstanden og etiketten. Byttes klassene for «Ny» og «Løst», består alle tester. En tabelltest med `renderToStaticMarkup` i stil med `report-card.test.ts` lukker det.
