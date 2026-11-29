@@ -276,6 +276,31 @@ test.describe("store bilder gjøres mindre i nettleseren før de velges", () => 
     expect([metadata.width, metadata.height]).toEqual([40, 20]);
   });
 
+  // Beslutningen 2026-11-29: mens bildet leses og gjøres mindre, står
+  // «Gjør bildet mindre …» under knappen i en live-region. createImageBitmap
+  // holdes igjen i 1,5 s, så teksten rekker å vises.
+  test("mens bildet gjøres mindre, står «Gjør bildet mindre …» i en live-region", async ({ page }) => {
+    await page.addInitScript(() => {
+      const original = window.createImageBitmap.bind(window);
+      window.createImageBitmap = (async (...args: Parameters<typeof createImageBitmap>) => {
+        await new Promise((resolve) => setTimeout(resolve, 1_500));
+        return original(...args);
+      }) as typeof createImageBitmap;
+    });
+    await openForm(page);
+    const status = page.locator("#image-status");
+    await expect(status).toHaveAttribute("role", "status");
+    await expect(status).toHaveText("");
+
+    await pick(page, "stort.jpg", "image/jpeg", await plainJpeg(4000, 3000));
+    await expect(status).toHaveText("Gjør bildet mindre …");
+    await expect(status).toBeVisible();
+
+    await expect(preview(page)).toBeVisible({ timeout: 15_000 });
+    await expect(status).toHaveText("");
+    await expect.poll(() => previewSize(page)).toEqual([2048, 1536]);
+  });
+
   test("4000 × 3000 blir 2048 × 1536", async ({ page }) => {
     await openForm(page);
     await fillReport(page, randomUUID());

@@ -27,6 +27,13 @@ export const IMAGE_MESSAGES = {
 export type ImageProblem = keyof typeof IMAGE_MESSAGES;
 
 /** Teksten under «Legg til bilde» (UX-DR10). */
+/**
+ * Statusteksten mens et bilde leses og gjøres mindre i skjemaet (beslutningen
+ * 2026-11-29). Vises bare når det tar mer enn `IMAGE_RESIZING_DELAY_MS`.
+ */
+export const IMAGE_RESIZING_TEXT = "Gjør bildet mindre …";
+export const IMAGE_RESIZING_DELAY_MS = 300;
+
 export const IMAGE_HINT =
   "Unngå ansikter og bilskilt på bildet. JPEG, PNG eller WebP. Store bilder gjøres mindre før de sendes.";
 
