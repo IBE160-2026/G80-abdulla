@@ -2,7 +2,7 @@
 title: LocalFix Product Brief
 status: final
 created: 2026-09-18
-updated: 2026-10-29
+updated: 2026-11-29
 ---
 
 # Product Brief: LocalFix
@@ -48,8 +48,8 @@ Løsningen retter seg ikke mot kommunen i denne versjonen.
 | Rolle | Kan |
 |---|---|
 | Ikke innlogget | Se lista og detaljene i rapportene |
-| Innlogget bruker | Registrere rapporter og bekrefte andres rapporter, én gang per rapport |
-| Moderator | Alt over, pluss endre status (Ny → Under behandling → Løst) og skjule upassende rapporter |
+| Innlogget bruker | Registrere rapporter, bekrefte andres rapporter (ikke sine egne), én gang per rapport, og finne igjen sine egne under «Mine rapporter» |
+| Moderator | Alt over, pluss endre status ett steg om gangen, fram eller tilbake (Ny ↔ Under behandling ↔ Løst), og skjule upassende rapporter |
 
 Det kreves innlogging for å registrere og bekrefte. Det hindrer at én person bekrefter samme rapport flere ganger.
 
@@ -59,9 +59,9 @@ Det kreves innlogging for å registrere og bekrefte. Det hindrer at én person b
 - Innlogging med to roller: bruker og moderator
 - Registrere en rapport med kort beskrivelse, lokasjon som tekst eller adresse, kategori og valgfritt bilde
 - Se liste over alle rapporter og en detaljside per rapport
-- Markere «jeg har også sett dette» (én bekreftelse per bruker)
-- Statusflyt Ny → Under behandling → Løst, som bare moderator kan endre
-- Filtrering på kategori og status, og sortering etter antall bekreftelser og dato
+- Markere «jeg har også sett dette» på andres rapporter (én bekreftelse per bruker, ikke på egne rapporter)
+- Statusflyt Ny ↔ Under behandling ↔ Løst, ett steg om gangen fram eller tilbake, som bare moderator kan endre
+- Filtrering på kategori og status, «Mine rapporter» for innloggede, og sortering etter antall bekreftelser og dato
 - KI-funksjon som foreslår kategori og lager en kort oppsummering ut fra beskrivelsen
 - Faste kategorier: Søppel, Belysning, Vei og fortau, Skadeverk, Annet [ASSUMPTION]
 - Fallback når KI ikke svarer eller ikke er konfigurert: brukeren velger kategori manuelt, og rapporten lagres uten oppsummering
@@ -96,7 +96,7 @@ Når KI-forslaget bruker en ekte språkmodell, sendes beskrivelsen brukeren skri
 
 Fullstack, responsiv webapp (PWA) bygget med Next.js (React) for frontend og API routes for backend. Supabase brukes til database, innlogging og bildelagring. Én kodebase og mobile-first design som fungerer i nettleseren på desktop, nettbrett og mobil. Mot slutten legges det til et PWA-manifest, slik at appen kan installeres på hjemskjermen.
 
-**Kjørbar uten gruppens nøkler:** Supabase kjøres lokalt med Supabase CLI og Docker, med seed-data og testbilder. KI-funksjonen har en mock-modus som slår seg på automatisk når det ikke finnes noen API-nøkkel. Det velges en språkmodell med gratisnivå. Hemmeligheter ligger i `.env`, og repoet har en `.env.example`. Testdata og planleggingsdokumenter får egne mapper.
+**Kjørbar uten gruppens nøkler:** Supabase kjøres lokalt med Supabase CLI og Docker, med seed-data og testbilder. KI-funksjonen har en mock-modus som slår seg på automatisk når det ikke finnes noen API-nøkkel. Språkmodellen har gratisnivå: Cloudflare Workers AI med `gpt-oss-20b` ble valgt etter SM-5-testen (2026-11-18, se PRD §11). Hemmeligheter ligger i `.env`, og repoet har en `.env.example`. Testdata og planleggingsdokumenter får egne mapper.
 
 Prosjektet er realistisk å bygge alene med KI-assistert utvikling i løpet av ett semester.
 

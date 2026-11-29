@@ -106,6 +106,8 @@ context:
 
 ## Spec Change Log
 
+- 2026-11-29 (ført i etterkant, fra `issues.md`): to avvik fra den frosne teksten ble valgt i gjennomgangen, men aldri ført her. (1) Mock-oppsummeringen deler ikke på «første punktum», men på punktum fulgt av mellomrom eller slutten av teksten, eller på linjeskift (`mock.ts:37`), så «3.5 meter hull» ikke blir «3» (B11b og E10, patch). (2) «Send inn» rett fra beskrivelsen henter ikke forslag, selv om den frosne teksten sier at forslag hentes ved blur: ellers ventet innsendingen på forslaget (E5, verifisert med e2e). Begge er riktig oppførsel og står som de er. KEEP: blur-regelen gjelder når fokus går til noe annet enn «Send inn».
+
 ## Review Triage Log
 
 Gjennomgang 1 (blind-hunter 13 funn, edge-case-hunter 19 og verification-gap 1). Kjørt mot diff fra `baseline_commit`. Kollisjonen mellom «Send inn» og forslaget er verifisert med en midlertidig e2e-test.

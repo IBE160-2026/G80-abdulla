@@ -30,18 +30,18 @@ FixMyStreet, SeeClickFix, FiksGataMi og kommunale «Meld feil»-portaler går fr
 - Brukes mest på mobil, ute, i farten. Også nettbrett og desktop.
 - Registrering: beskrivelse, lokasjon som fritekst (et sted, ikke en privatadresse), kategori og valgfritt bilde. KI foreslår kategori og en kort oppsummering før innsending, og brukeren kan alltid overstyre.
 - Moderatoren gjør alt fra lista og detaljsiden. Det finnes ingen egen administrasjonsside.
-- V1 kjøres bare lokalt med testdata (Docker og lokal Supabase), og KI går i mock-modus når ingen nøkkel er satt.
+- V1 kjøres lokalt med testdata (Docker og lokal Supabase), og KI går i mock-modus når ingen nøkkel er satt. Det finnes også en offentlig demo med de samme testdataene, der registrering av nye kontoer er slått av.
 
 ## Capabilities and Constraints
 
 - Overflater: rapportliste med filter og sortering (forside), detaljside med bekreftelse og moderatorkontroller, skjema for ny rapport med KI-forslag, innlogging og registrering. Ingen profilside.
-- Faste kategorier: Søppel, Belysning, Vei og fortau, Skadeverk og Annet. Status: Ny, Under behandling og Løst, ett steg om gangen og bare av moderator.
+- Faste kategorier: Søppel, Belysning, Vei og fortau, Skadeverk og Annet. Status: Ny, Under behandling og Løst, ett steg om gangen fram eller tilbake og bare av moderator.
 - Filtre: kategori, status og «Mine rapporter» (bare innlogget). Sortering etter nyeste eller flest bekreftelser.
 - En bekreftelse kan ikke angres, og rapportøren kan ikke bekrefte sin egen rapport. Et problem som kommer tilbake etter **Løst**, meldes som en ny rapport.
-- Lengder: beskrivelse opptil 1000 tegn, lokasjon opptil 200 og oppsummering opptil 300. Bilder opptil 5 MB som JPEG, PNG eller WebP.
+- Lengder: beskrivelse opptil 1000 tegn, lokasjon opptil 200 og oppsummering opptil 300. Bilder opptil 5 MB som JPEG, PNG eller WebP. Skjemaet gjør store bilder mindre i nettleseren før de sendes (lengste side høyst 2048 px).
 - Ute av v1: kart, varsler, sanntid, chat, betaling, native apper, kommuneintegrasjon, redigering og sletting av rapporter og sletting av konto.
 - Stack: Next.js 16, React 19, Tailwind 3.4 og shadcn/ui, med Supabase lokalt. PWA-manifest.
-- Uavklart: KI-leverandøren (velges med SM-5-testen i Story 2.5) og hvem moderatoren er i praksis.
+- KI-leverandøren er valgt med SM-5-testen: Cloudflare Workers AI med `gpt-oss-20b` (19 av 20, 2026-11-18). Uavklart: hvem moderatoren er i praksis.
 
 ## Brand Commitments
 
