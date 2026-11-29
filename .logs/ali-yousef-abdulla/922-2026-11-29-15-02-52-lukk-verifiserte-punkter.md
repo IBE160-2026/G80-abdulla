@@ -15,6 +15,7 @@ Prosjekteieren ba meg fullføre de 60 åpne punktene i `issues.md`. Jeg sorterte
 - **CI-historikk:** 38 kjøringer av `npm-test.yml` (32 grønne, 5 røde, 1 avbrutt). De fem røde: menyutoningen i `innlogging.spec.ts` (2026-11-18 og -19, rettet), `document-title` i axe (2026-11-22, rettet), regexen i PR #112 og testhjelperen i PR #116. Ingen skyldtes punktene som ble lukket.
 - **Funn om proxyen:** den ekte `auth-js` gir nettverksfeil, 500 og ugyldig JSON fra JWKS-hentingen som data (`AuthRetryableFetchError`), og `getClaims` kaster ikke. Try/catch i proxyen (PR #119) dekker dermed bare sjeldne kast, slik try/catch i `getViewer` ville gjort. Statusen i `deferred-work.md` er rettet. Om try/catch i proxyen skal stå eller fjernes, er et spørsmål til eieren.
 - `issues.md`: 46 åpne punkter (var 60).
+- PR #128 er opprettet og flettet 2026-11-29 kl. 15:31 med flettecommit `9bc9d44`, etter at Vercel var grønn (`test` hoppes over for `docs/` og `.logs/`). Branchen `chore/lukk-verifiserte-punkter` er slettet lokalt og på GitHub.
 
 ### Åpne punkter
 - Avgjør om try/catch rundt `getClaims()` i `shared/supabase/proxy.ts` skal stå (forsvar mot sjeldne kast) eller fjernes slik try/catch i `getViewer` ble fjernet.
