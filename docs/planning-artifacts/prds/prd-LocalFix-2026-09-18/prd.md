@@ -2,7 +2,7 @@
 title: LocalFix PRD
 status: final
 created: 2026-09-18
-updated: 2026-11-04
+updated: 2026-11-29
 ---
 
 # PRD: LocalFix
@@ -12,6 +12,10 @@ updated: 2026-11-04
 Dette dokumentet er skrevet for prosjektdeltakeren selv, som er PM, designer og utvikler i én person, og for sensor i IBE160 Programmering med KI. Det bygger på product brief (`product-brief.md`, oppdatert 2026-10-29) og gjentar ikke research og resonnement derfra. Konkurrentresearch står i brief-addendumet, og research på brukerstemmer og konkurrenter står i `docs/planning-artifacts/research/user-voice-brukerstemmer-og-konkurrenter-for-lokal-2026-10-29/research.md`. Den siste har svakt grunnlag (ingen verifiserte påstander, nesten ingen norske brukerstemmer), så funnene brukes som hypoteser.
 
 Funksjonene er gruppert, med globalt nummererte funksjonelle krav (FR-N) under hver gruppe. Brukerreiser heter UJ-N og suksessmetrikker SM-N. Tekniske valg, altså *hvordan* noe bygges, står i `prd-addendum.md`, ikke her. Gjenværende antagelser er samlet i §12.
+
+**Endringer 2026-11-29:** §8 sier uttrykkelig at v1 bare bruker oppdiktede testdata og testbilder uten ansikter eller lesbare bilskilt (P-2, godkjent 2026-11-06). Ingen krav er endret.
+
+**Endringer 2026-11-26:** Skjemaet gjør store bilder mindre i nettleseren før de sendes (FR-3, se §11). Grensen på 5 MB på serveren er uendret.
 
 **Endringer 2026-11-18:** SM-5-testen er kjørt mot Cloudflare Workers AI, og det åpne spørsmålet om KI-leverandør (§11) er lukket: valget er `gpt-oss-20b` (Gemma 4 26B A4B besto ikke). Ingen krav er endret.
 
@@ -233,6 +237,7 @@ V1 kjøres lokalt med testdata, slik sensor gjør det (NFR-2). Den settes ikke i
 - Adressen vises slik brukeren skrev den. Brukeren skal skrive et sted, for eksempel «gangveien ved bygg A», ikke en privatadresse [ANTAGELSE: veiledningstekst i skjemaet].
 - Rapporter og bekreftelser vises uten navn. Appen viser ikke andre hvem som har registrert eller bekreftet en rapport, bare hvor mange som har sett problemet.
 - Innlogging og én bekreftelse per bruker begrenser spam og oppblåste tellere.
+- **v1 bruker bare oppdiktede testdata.** Testbrukerne, e-postadressene (domenet `localfix.test` finnes ikke) og rapporttekstene er oppdiktet, og testbildene er CC0-bilder uten ansikter eller lesbare bilskilt (se `supabase/KILDER-seed-images.md` og README). Appen behandler derfor ingen ekte personopplysninger i v1.
 - **Rapportteksten sendes til en ekstern KI-tjeneste.** Når KI-forslaget (FR-4) bruker en ekte språkmodell, forlater beskrivelsen brukeren skriver, maskinen og sendes til leverandøren av modellen for å få kategori og oppsummering. Derfor gjelder påminnelsen om å unngå personopplysninger også i beskrivelsesfeltet, ikke bare for bilder og adresser. I mock-modus sendes ingenting ut.
 - **Gemini på gratisnivå brukes ikke med ekte brukerdata.** Googles vilkår krever betalt nivå når tjenesten gjøres tilgjengelig for brukere i EØS, og de sier at gratisinnhold brukes til produktforbedring og kan leses av menneskelige vurderere (se researchen i §11).
 
