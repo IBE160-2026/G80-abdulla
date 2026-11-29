@@ -7,7 +7,7 @@ paradigm: 'Databasestyrt, servergjengitt monolitt: Postgres (RLS, triggere, visn
 scope: 'LocalFix v1: hele systemet, kjørt lokalt'
 status: final
 created: '2026-10-28'
-updated: '2026-11-19'
+updated: '2026-11-29'
 binds: [FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, FR-9, NFR-1, NFR-2, NFR-3, NFR-4, NFR-5, NFR-6, NFR-7, NFR-8]
 sources:
   - docs/planning-artifacts/prds/prd-LocalFix-2026-09-18/prd.md
@@ -333,4 +333,8 @@ localfix/
 | Paginering | Lista viser alle synlige rapporter, og NFR-6 (100 rapporter under 2 s) er grensen i v1 | Hvis lista blir tregere enn NFR-6 |
 | Varsler, sanntid, kart, frakoblet modus | Utenfor omfang i v1 (PRD §6.2) | Etter v1 |
 | Rate limiting av KI-kallet utover innlogging, 2000 tegn og ett kall om gangen | Gratiskvoten er liten, og registrering er åpen | Hvis kvoten tømmes i praksis |
+| Personvern for drift: behandlingsansvar og grunnlag, personvernerklæring etter art. 13, lagringstid og anonymisering i stedet for «ingenting slettes», EU-region i Supabase og databehandleravtaler (researchen om personvern 2026-11-06) | V1 og demoen bruker bare oppdiktede testdata og behandler ingen personopplysninger (PRD §8) | Før appen settes i drift |
+| Grenser mot parallelle opplastinger: ingen lås eller kvote i `createReport`, og ingen `concurrency`- eller `cache`-grense i `sharp` (et bilde på 40 megapiksler koster ca. 160 MB å dekode) | Lokalt og i demoen er det få brukere samtidig | Før appen settes i drift |
+| Plattformens grense for forespørselsstørrelse (Vercel oppgir 4,5 MB, ikke prøvd på demoen), og at EXIF bare fjernes via Server Action (godtatt restrisiko i AD-9) | Skjemaet gjør bilder mindre enn 4 MiB før de sendes, og restrisikoen gjelder bare brukerens egen posisjon | Før appen settes i drift |
+| «Send inn» kan vente opptil 5 s bak et pågående KI-forslag, fordi Next kjører Server Actions i kø (bare med ekte leverandør) | Den lokale appen og demoen bruker mock | Hvis en ekte leverandør brukes av flere |
 | Admin-side for moderatorer | Opprykk skjer med SQL (PRD §11) | Etter v1 |
