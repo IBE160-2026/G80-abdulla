@@ -33,13 +33,17 @@ test("en feil i lista viser den norske feilsiden, og «Prøv igjen» henter list
   // Feilen er borte: «Prøv igjen» henter siden på nytt fra serveren, uten
   // page.reload(). En ren `reset` ville tegnet den feilede siden på nytt.
   runSqlFile("lista-virker.sql");
-  const navigations: string[] = [];
-  page.on("framenavigated", (frame) => {
-    if (frame === page.mainFrame()) navigations.push(frame.url());
+  // En markør på window overlever bare hvis dokumentet ikke lastes på nytt.
+  // (framenavigated passer ikke: den fyrer også når Next bruker replaceState.)
+  await page.evaluate(() => {
+    (window as unknown as { feilsideMarkør?: boolean }).feilsideMarkør = true;
   });
   await retry.click();
   await expect(page.getByRole("heading", { level: 1, name: "Rapporter" })).toBeVisible();
   await expect(main.getByRole("link").first()).toBeVisible();
   await expect(main.getByRole("heading", { name: "Noe gikk galt. Prøv igjen." })).toHaveCount(0);
-  expect(navigations, "«Prøv igjen» skal ikke laste hele siden på nytt").toEqual([]);
+  expect(
+    await page.evaluate(() => (window as unknown as { feilsideMarkør?: boolean }).feilsideMarkør),
+    "«Prøv igjen» skal ikke laste hele siden på nytt",
+  ).toBe(true);
 });
