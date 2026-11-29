@@ -1,0 +1,36 @@
+---
+topic: LocalFix research
+updated: 2026-11-29T15:20
+---
+
+Hentet fra `.memlog.md` i hver researchmappe under `docs/planning-artifacts/research/`, der originalene ligger. Researchen ble kjørt med `bmad-deep-recon` (KI-leverandør og personvern) og med en egen research på brukerstemmer. Loggen er laget i etterkant (2026-11-29), siden BMAD ikke lager en egen beslutningslogg for research.
+
+## KI-leverandør med gratisnivå (2026-10-28)
+
+[research.md](../planning-artifacts/research/technical-ki-leverandor-gratisniva-norsk-klassifis-2026-10-28/research.md)
+
+- (decision) (by user) Plan godkjent: teknisk research med valg mellom kandidater, dyp variant (6 assistenter, 12 kilder per runde, 3 runder), uten red team
+- (decision) (by user) Kravene godkjent. Harde krav: gratis uten betalingskort, JSON-skjema, norsk, kall fra serveren med TypeScript eller REST, og akseptable datavilkår. Vekter: norsk 25, stabilt gratisnivå 25, JSON 15, personvern 10, svartid 10, SDK 10, innlåsing 5
+- (decision) Finalister: Gemini API, Mistral, Groq, Cloudflare Workers AI og OpenRouter (`:free`). Kuttet: Cerebras og Vercel (engangskreditt), Cohere, OpenAI og Z.AI som reserve
+- (decision) Verdikt: ingen klar vinner på research alene (Gemini 355, Groq 350, Cloudflare 350, Mistral 320 og OpenRouter 185 av 500). Gemini faller på datavilkårene for brukere i EØS. Valget avgjøres av SM-5-testen bak et OpenAI-kompatibelt grensesnitt
+- (event) research.md ferdig. Åpne spørsmål ved slutten: kortkrav hos Cloudflare, region for inferensen, gratisgrensene hos Groq og Mistral, EuroEval for norsk og blanding av dansk og nynorsk
+- (event) 2026-11-18: SM-5-testen avgjorde valget: Cloudflare Workers AI med `gpt-oss-20b` (19 av 20). Kortkrav, region og grensene hos Groq og Mistral er ført i [arkitektur-beslutningslogg.md](arkitektur-beslutningslogg.md) 2026-11-22
+
+## Brukerstemmer og konkurrenter (2026-10-29)
+
+[research.md](../planning-artifacts/research/user-voice-brukerstemmer-og-konkurrenter-for-lokal-2026-10-29/research.md)
+
+- (decision) (by user) Plan godkjent: brukerstemmer og konkurrenter, standard variant (3 assistenter, 8 kilder per runde, 2 runder). Spørsmålet researchen skulle svare på: hva PRD-en bør endre for campus Molde. Konkurrenter: FixMyStreet, SeeClickFix, FiksGataMi, kommunale «Meld feil» (Molde), Nextdoor og en campusnær kanal. Norske kilder først
+- (decision) (by user) Runde 2 målrettet mot norske brukerstemmer, detaljer om Fiks Gata og «Meld ifra» i Molde, og hvem som eier utebelysning og stier ved campus
+- (event) research.md ferdig med 29 kilder. En semantisk kildesjekk fant 16 avvik, som ble rettet
+- (event) KI-en rettet en egen feil: rapporten påsto at briefen sier at ingen andre lar naboer bekrefte. Briefen sier bare at konkurrentene går fra borger til kommune
+- (change) 2026-10-29: briefen og PRD-en ble oppdatert etter funnene (FR-8 «sist oppdatert», og at FiksGataMi også har «bekreft»). Se [brief-beslutningslogg.md](brief-beslutningslogg.md) og [prd-beslutningslogg.md](prd-beslutningslogg.md)
+
+## Personvern for bilder og rapporter (2026-11-06)
+
+[research.md](../planning-artifacts/research/domain-personvern-bilder-og-rapporter-2026-11-06/research.md)
+
+- (decision) (by user) Plan godkjent: domeneresearch, bredde først, 3 assistenter (personopplysninger, roller og grunnlag; rettigheter, sletting, lagring og EXIF; tredjeparter og praksis hos Fiks Gata og FixMyStreet), standard variant
+- (event) research.md ferdig: 6 verifiserte og 12 ubekreftede påstander, og den mekaniske sitatsjekken er ok. Semantisk sitatsjekk og `bmad-review` ble ikke kjørt
+- (decision) (by user) P-1 (serveren fjerner EXIF før lagring) og P-2 (bare oppdiktede testdata og testbilder uten ansikter eller lesbare bilskilt) godkjent og lagt inn i epics. Se [epics-beslutningslogg.md](epics-beslutningslogg.md)
+- (change) 2026-11-29: PRD §8 sier uttrykkelig at v1 bare bruker oppdiktede testdata (P-2). Se [prd-beslutningslogg.md](prd-beslutningslogg.md)
