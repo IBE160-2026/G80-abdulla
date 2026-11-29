@@ -17,7 +17,9 @@ import { HiddenBadge } from "./hidden-badge";
  * Bildet (Story 1.7) vises bare når serveren har laget en signert lenke
  * (`imageUrl`). Det har full bredde og er høyst 480 px høyt. Høye bilder
  * vises hele (`object-contain` på `bg-muted`), så ingenting av problemet
- * kuttes bort. Margen er 8 px over og 12 px under, som `.photo` i
+ * kuttes bort. Boksen har fast forhold 4:3 (`aspect-[4/3]`), så plassen er satt
+ * av før bildet er lastet, og teksten under flytter seg ikke (beslutningen
+ * 2026-11-29). Bilder med et annet forhold får grå kanter. Margen er 8 px over og 12 px under, som `.photo` i
  * `detalj.html`.
  *
  * Telleren «N har sett dette» og bekreftknappen (Story 3.3, FR-7) kommer som
@@ -61,7 +63,7 @@ export function ReportDetail({
         <img
           src={imageUrl}
           alt="Bilde fra rapporten"
-          className="mb-3 mt-2 block h-auto max-h-[480px] w-full rounded-lg bg-muted object-contain"
+          className="mb-3 mt-2 block aspect-[4/3] h-auto max-h-[480px] w-full rounded-lg bg-muted object-contain"
         />
       )}
       <p className="mb-2.5 whitespace-pre-line text-base leading-normal [overflow-wrap:anywhere]">
