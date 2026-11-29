@@ -17,6 +17,7 @@ Andre bolk av gjennomgangen av de åpne punktene i `issues.md` (se [lukk-verifis
 - **Spec for Story 2.3:** de to avvikene fra den frosne teksten (mock-oppsummeringen og «Send inn» uten forslag) er ført i Spec Change Log, med henvisning til `mock.ts:37` og triage-radene B11b, E10 og E5.
 - Linjer i `brief-beslutningslogg.md` og `prd-beslutningslogg.md`. Lenkesjekk: 0 brutte relative lenker. Linjeskiftene i briefen og PRD-en er konsekvente (CRLF).
 - `issues.md`: seks punkter lukket, 41 åpne.
+- PR #129 er opprettet og flettet 2026-11-29 kl. 15:31 med flettecommit `ac39d82`, etter at `test` og Vercel var grønne. Branchen `docs/brief-prd-research-product` er slettet lokalt og på GitHub.
 
 ### Åpne punkter
 Ingen nye.
