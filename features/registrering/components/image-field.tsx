@@ -1,7 +1,7 @@
 "use client";
 
 import { Camera, CircleAlert } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button } from "@/shared/ui/button";
 import {
   checkImageFile,
@@ -9,6 +9,8 @@ import {
   IMAGE_ACCEPT,
   IMAGE_HINT,
   IMAGE_MESSAGES,
+  IMAGE_RESIZING_DELAY_MS,
+  IMAGE_RESIZING_TEXT,
 } from "@/features/registrering/image-input";
 import { shrinkImage } from "@/features/registrering/image-resize";
 
@@ -48,6 +50,7 @@ export function ImageField({
   const focusRemoveAfterPick = useRef(false);
   const addRef = useRef<HTMLButtonElement>(null);
   const latestPick = useRef(0);
+  const [resizing, setResizing] = useState(false);
 
   useEffect(() => {
     const element = previewRef.current;
@@ -93,9 +96,16 @@ export function ImageField({
     }
 
     const pick = ++latestPick.current;
+    // Statusteksten vises bare når lesingen og skaleringen tar litt tid, så et
+    // lite bilde ikke gir et blink eller en melding i skjermleseren.
+    const timer = setTimeout(() => {
+      if (pick === latestPick.current) setResizing(true);
+    }, IMAGE_RESIZING_DELAY_MS);
     const prepared = await shrinkImage(file);
+    clearTimeout(timer);
     // Et nyere valg har tatt over mens dette bildet ble lest.
     if (pick !== latestPick.current) return;
+    setResizing(false);
     if (!prepared) {
       onError(IMAGE_MESSAGES.unreadable);
       return;
@@ -170,6 +180,15 @@ export function ImageField({
 
       <p id="image-hint" className="text-meta text-muted-foreground">
         {IMAGE_HINT}
+      </p>
+      {/* Live-regionen finnes hele tiden, så skjermleseren får med seg teksten
+          når den kommer. Den er bare synlig mens bildet gjøres mindre. */}
+      <p
+        id="image-status"
+        role="status"
+        className={resizing ? "text-meta text-muted-foreground" : "sr-only"}
+      >
+        {resizing ? IMAGE_RESIZING_TEXT : ""}
       </p>
       {error && (
         <p id="image-error" className="flex items-start gap-1.5 text-sm">

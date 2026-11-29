@@ -130,6 +130,34 @@ test("rapport 2 viser bildet mellom overskriften og beskrivelsen, fra en signert
   }
 });
 
+// Beslutningen 2026-11-29: plassen til bildet er satt av før det er lastet, så
+// teksten under ikke flytter seg. Bildet holdes tilbake i 1 s, så beskrivelsen
+// måles både før og etter at bildet er kommet.
+test("plassen til bildet er satt av, så beskrivelsen ikke flytter seg når bildet lastes", async ({
+  page,
+}) => {
+  await page.route("**/storage/v1/object/sign/**", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1_000));
+    await route.continue();
+  });
+  await page.goto(reportUrl(2), { waitUntil: "domcontentloaded" });
+  const description = main(page).getByText(/^To gatelys langs gangveien/);
+  await expect(description).toBeVisible();
+  expect(await image(page).evaluate((img: HTMLImageElement) => img.complete)).toBe(false);
+  const before = (await description.boundingBox())!.y;
+
+  await expect
+    .poll(() => image(page).evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth))
+    .toBeGreaterThan(0);
+  const after = (await description.boundingBox())!.y;
+  expect(after).toBeCloseTo(before, 0);
+
+  // Boksen har forholdet 4:3, uansett bildets egne mål.
+  await expect(image(page)).toHaveCSS("aspect-ratio", "4 / 3");
+  const box = (await image(page).boundingBox())!;
+  expect(box.width / box.height).toBeCloseTo(4 / 3, 1);
+});
+
 test("rapport 2 med bilde: svaret caches ikke, har ingen bildesti og forfatteren bare inni den signerte lenken", async ({
   request,
 }) => {

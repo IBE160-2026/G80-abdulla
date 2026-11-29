@@ -14,7 +14,7 @@ import {
   type AuthError,
   type AuthErrorField,
 } from "@/features/auth/auth-errors";
-import { safeNextPath } from "@/features/auth/safe-next";
+import { afterAuthPath } from "@/features/auth/safe-next";
 
 /** Svaret fra Supabase Auth: `code` er `error.code`, og mangler ved nettverksfeil. */
 export type AuthResult = { ok: true } | { ok: false; code?: string };
@@ -113,10 +113,10 @@ export function AuthForm({
       showErrors(toErrors([authErrorMessage(result.code)]));
       return;
     }
-    // En retur-adresse under /auth/ gir lista: router.replace til samme rute
-    // monterer ikke skjemaet på nytt, så det ville stått fast på «Logger inn …».
-    const target = safeNextPath(next, window.location.origin);
-    router.replace(target.startsWith("/auth/") ? "/" : target);
+    // En retur-adresse under /auth/ gir lista (`afterAuthPath`): router.replace
+    // til samme rute monterer ikke skjemaet på nytt, så det ville stått fast på
+    // «Logger inn …».
+    router.replace(afterAuthPath(next, window.location.origin));
     router.refresh();
   }
 

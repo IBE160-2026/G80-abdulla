@@ -35,13 +35,16 @@ export async function openMenu(page: Page) {
 
 /**
  * Logger inn med skjemaet på `/auth/login`, eventuelt med `next`, og venter
- * til brukeren er på `expectedUrl` (standard: `next`, ellers lista).
+ * til brukeren er på `expectedUrl` (standard: `next`, ellers lista). Kapslene
+ * tømmes først: en innlogget bruker sendes forbi innloggingssiden (beslutningen
+ * 2026-11-29), så en test som bytter bruker, må starte uten sesjon.
  */
 export async function logIn(
   page: Page,
   email: string,
   { next, expectedUrl }: { next?: string; expectedUrl?: string } = {},
 ) {
+  await page.context().clearCookies();
   await page.goto(next ? `/auth/login?next=${encodeURIComponent(next)}` : "/auth/login");
   await page.getByLabel("E-post", { exact: true }).fill(email);
   await page.getByLabel("Passord", { exact: true }).fill(PASSWORD);
