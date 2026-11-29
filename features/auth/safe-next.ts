@@ -24,3 +24,14 @@ export function safeNextPath(next: string | null, origin: string): string {
     return "/";
   }
 }
+
+/**
+ * Hvor en innlogget bruker sendes etter innlogging eller registrering, og når
+ * hen åpner innloggings- eller registreringssiden mens hen er innlogget
+ * (beslutningen 2026-11-29). Som `safeNextPath`, men en sti under `/auth/` gir
+ * lista, så brukeren ikke sendes til et skjema hen ikke trenger, eller i ring.
+ */
+export function afterAuthPath(next: string | null, origin: string): string {
+  const target = safeNextPath(next, origin);
+  return target.startsWith("/auth/") ? "/" : target;
+}

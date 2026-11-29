@@ -210,6 +210,31 @@ test("next under /auth/ sender brukeren til lista, så skjemaet ikke står fast"
   await expect(page.getByRole("heading", { level: 1, name: "Rapporter" })).toBeVisible();
 });
 
+// Beslutningen 2026-11-29: en innlogget bruker kan ikke åpne innloggingen eller
+// registreringen og logge inn som en annen. Hen sendes til next, eller til lista
+// når next mangler, peker under /auth/ eller går ut av appen.
+test("en innlogget bruker som åpner innloggingen eller registreringen, sendes til next eller lista", async ({
+  page,
+}) => {
+  await logIn(page, BRUKER1);
+  await page.goto(`/auth/login?next=${encodeURIComponent(REPORT_1)}`);
+  await expect(page).toHaveURL(REPORT_1);
+  await expect(page.getByRole("heading", { level: 1, name: "Full søppelkasse ved hovedinngangen" })).toBeVisible();
+
+  for (const path of [
+    "/auth/sign-up",
+    "/auth/login",
+    "/auth/login?next=%2Fauth%2Fsign-up",
+    "/auth/sign-up?next=https%3A%2F%2Fevil.example%2F",
+  ]) {
+    await page.goto(path);
+    await expect(page, path).toHaveURL("/");
+    await expect(page.getByRole("heading", { level: 1, name: "Rapporter" })).toBeVisible();
+  }
+  // Fortsatt innlogget som samme bruker.
+  await expect((await openMenu(page)).getByText(BRUKER1, { exact: true })).toBeVisible();
+});
+
 test("«Logg inn» i menyen tar med spørringen i next", async ({ page }) => {
   await page.goto("/?category=waste");
   const menu = await openMenu(page);
