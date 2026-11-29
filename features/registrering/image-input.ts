@@ -34,19 +34,31 @@ export const IMAGE_HINT =
  * Sjekker fila brukeren valgte, før bildet leses og eventuelt skaleres: tom fil
  * og type, i den rekkefølgen. Størrelsen sjekkes ikke her, siden et stort bilde
  * gjøres mindre.
+ *
+ * Noen nettlesere og filvelgere gir tom `type` for et gyldig bilde. Da avgjør
+ * endelsen (`.jpg`, `.jpeg`, `.png` eller `.webp`). Det er trygt, fordi
+ * nettleseren må kunne lese bildet før det velges (`shrinkImage`), og serveren
+ * sjekker innholdet uansett (`prepareImage`). En oppgitt type som ikke er en av
+ * de tre, avvises alltid, også med riktig endelse.
  */
-export function checkImageType(file: { size: number; type: string }): "empty" | "type" | null {
+export function checkImageType(file: ImageFileInfo): "empty" | "type" | null {
   if (file.size === 0) return "empty";
-  if (!(IMAGE_TYPES as readonly string[]).includes(file.type)) return "type";
-  return null;
+  if ((IMAGE_TYPES as readonly string[]).includes(file.type)) return null;
+  if (file.type === "" && file.name && IMAGE_EXTENSION.test(file.name)) return null;
+  return "type";
 }
+
+/** Det skjemaet trenger å vite om en fil. `name` mangler for en `Blob`. */
+type ImageFileInfo = { size: number; type: string; name?: string };
+
+const IMAGE_EXTENSION = /\.(?:jpe?g|png|webp)$/i;
 
 /**
  * Sjekker fila som skal sendes, etter en eventuell skalering: tom fil, type og
  * størrelse, i den rekkefølgen. 5 MiB godtas, 5 MiB + 1 byte avvises, som på
  * serveren.
  */
-export function checkImageFile(file: { size: number; type: string }): ImageProblem | null {
+export function checkImageFile(file: ImageFileInfo): ImageProblem | null {
   const problem = checkImageType(file);
   if (problem) return problem;
   if (file.size > IMAGE_MAX_BYTES) return "tooLarge";

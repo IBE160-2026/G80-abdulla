@@ -208,3 +208,49 @@ describe("store dimensjoner", () => {
     });
   }, 60_000);
 });
+
+// Kanttilfeller som stod uten test i issues.md (Story 2.4).
+describe("gjenkoding og animasjon", () => {
+  /** Et støybilde (deterministisk) som JPEG med lav kvalitet. Støy komprimeres dårlig. */
+  async function noisyJpeg(width: number, height: number, quality: number): Promise<Buffer> {
+    const raw = Buffer.alloc(width * height * 3);
+    let state = 12345;
+    for (let i = 0; i < raw.length; i++) {
+      state = (Math.imul(state, 1103515245) + 12345) >>> 0;
+      raw[i] = state >>> 24;
+    }
+    return sharp(raw, { raw: { width, height, channels: 3 } }).jpeg({ quality }).toBuffer();
+  }
+
+  test("et bilde under 5 MiB som blir over 5 MiB når serveren gjenkoder det, avvises som for stort", async () => {
+    const input = await noisyJpeg(4000, 3600, 30);
+    // Forutsetningene for at testen prøver det den sier: under grensen inn, og
+    // over grensen etter gjenkoding med samme kvalitet som prepareImage bruker.
+    expect(input.length).toBeLessThan(IMAGE_MAX_BYTES);
+    expect((await sharp(input).jpeg({ quality: 90 }).toBuffer()).length).toBeGreaterThan(IMAGE_MAX_BYTES);
+    expect(await prepareImage(blob(input))).toEqual({ ok: false, reason: "too_large" });
+  }, 60_000);
+
+  test("en animert WebP lagres som første bilde, uten animasjon", async () => {
+    const frame = (color: string) =>
+      sharp({ create: { width: 40, height: 20, channels: 3, background: color } }).png().toBuffer();
+    const animated = await sharp([await frame("#cc0000"), await frame("#0000cc")], {
+      join: { animated: true },
+    })
+      .webp({ quality: 90 })
+      .toBuffer();
+    expect((await sharp(animated).metadata()).pages).toBe(2);
+
+    const result = await prepareImage(blob(animated, "image/webp"));
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    const saved = await sharp(result.image.bytes).metadata();
+    expect(saved.format).toBe("webp");
+    expect(saved.pages ?? 1).toBe(1);
+    expect([saved.width, saved.height]).toEqual([40, 20]);
+    // Første bilde var rødt, det andre blått.
+    const { data } = await sharp(result.image.bytes).raw().toBuffer({ resolveWithObject: true });
+    expect(data[0]).toBeGreaterThan(150);
+    expect(data[2]).toBeLessThan(100);
+  });
+});

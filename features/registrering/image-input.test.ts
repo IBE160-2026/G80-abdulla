@@ -72,6 +72,29 @@ describe("checkImageType", () => {
       expect(checkImageType({ size: 1000, type })).toBe("type");
     },
   );
+
+  // Noen filvelgere gir tom type for et gyldig bilde (issues.md, Story 2.4).
+  test.each(["bilde.jpg", "BILDE.JPEG", "foto.png", "skjerm.webp"])(
+    "godtar tom type når endelsen er et av formatene («%s»)",
+    (name) => {
+      expect(checkImageType({ size: 1000, type: "", name })).toBeNull();
+    },
+  );
+
+  test.each(["bilde.gif", "bilde.heic", "notat.txt", "jpg", "bilde"])(
+    "avviser tom type med en annen endelse («%s»)",
+    (name) => {
+      expect(checkImageType({ size: 1000, type: "", name })).toBe("type");
+    },
+  );
+
+  test("en oppgitt type som ikke er tillatt, avvises også med riktig endelse", () => {
+    expect(checkImageType({ size: 1000, type: "image/gif", name: "bilde.jpg" })).toBe("type");
+  });
+
+  test("tom fil med tom type og riktig endelse er fortsatt tom", () => {
+    expect(checkImageType({ size: 0, type: "", name: "bilde.jpg" })).toBe("empty");
+  });
 });
 
 describe("checkImageFile", () => {
