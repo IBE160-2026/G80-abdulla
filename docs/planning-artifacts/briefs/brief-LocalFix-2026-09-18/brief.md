@@ -2,7 +2,7 @@
 title: LocalFix Product Brief
 status: final
 created: 2026-09-18
-updated: 2026-11-29
+updated: 2026-12-03
 ---
 
 # Product Brief: LocalFix
@@ -25,9 +25,9 @@ LocalFix gir brukerne én delt kjerneopplevelse: registrere et problem, se hva a
 
 ## Hva gjør dette annerledes
 
-Sammenlignbare løsninger som FixMyStreet, SeeClickFix, FiksGataMi og kommunale «Meld feil»-portaler er bygget for kommunikasjon fra borger til kommune (se `addendum.md`). LocalFix retter seg i stedet mot kommunikasjon mellom naboer, og har ingen kommuneintegrasjon i v1. Verdien ligger i at folk ser og bekrefter hverandres observasjoner, ikke i en saksbehandlingskø hos en offentlig etat.
+Sammenlignbare løsninger som FixMyStreet, SeeClickFix, Fiks Gata og kommunale «Meld feil»-portaler er bygget for kommunikasjon fra borger til kommune (se `addendum.md`). LocalFix retter seg i stedet mot kommunikasjon mellom naboer, og har ingen kommuneintegrasjon i v1. Verdien ligger i at folk ser og bekrefter hverandres observasjoner, ikke i en saksbehandlingskø hos en offentlig etat.
 
-Nabobekreftelse er likevel ikke et tomt felt. FiksGataMi lar innloggede brukere kommentere og «bekrefte at de har sett problemet», som fritekst (funnet på én side, ikke prøvd i praksis). Forskjellen i LocalFix er en enkel én-trykks «jeg har også sett dette» som teller og sorterer lista, i en lokal og moderert flyt.
+Nabobekreftelse er likevel ikke et tomt felt. Fiks Gata (tidligere FiksGataMi) lar innloggede brukere kommentere, bekrefte at de har sett problemet og bekrefte at det er fikset, som fritekst. Der kan alle innloggede også markere en sak som løst. Dette er lest på tjenestens egne sider, ikke prøvd i praksis, og det er uklart om tjenesten er i aktiv bruk (se `docs/planning-artifacts/research/competition.md`). LocalFix skiller seg ut på to ting: en enkel én-trykks «jeg har også sett dette» som teller og sorterer lista, og at bare moderator kan sette en sak til «Løst», i en lokal og moderert flyt.
 
 Tidligere research på disse løsningene (`addendum.md`) peker på tre kjente fallgruver: rapporter der statusen aldri oppdateres, duplikater og spam, og brukere som opplever å «rope i tomrommet». LocalFix møter dette med en eksplisitt statusflyt styrt av en moderator, én bekreftelse per innlogget bruker og sortering etter antall bekreftelser. Ny research på brukerstemmer (`docs/planning-artifacts/research/user-voice-brukerstemmer-og-konkurrenter-for-lokal-2026-10-29/research.md`) støtter bare den første fallgruven, manglende tilbakemelding, og bygger i hovedsak på utenlandske kilder. Den fant ingen data på duplikater og spam, og nesten ingen norske brukerstemmer.
 
@@ -39,7 +39,7 @@ Tidligere research på disse løsningene (`addendum.md`) peker på tre kjente fa
 
 **Moderator:** en utpekt person, for eksempel fra studentorganisasjonen eller driftsavdelingen, som følger opp rapportene og oppdaterer status.
 
-**Åpent punkt:** Hvem moderator er, og hva som skjer med en sak moderator ikke kan fikse selv, er ikke avklart. Research fant ingen kanal ved Høgskolen i Molde for hverdagsfeil utendørs, og eierskapet til belysning, gangveier og fortau rundt campus (kommune, fylke, HiM eller Statsbygg) er ikke funnet. Uten en som kan handle, kan «Løst» bli en påstand uten dekning. Dette må avklares med HiM, Statsbygg eller kommunen før moderatorrollen låses.
+**Åpent punkt:** Hvem moderator er, og hva som skjer med en sak moderator ikke kan fikse selv, er ikke avklart. Research fant ingen kanal ved Høgskolen i Molde for hverdagsfeil utendørs. Molde kommune (Teknisk forvaltning) driver gatelysene rundt campus, også langs fylkesveien, og feil på bygg går via HiM til Statsbygg. Moderator har altså to kjente steder å sende saker videre til, men hvem som eier selve Britvegen og campusgrunnen er ikke funnet. Uten en som kan handle, kan «Løst» bli en påstand uten dekning. Dette må avklares med HiM og kommunen før moderatorrollen låses.
 
 Løsningen retter seg ikke mot kommunen i denne versjonen.
 
