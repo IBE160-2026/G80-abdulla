@@ -2,16 +2,18 @@
 title: LocalFix PRD
 status: final
 created: 2026-09-18
-updated: 2026-11-29
+updated: 2026-12-03
 ---
 
 # PRD: LocalFix
 
 ## 0. Dokumentets formål
 
-Dette dokumentet er skrevet for prosjektdeltakeren selv, som er PM, designer og utvikler i én person, og for sensor i IBE160 Programmering med KI. Det bygger på product brief (`product-brief.md`, oppdatert 2026-10-29) og gjentar ikke research og resonnement derfra. Konkurrentresearch står i brief-addendumet, og research på brukerstemmer og konkurrenter står i `docs/planning-artifacts/research/user-voice-brukerstemmer-og-konkurrenter-for-lokal-2026-10-29/research.md`. Den siste har svakt grunnlag (ingen verifiserte påstander, nesten ingen norske brukerstemmer), så funnene brukes som hypoteser.
+Dette dokumentet er skrevet for prosjektdeltakeren selv, som er PM, designer og utvikler i én person, og for sensor i IBE160 Programmering med KI. Det bygger på product brief (`product-brief.md`, oppdatert 2026-10-29) og gjentar ikke research og resonnement derfra. Konkurrentresearch står i brief-addendumet, og research på brukerstemmer og konkurrenter står i `docs/planning-artifacts/research/user-voice-brukerstemmer-og-konkurrenter-for-lokal-2026-10-29/research.md`, med en kort sammenligning i `docs/planning-artifacts/research/competition.md`. Den siste researchen har svakt grunnlag (5 verifiserte påstander etter tillegget 2026-12-03, nesten ingen norske brukerstemmer), så funnene brukes som hypoteser.
 
 Funksjonene er gruppert, med globalt nummererte funksjonelle krav (FR-N) under hver gruppe. Brukerreiser heter UJ-N og suksessmetrikker SM-N. Tekniske valg, altså *hvordan* noe bygges, står i `prd-addendum.md`, ikke her. Gjenværende antagelser er samlet i §12.
+
+**Endringer 2026-12-03:** Visjonen skiller LocalFix fra Fiks Gata (FiksGataMi) på to ting: én-trykks bekreftelsen som teller og sorterer, og at bare moderator kan sette **Løst** (§1). Det åpne spørsmålet om moderator har fått nytt grunnlag om hvem som kan utbedre feil rundt campus, men er fortsatt åpent (§11). Ingen krav er endret.
 
 **Endringer 2026-11-29:** §8 sier uttrykkelig at v1 bare bruker oppdiktede testdata og testbilder uten ansikter eller lesbare bilskilt (P-2, godkjent 2026-11-06). Ingen krav er endret.
 
@@ -31,7 +33,7 @@ Funksjonene er gruppert, med globalt nummererte funksjonelle krav (FR-N) under h
 
 LocalFix er en responsiv nettapplikasjon (PWA) der folk i et lokalmiljø har ett felles, synlig sted for å rapportere og følge opp problemer de ser rundt seg, som søppel, ødelagte gatelys, hull i veien og farlige fortau. Rapportene samles på ett sted, så alle kan se dem, bekrefte hverandres observasjoner og følge statusen til problemet er løst. Da blir ikke informasjonen sittende hos hver enkelt.
 
-Første versjon er rettet mot campus ved Høgskolen i Molde. Sammenlignbare løsninger (FixMyStreet, SeeClickFix, FiksGataMi og kommunale «Meld feil»-portaler) går fra borger til kommune. LocalFix går fra nabo til nabo og har ingen kommuneintegrasjon i v1. FiksGataMi lar også innloggede brukere kommentere og bekrefte at de har sett problemet, som fritekst (funnet på én side, ikke prøvd i praksis). Forskjellen i LocalFix er en én-trykks bekreftelse som teller og sorterer lista, i en lokal og moderert flyt.
+Første versjon er rettet mot campus ved Høgskolen i Molde. Sammenlignbare løsninger (FixMyStreet, SeeClickFix, Fiks Gata og kommunale «Meld feil»-portaler) går fra borger til kommune. LocalFix går fra nabo til nabo og har ingen kommuneintegrasjon i v1. Fiks Gata (tidligere FiksGataMi, frivillig drevet og uklart om den er i aktiv bruk) lar også innloggede brukere kommentere, bekrefte at de har sett problemet og bekrefte at det er fikset, som fritekst. Der kan alle innloggede også markere en sak som løst. Dette er lest på tjenestens egne sider, ikke prøvd i praksis. LocalFix skiller seg ut på to ting: en én-trykks bekreftelse som teller og sorterer lista, og at bare moderator kan sette en sak til **Løst**, i en lokal og moderert flyt.
 
 Appen er ikke teknisk låst til campus. Over tid kan løsningen tas i bruk i andre lokalmiljøer, som boligområder og borettslag, og eventuelt få valgfri videresending av saker til kommunen.
 
@@ -281,9 +283,10 @@ Mot-metrikkene kan først måles når appen settes i drift. V1 kjøres bare loka
    - Grunnlag: researchen `docs/planning-artifacts/research/technical-ki-leverandor-gratisniva-norsk-klassifis-2026-10-28/research.md` (2026-10-28), som må oppdateres etter 2027-01-28.
 
 2. **Hvem er moderator i praksis, og hva skjer med en sak moderator ikke kan fikse?** **Ikke lukket.**
-   - **Grunnlag:** Researchen (2026-10-29) fant ingen kanal ved HiM for hverdagsfeil utendørs, og eierskapet til belysning, gangveier og fortau rundt campus (kommune, fylke, HiM eller Statsbygg) er ikke funnet. Moderator kan oppdatere status, men trolig ikke selv utbedre. Uten en som kan handle, kan **Løst** bli en påstand uten dekning (SM-C2).
+   - **Grunnlag:** Researchen (2026-10-29) fant ingen kanal ved HiM for hverdagsfeil utendørs. Moderator kan oppdatere status, men trolig ikke selv utbedre. Uten en som kan handle, kan **Løst** bli en påstand uten dekning (SM-C2).
+   - **Nytt grunnlag 2026-12-03:** Molde kommune (Teknisk forvaltning) driver gatelysene langs både kommunale veier og fylkesveier, også ved campus, og har ansvar for vedlikehold av kommunale veier. Feil på bygg meldes til HiM, som sender dem videre til Statsbygg. Det finnes altså to kjente mottakere moderator kan sende en sak videre til. Hvem moderator er, og hvem som eier selve Britvegen og campusgrunnen, er fortsatt ikke avklart (tillegget i brukerstemme-researchen).
    - **Lukkes når** moderatoren er navngitt (for eksempel studentorganisasjonen, HiM drift eller Statsbygg), og det er avklart hvor en sak sendes videre. Om dette trenger en egen funksjon, for eksempel et felt som viser hvem saken er sendt til, avgjøres etterpå. Det er ikke et krav i v1.
-   - **Avklares med:** HiM, Statsbygg eller kommunen.
+   - **Avklares med:** HiM og Molde kommune (Teknisk forvaltning).
    - **Betydning for v1:** Spørsmålet stopper ikke v1, som kjøres lokalt med testdata og en ferdig moderatorkonto (§6). Det må lukkes før appen settes i drift.
 
 **Avgjort 2026-10-11:**
