@@ -8,9 +8,9 @@ status: complete
 preset: 'standard'
 validation: 'normal'
 created: '2026-10-29'
-updated: '2026-10-29'
-claims_verified: 0
-claims_unverified: 9
+updated: '2026-12-03'
+claims_verified: 5
+claims_unverified: 12
 claims_disputed: 3
 claims_overturned: 1
 ---
@@ -29,7 +29,7 @@ De tre funnene som driver dette:
 
 1. **Den klagen som går igjen er manglende tilbakemelding.** I UK, Australia og USA beskriver brukere tjenester der de melder og aldri ser status («one-way street», «closed» uten at problemet er løst) [13][14][15]. Et norsk eksempel fra 2026 viser at kommunen svarer med «budsjettet er brukt opp», ikke med dato [16]. Det støtter LocalFix' statusflyt, men er hypotese, ikke bevist prevalens.
 2. **Nabobekreftelse er ikke et tomt felt.** Fiks Gata (fiksgatami.no) lar innloggede brukere kommentere og «bekrefte at de har sett problemet», som fritekst [1]. Dette er bare én side, lest som oppsummering. Briefen sier at konkurrentene er bygget for borger til kommune og hevder ikke at ingen andre har bekreftelser, men skillet bør presiseres, siden Fiks Gata også har dette. Det som fortsatt ser ut til å mangle er en enkel «meg også»-teller og en campuslokal, moderert flyt.
-3. **Ansvaret på campus er uavklart.** HiM har ingen funnet kanal laget for hverdagsfeil utendørs [17][20]. Statsbygg er byggherre/prosjektleder [18][19], men eier av belysning og stier rundt campus er ikke funnet. Moderatoren kan oppdatere status, men trolig ikke fikse selv.
+3. **Ansvaret på campus er uavklart.** HiM har ingen funnet kanal laget for hverdagsfeil utendørs [17][20]. Statsbygg er byggherre/prosjektleder [18][19], men eier av belysning og stier rundt campus er ikke funnet. Moderatoren kan oppdatere status, men trolig ikke fikse selv. *Oppdatert 2026-12-03: kommunen driver gatelys og kommunale veier, og HiM sender byggsaker videre til Statsbygg, se Tillegg.*
 
 **Største forbehold:** norske brukerstemmer mangler nesten helt (to lokalaviser, bare Bergen [16] lest direkte; ingen app-anmeldelser, Reddit eller studentmedier). Søkeverktøyet var svakt på norsk innhold og mange sider ga 404. Fravær av funn er ikke bevis for at stemmene ikke finnes.
 
@@ -85,6 +85,31 @@ De tre funnene som driver dette:
 2. **Bekreftelser løser et annet problem enn status.** Fiks Gata viser at «jeg har sett det også» finnes som kommentar [1], men ingen funnet løsning gjør det til en enkel teller som sorterer lista. Det er LocalFix' mest forsvarlige forskjell, men det er et fravær av bevis, ikke bevist fravær.
 3. **Det norske landskapet er fragmentert og lite dokumentert.** Mange kommuner ser ut til å ha egne apper [11], den frivillige nasjonale tjenesten har uklar drift [3][6], og ingen norske brukerstemmer er funnet. Det støtter å holde kommuneintegrasjon utenfor v1.
 
+## Tillegg 2026-12-03: oppfølging av åpne spørsmål (Deepen)
+
+**Beslutning:** hva briefen og PRD-en kan påstå om forskjellen fra Fiks Gata og kommunale kanaler, og om «Løst» har noen som kan handle på campus Molde. **Bevisnivå:** mest lest direkte fra primærsidene (selvbeskrivelser og offentlige data), men Fiks Gatas drift har ingen uavhengig kilde. Ingen testmelding er sendt og ingen innlogging forsøkt.
+
+**Det som endres:** ingen konklusjon snus, men to anbefalinger får fastere grunn. Anbefaling 2 (differensiering) står, og anbefaling 3 (hvem er moderator og hvem kan fikse) kan nå peke på konkrete mottakere. Det som fortsatt mangler, står under «Åpne spørsmål».
+
+### A. Konkurrenter i Norge
+
+- **Fiks Gata er et frivillig prosjekt uten oppgitt eier eller kostnad** [3][33][34]. `fiksgata.no` videresender (HTTP 308) til `fiksgatami.no`, kontrollert 2026-12-03 [31]. Om-siden sier at «den gamle løsningen gikk ut av produksjon i 2024» [33], men det er tjenestens egen påstand uten uavhengig kilde. Et Digi-sammendrag sier at `fiksgata.no` er en ny tjeneste og ikke en gjenoppliving [36], men siden gir 404 ved henting og står mot videresendingen, så den er ikke brukt som funn (lav tillit). **Vi vet ikke om tjenesten drives aktivt.** Kartet og Molde-siden viser 0 saker [35], men data kan være lastet med JavaScript.
+- **«Bekreft» finnes i to former, og begge krever innlogging** [32]. Kommentarfeltet er til å «bekrefte at du har sett og vurdert problemet», og i tillegg kan en sak «bekreftes fikset». Alle innloggede kan trykke «Marker som løst», og ansvarlig virksomhet «kan oppdatere statusen». Ingen kontroll av «løst» er beskrevet, og ingen teller. Det bekrefter forrige runde: nabobekreftelse finnes som fritekst, men ikke som én-trykks teller som sorterer lista.
+- **Molde kommunes «Meld ifra»** har ingen skjemakode i HTML-en, men en React-app («tilbakemelding») er montert på siden [39]. Gatelys-siden sier at feil på gatelys «kan registreres på Meld ifra», med «instruksjoner for hvordan du melder inn» [37]. Kanalene ellers er e-post, telefon (man–fre 10–14) og besøk [39]. Statusoppdatering til innbygger er ikke funnet. **Uavklart:** om appen er et feilskjema med kategorier, eller bare et tilbakemeldingsfelt. Det avgjøres bare i en ekte nettleser.
+
+### B. Eierskap og mottakere rundt campus
+
+- **Kommunen driver gatelysene også langs fylkesveier.** Molde kommune sier at den «drifter cirka 8 000 gatelys langs kommunale og fylkeskommunale veier» [37] og har ansvar for gatelys, hull og skader og brøyting på kommunale veier, ved Teknisk forvaltning [38]. Statens vegvesens vegdatabank (NVDB) sier det samme: i et område på 600 × 600 m rundt Britvegen 2 er det 19 registrerte lyspunkter, alle på FV662, og 17 av dem har eier og vedlikeholdsansvarlig «Kommune», mens 2 har «Fylkeskommune» [40][41]. Tre uavhengige kilder peker dermed på kommunen, med forbehold om at NVDB ikke nødvendigvis er fullstendig for kommunale veger.
+- **Selve Britvegen er ikke avklart.** Nærmeste veglenke til adressen er en gangveg [40], og vegkategorien for Britvegen er ikke hentet. Kommunen viser til Statens vegvesens kart for å sjekke eier [38]. Eier av campusgrunnen og uteområdene (HiM, Statsbygg eller kommunen) er heller ikke funnet.
+- **HiM har ingen egen kanal for uteområder, lys eller snø** [17][30]. Nærmeste er «Si fra om bygningen» (daglig drift, renhold, avfall), uten navngitt mottaker [30]. Ved byggeprosjektet går «Si Fra Bygninger» til HiM, som tar det «videre med Statsbygg og entreprenør» [18]. Portalen `himolde.pureservice.com` krever innlogging, og ingen kategorier er synlige utenfra [42]. Ingenting er sendt inn.
+- **Anonymitet er fortsatt motstridende, nå verifisert på originalsidene** [20][30]. Si fra-sidene sier at varsling «ikke kan gis anonymt», mens varslingsrutinen (endret 2025-09-23) sier at man kan varsle anonymt via Si-fra-knappen. Rutinen gjelder ansatte etter arbeidsmiljøloven, så den er smalere. Anonymitet inne i portalen er ikke bekreftet, og LocalFix bør ikke bruke anonymitet som argument.
+
+### Hva det betyr for «Løst»
+
+- For **gatelys og veier** finnes en mottaker som kan handle: Molde kommune, Teknisk forvaltning [37][38]. For **bygg** er det HiM, som videresender til Statsbygg [18]. Moderatoren kan altså ikke fikse selv, men har to kjente steder å formidle til. Det støtter å gi moderatoren rollen som formidler, med en synlig tekst som «sendt videre til …» (anbefaling 3).
+- «Løst» i LocalFix er moderatorstyrt, mens Fiks Gata lar alle innloggede markere saker som løst uten kontroll [32]. Det er en reell forskjell å bruke, men den hviler på én kilde (tjenestens egen beskrivelse).
+- **Fortsatt ukjent:** hvem som er moderator i praksis, og om kommunen eller HiM faktisk vil motta noe fra en student-app. Det kan bare avklares ved å spørre dem.
+
 ## Motbevis
 
 Ingen red-team-runde ble kjørt (`red_team: off`). De to viktigste svakhetene mot konklusjonene er listet under åpne spørsmål: nabobekreftelse finnes allerede i Fiks Gata [1], og «tilbakekoblingshullet» er sett i utenlandske kilder, ikke norske.
@@ -107,12 +132,12 @@ Tillit viser hvor mye bevis anbefalingen hviler på, ikke hvor viktig den er.
 
 | Spørsmål | Hva som skal til |
 |---|---|
-| Fungerer «bekreft» i Fiks Gata, og hvem setter status? | Åpne `/content/steps` og en faktisk sak, send en testmelding i Molde |
-| Er Fiks Gata aktiv, og er nedleggelsen i 2024 reell? | Lese rå om-side, bloggen og NUUG-kilder |
-| Finnes det et skjema bak Molde kommunes «Meld ifra»? | Åpne siden i nettleser |
-| Dekker HiMs Pureservice en kategori for uteområder, lys eller eiendom, og hvem mottar? | Åpne `himolde.pureservice.com` |
-| Hvem eier belysning, gangveier og fortau rundt campus? | Spørre HiM, Statsbygg eller kommunen; sjekke reguleringsplan for Kvam |
-| Er HiM-varsling anonym? | Sammenligne originalsidene |
+| Fungerer «bekreft» i Fiks Gata, og hvem setter status? | Åpne `/content/steps` og en faktisk sak, send en testmelding i Molde **Delvis besvart 2026-12-03, se Tillegg.** |
+| Er Fiks Gata aktiv, og er nedleggelsen i 2024 reell? | Lese rå om-side, bloggen og NUUG-kilder **Delvis besvart 2026-12-03, se Tillegg.** |
+| Finnes det et skjema bak Molde kommunes «Meld ifra»? | Åpne siden i nettleser **Delvis besvart 2026-12-03, se Tillegg.** |
+| Dekker HiMs Pureservice en kategori for uteområder, lys eller eiendom, og hvem mottar? | Åpne `himolde.pureservice.com` **Delvis besvart 2026-12-03, se Tillegg.** |
+| Hvem eier belysning, gangveier og fortau rundt campus? | Spørre HiM, Statsbygg eller kommunen; sjekke reguleringsplan for Kvam **Delvis besvart 2026-12-03, se Tillegg.** |
+| Er HiM-varsling anonym? | Sammenligne originalsidene **Delvis besvart 2026-12-03, se Tillegg.** |
 | Hva sier norske brukere selv? | Reddit, App Store med norsk storefront, studentavis, korte samtaler |
 | Finnes studentklager om belysning, brøyting og trygghet på campus? | SHoT, studentparlamentet, studentombud |
 
@@ -139,7 +164,7 @@ Tillit viser hvor mye bevis anbefalingen hviler på, ikke hvor viktig den er.
 | [17] | HiM student-«Si fra»: tre kategorier, ingen uteområder | [Høgskolen i Molde](https://www.himolde.no/om/hms/si-fra/si-i-fra-for-studenter.html) | ukjent | 2026-10-29 | høy |
 | [18] | Statsbygg byggherre, «Si fra Bygninger», uteområder | [Høgskolen i Molde](https://www.himolde.no/om/bygg/molde/rehabilitering-a-bygget/) | ca. 2024–26 | 2026-10-29 | høy |
 | [19] | Årsrapport: Statsbygg, vedlikehold, husleie | [Høgskolen i Molde](https://www.himolde.no/om/strategi/aarsrapport_himolde_2023_2024.pdf) | 2024 | 2026-10-29 | middels |
-| [20] | Varslingsrutine og anonymitet (motstridende) | [Høgskolen i Molde](https://www.himolde.no/om/hms/varslingsrutine.html) | ukjent | 2026-10-29 | lav (snippet) |
+| [20] | Varslingsrutine og anonymitet (motstridende) | [Høgskolen i Molde](https://www.himolde.no/om/hms/varslingsrutine.html) | ukjent | 2026-10-29 | høy (lest direkte 2026-12-03, var snippet) |
 | [21] | Studentmelding Molde: kollektiv, ingen treff på belysning | [Molde kommune](https://www.molde.kommune.no/_f/p2/ic12dac1c-c6b9-4715-b067-963a603b7154/studentmelding-for-molde-2024-2028.pdf) | 2024 | 2026-10-29 | høy for «ikke nevnt», kodingsforbehold |
 | [22] | UiB: studenter melder bygg/utemiljø til Eiendomsavdelingen | [UiB](https://www4.uib.no/for-studenter/hjelp-og-kontakt/bygg-rom-og-utemiljo) | ukjent | 2026-10-29 | middels (snippet) |
 | [23] | fixCampus (Patras): kart og løsningstid | [IATED](https://library.iated.org/view/KORDAS2024FIX) | 2024-03 | 2026-10-29 | middels |
@@ -149,7 +174,19 @@ Tillit viser hvor mye bevis anbefalingen hviler på, ikke hvor viktig den er.
 | [27] | Trustpilot og Change.org 2026 om Nextdoor-moderering | [Trustpilot / Change.org](https://au.trustpilot.com/review/nextdoor.co.uk) | 2026-05 / 2026-07 | 2026-10-29 | lav (søkesammendrag) |
 | [28] | Hvem melder: områder og mobil | [mySociety](https://www.mysociety.org/2016/11/23/fixmystreet-why-do-some-areas-report-more-than-others/) | 2016-11 | 2026-10-29 | lav-middels |
 | [29] | UK-løsningsandeler varierer, «fikset» settes av kommunen | [Northumberland CC / SocietyWorks / SmartSurvey (søkesammendrag)](https://www.societyworks.org/2020/11/16/do-photos-help-resolution-of-fixmystreet-reports/) | 2020–2023 | 2026-10-29 | lav-middels (sekundær) |
-| [30] | HiM «Si fra»-hovedside: «ikke anonymt», byggkanal (nettskjema) | [Høgskolen i Molde](https://www.himolde.no/om/hms/si-fra/) | ukjent | 2026-10-29 | lav-middels (oppsummert side) |
+| [30] | HiM «Si fra»-hovedside: «ikke anonymt», byggkanal (nettskjema) | [Høgskolen i Molde](https://www.himolde.no/om/hms/si-fra/) | ukjent | 2026-10-29 | høy (lest direkte 2026-12-03) |
+| [31] | fiksgata.no og www.fiksgata.no videresender (308) til fiksgatami.no | [fiksgata.no](https://fiksgata.no) | 2026-12-03 | 2026-12-03 | høy (HTTP-svar) |
+| [32] | Kommentar, «sett og vurdert», «fikset», «Marker som løst», innlogging | [fiksgatami.no /content/steps](https://fiksgatami.no/content/steps) | ukjent | 2026-12-03 | høy (selvbeskrivelse, lest to ganger) |
+| [33] | Frivillig drift, «gamle løsningen avviklet 2024», ruting | [fiksgatami.no /content/about](https://www.fiksgatami.no/content/about) | ukjent | 2026-12-03 | høy for hva siden sier, ingen uavhengig kilde |
+| [34] | Vilkår sist oppdatert 2025-03-20, Google/GitHub-innlogging, kontakt | [fiksgatami.no /content/terms](https://fiksgatami.no/content/terms) | 2025-03-20 | 2026-12-03 | høy (selvbeskrivelse) |
+| [35] | 0 saker i Molde og på kartet (kan være JavaScript-artefakt) | [fiksgatami.no /kommune og /map](https://www.fiksgatami.no/map) | ukjent | 2026-12-03 | lav-middels |
+| [36] | Påstått ny tjeneste, ikke gjenoppliving (søkesammendrag, 404 ved henting) | [Digi.no](https://www.digi.no/nyhetsstudio/ny-tjeneste-vil-fikse-gata-i-naermiljoeet/75044) | ukjent | 2026-12-03 | lav |
+| [37] | 8 000 gatelys, fylkesveier, feil på gatelys meldes på Meld ifra | [Molde kommune, gatelys](https://www.molde.kommune.no/vei-transport-og-parkering/gatelys/) | 2026-09-14 | 2026-12-03 | høy (lest direkte) |
+| [38] | Kommunen har ansvar for kommunale veier, gatelys, hull og skader, brøyting | [Molde kommune, hvem eier veien](https://www.molde.kommune.no/vei-transport-og-parkering/hvem-eier-veien/) | 2025-04-01 | 2026-12-03 | høy (lest direkte) |
+| [39] | Meld ifra: kanaler og åpningstider, React-app uten kjent funksjon, ingen status funnet | [Molde kommune, Meld ifra](https://www.molde.kommune.no/meld-ifra/) | ukjent | 2026-12-03 | høy for HTML-en, lav for hva appen gjør |
+| [40] | 19 lyspunkter rundt Britvegen 2 alle på FV662 (17 kommune, 2 fylkeskommune), nærmeste veglenke er gangveg | [Statens vegvesen, NVDB](https://nvdbapiles.atlas.vegvesen.no/vegobjekter/api/v4/vegobjekter/87?kartutsnitt=97120,6980653,97720,6981253&inkluder=egenskaper,lokasjon) | 2026-12-03 | 2026-12-03 | middels-høy, NVDB er ikke fullstendig for kommunale veger |
+| [41] | Britvegen 2, 6410 Molde, koordinater | [Kartverket adresse-API](https://ws.geonorge.no/adresser/v1/sok?sok=Britvegen%202&kommunenummer=1506&treffPerSide=5) | 2026-01-02 | 2026-12-03 | høy |
+| [42] | Pureservice-portalen krever innlogging, ingen kategorier synlige | [himolde.pureservice.com](https://himolde.pureservice.com/) | 2026-12-03 | 2026-12-03 | høy |
 
 ## Foreldelseskart
 
@@ -164,5 +201,9 @@ Publiseringsdato er ukjent for [1], [3], [7], [10] og [17]; datoene under for de
 | Fiks Gata: kommentar og bekreft [1], SeeClickFix 311-CRM [10], Molde «Meld ifra» [7] | funksjoner | 2026-10 | 2027-01-29 | nei |
 | Fiks Gata: avviklet 2024 [3][6], HiM Si fra [17] | retning/kanal | 2026-10 | 2027-04-29 | nei |
 | Bergen hull-klage [16] | stemning | 2026-09 | 2028-03-01 | nei |
+| Fiks Gata: funksjoner [32] og Molde «Meld ifra» [39] (Deepen 2026-12-03) | funksjoner | 2026-12 | 2027-03-03 | nei |
+| Fiks Gata: drift og saker i Molde [31][33][35], HiM Si fra og portal [20][30][42] | retning/kanal | 2026-12 | 2027-06-03 | nei |
+| Molde: ansvar for gatelys og veier [37][38] | eierskap | 2026-09 | 2027-09-14 | nei |
+| NVDB: lys og eier ved Britvegen 2 [40] | eierskap | 2026-12 | 2027-12-03 | nei |
 
-Tidligste kontrolldato er 2025-04-01 (allerede passert). Oppdatering gjøres med Refresh eller Deepen på denne mappen.
+Tidligste kontrolldato er 2025-04-01 (allerede passert). Radene fra Deepen 2026-12-03 er beregnet med `recon_kit.py staleness` (vinduer: funksjoner 3 mnd, retning og kanal 6 mnd, eierskap 12 mnd); den tidligste av dem er 2027-03-03. Oppdatering gjøres med Refresh eller Deepen på denne mappen.

@@ -25,6 +25,10 @@ Hentet fra `.memlog.md` i hver researchmappe under `docs/planning-artifacts/rese
 - (event) research.md ferdig med 29 kilder. En semantisk kildesjekk fant 16 avvik, som ble rettet
 - (event) KI-en rettet en egen feil: rapporten påsto at briefen sier at ingen andre lar naboer bekrefte. Briefen sier bare at konkurrentene går fra borger til kommune
 - (change) 2026-10-29: briefen og PRD-en ble oppdatert etter funnene (FR-8 «sist oppdatert», og at FiksGataMi også har «bekreft»). Se [brief-beslutningslogg.md](brief-beslutningslogg.md) og [prd-beslutningslogg.md](prd-beslutningslogg.md)
+- (decision) (by user) 2026-12-03 Deepen på denne kjøringen (bolk 4): A) Fiks Gata og Molde «Meld ifra», B) eierskap av lys og stier og mottakere rundt campus, C) fylle ut `competition.md`. Straightforward, kjørt uten parallelle forskere utover fire leseoppdrag, standard innsats. Ingen testmeldinger sendt og ingen innlogging forsøkt
+- (event) 2026-12-03 Tillegg lagt til i research.md (12 nye kilder [31]–[42], 5 verifiserte og 12 ubekreftede påstander i alt). Ingen konklusjon snudd. Anbefaling 2 og 3 har fastere grunn: Fiks Gata har «sett»- og «fikset»-bekreftelse som fritekst, alle innloggede kan markere «løst», og kommunen (Teknisk forvaltning) driver gatelys også langs fylkesveien ved campus (tre kilder, blant dem NVDB)
+- (event) 2026-12-03 Semantisk sjekk: lederen kontrollerte sitatene mot de levende sidene og rettet to henvisninger. Motstridende signal om Fiks Gata (Digi: «ny tjeneste») ble ikke brukt som funn, siden siden gir 404 og `fiksgata.no` videresender til `fiksgatami.no`
+- (change) 2026-12-03 `competition.md` er fylt ut som en kort sammenligning med henvisninger til research.md. `bmad-review` (structure, prose) fra `doc_standards` er ikke kjørt på tillegget. Brief og PRD er ikke endret, se anbefalingene i research.md
 
 ## Personvern for bilder og rapporter (2026-11-06)
 

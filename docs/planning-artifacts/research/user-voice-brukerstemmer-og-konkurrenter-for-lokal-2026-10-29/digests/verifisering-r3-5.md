@@ -1,0 +1,15 @@
+# Digest: egen verifisering og NVDB (Deepen 2026-12-03, runde 2)
+Hentet av lederen selv med `curl` og Node, tilgang 2026-12-03. Alt lest direkte fra primærkilden.
+
+| Påstand | Kilde | Utgiver | Dato | Tillit |
+|---|---|---|---|---|
+| `fiksgata.no` og `www.fiksgata.no` gir HTTP 308 med `Location: https://www.fiksgatami.no/`. Kontrollert med `curl -I` 2026-12-03 08:54 UTC | https://fiksgata.no | (HTTP-svar) | 2026-12-03 | høy |
+| Gatelys-siden: «Kommunen drifter i dag cirka 8 000 gatelys langs kommunale og fylkeskommunale veier.» og «Ser du mørke lamper eller andre feil på gatelys kan du registrere dette på Meld ifra. Du får instruksjoner for hvordan du melder inn.» | https://www.molde.kommune.no/vei-transport-og-parkering/gatelys/ | Molde kommune | sist endret 2026-09-14 | høy |
+| «Den som eier veien, har ansvar for veien. Kommunen har ansvar for vedlikehold av kommunale veier. Vedlikeholdet består av: brøyting og strøing, gatelys, kantklipping, hull og skader.» Eierskap sjekkes mot Statens vegvesens kart (KV/FV/RV/EV) | https://www.molde.kommune.no/vei-transport-og-parkering/hvem-eier-veien/ | Molde kommune | sist endret 2025-04-01 | høy |
+| `/meld-ifra/` har ingen `<form>` for feilmelding i HTML. Siden har et monteringspunkt `<div id="tilbakemelding">` og laster en React-app (`/clientApp/reactjs-front/tilbakemelding`, `acos-shared-components`). Om dette er et feilmeldingsskjema eller bare et tilbakemeldingsfelt om selve siden er **ikke avklart** uten nettleser | https://www.molde.kommune.no/meld-ifra/ | Molde kommune | ukjent | høy for HTML-en, lav for hva appen gjør |
+| Nærmeste veglenke til Britvegen 2 (14,4 m unna, veglenkesekvens 3465638) er en **gangveg** (`tema: Gangveg`, fra 2023-03-01), uten vegsystemreferanse | https://nvdbapiles.atlas.vegvesen.no/vegnett/api/v4/posisjon?lat=62.73657383144974&lon=7.108543467928418&maks_avstand=50 (med header `X-Client`) og `/vegnett/api/v4/veglenkesekvenser/3465638` | Statens vegvesen (NVDB) | hentet 2026-12-03 | høy at dette er nærmeste lenke, lav for hvilken veg som er «Britvegen» |
+| I et område på 600 × 600 m rundt adressepunktet er det **19 registrerte lyspunkter** (vegobjekttype 87), **alle på FV662**: 17 med Eier og Vedlikeholdsansvarlig «Kommune», 2 med «Fylkeskommune». Vegforvalter: Møre og Romsdal fylkeskommune | https://nvdbapiles.atlas.vegvesen.no/vegobjekter/api/v4/vegobjekter/87?kartutsnitt=97120,6980653,97720,6981253&inkluder=egenskaper,lokasjon | Statens vegvesen (NVDB) | hentet 2026-12-03 | middels-høy at registreringen sier dette, lav for at området ellers er uten lys (NVDB er ikke fullstendig for kommunale veger) |
+
+**Parameternavnene i NVDB Les v4** skiller seg fra det assistenten prøvde: `lat`/`lon` virker bare på `posisjon`, ikke på `veg`, og `kartutsnitt` virker bare på `vegobjekter`, ikke på `veglenkesekvenser`. Uten headeren `X-Client` er svaret likevel 400/200 uten innhold fra WebFetch, som ikke kan sette headere.
+
+**Ikke avklart:** vegkategori og eier for selve Britvegen (kommunal, fylkes- eller privat), om «tilbakemelding»-appen på Meld ifra er et feilskjema, og hvem som eier campusgrunnen og uteområdene (HiM, Statsbygg eller kommunen).
