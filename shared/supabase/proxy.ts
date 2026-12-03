@@ -41,10 +41,13 @@ export async function updateSession(request: NextRequest) {
   // IMPORTANT: If you remove getClaims() and you use server-side rendering
   // with the Supabase client, your users may be randomly logged out.
   //
-  // `getClaims` gir `AuthError` som data, men kaster andre feil videre (for
-  // eksempel en feilet henting av nøklene). Proxyen fornyer bare sesjonen og
-  // avgjør aldri tilgang (AR-2), så en feil her gir ikke 500 på alle sider,
-  // også de offentlige: den logges, og forespørselen går videre uten fornyelse.
+  // `getClaims` gir `AuthError` som data, også når nøklene (JWKS) ikke kan
+  // hentes: nettverksfeil, 5xx og ugyldig JSON kom som data da det ble prøvd
+  // mot den ekte klienten 2026-11-29. Bare sjeldne feil som ikke er Auth-feil,
+  // kaster. Proxyen fornyer bare sesjonen og avgjør aldri tilgang (AR-2), og et
+  // kast her ville gitt 500 på hver forespørsel, også for besøkende. Derfor
+  // står forsvaret (beslutningen 2026-11-29): feilen logges, og forespørselen
+  // går videre uten fornyelse.
   // Bare feilnavnet logges, aldri meldingen, som kan ha med verdier fra kapselen.
   try {
     await supabase.auth.getClaims();

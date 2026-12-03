@@ -489,3 +489,25 @@ test("skjemaene følger DESIGN.md: 16 px i feltene, 44 px trykkflater og maks 64
     expect((await main.boundingBox())!.width).toBeLessThanOrEqual(640);
   }
 });
+
+// Beslutningen 2026-11-29: feiler kallet til Auth ved «Logg ut», prøver appen
+// én gang til med samme tilgangsnøkkel, så refresh-tokenet blir tilbakekalt.
+test("«Logg ut» prøver å tilbakekalle sesjonen én gang til når første kall feiler", async ({ page }) => {
+  const authHeaders: (string | undefined)[] = [];
+  await page.route("**/auth/v1/logout**", async (route) => {
+    authHeaders.push(route.request().headers()["authorization"]);
+    if (authHeaders.length === 1) await route.abort("connectionrefused");
+    else await route.continue();
+  });
+  await logIn(page, BRUKER1);
+  const retried = page.waitForResponse(
+    (response) => response.url().includes("/auth/v1/logout") && response.request().method() === "POST",
+    { timeout: 10_000 },
+  );
+  await (await openMenu(page)).getByRole("button", { name: "Logg ut" }).click();
+  await expect(page).toHaveURL("/");
+  expect((await retried).status()).toBe(204);
+  expect(authHeaders).toHaveLength(2);
+  expect(authHeaders[1]).toBe(authHeaders[0]);
+  expect(authHeaders[0]).toMatch(/^Bearer /);
+});
