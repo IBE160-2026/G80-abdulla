@@ -1,0 +1,21 @@
+# Semantisk sitatsjekk 2026-12-03, kilde [33]–[48]
+Fersk assistent (kilde 33–47) og lederen selv (kilde 48), tilgang 2026-12-03. Assistenten leste bare research.md og kildene, ikke prosjektets andre dokumenter.
+
+| Ref | Påstanden i rapporten | Verdict | Hva kilden faktisk sier | Foreslått rettelse |
+|---|---|---|---|---|
+| [33] | Mistral har DPA, lagringssted ikke oppgitt | støtter | DPA-en (gjelder fra 2026-07-27) nevner ikke hosting, region eller land. Viser til underleverandørlisten og Trust Center | – |
+| [34] | «ZDR finnes bare på betalt nivå» | delvis | «available on pay-as-you-go for supported stateless API calls», for «eligible Organizations», krever søknad og godkjenning. Andre nivåer nevnes ikke | «ZDR må søkes om og finnes på pay-as-you-go for støttede API-kall». Kilden sier ikke «bare» |
+| [35] | Tribunalet avviste søksmålet i 2025, anket til EU-domstolen (C-703/25 P) | delvis | Avvist 2025-09-03, Latombe anket 2025-10-31. Saksnummeret står ikke i kilden | Ta med datoene, og hent saksnummeret fra curia eller fjern det |
+| [36] | Velg en bestemt EU-region, f.eks. Frankfurt eller Stockholm, ikke den generelle «Europe», som kan havne i London eller Zürich | delvis | Ingen generelt «Europe»-valg, bare en overskrift. «Choose a specific region: Frankfurt, Ireland, or Paris» og «London or Zurich … neither is an EU member state». Stockholm står som «North EU», men er ikke anbefalt | Fjern påstanden om «Europe». Bytt eksemplet til Frankfurt, Irland eller Paris |
+| [37] | Konto- og fakturadata, telemetri og logger behandles utenfor regionen | støtter | «account setup, configuration, and billing data may be processed … outside your region»; «Telemetry, logs, and service metadata are processed outside your region». Nevner også CDN-cache og supporttilgang | Vurder å nevne CDN-cache |
+| [38] | FixMyStreet sletter ikke, anonymiserer ved forespørsel, persondata slettes etter to år | støtter | «we do not delete reports … in most cases we will instead invite you to anonymise it». To år uten aktivitet | Nyanse: brukeren inviteres til å anonymisere selv, «i de fleste tilfeller» |
+| [39] | FixMyStreet fjerner EXIF fordi telefonmodell kan identifisere | støtter | Issue #2134 (2018), lukket som fullført med PR #2326 | Eventuelt «innført i 2018» |
+| [40] | Fiks Gata har ingen personvernerklæring og ingen behandlingsansvarlig; meldinger, med bilder, kan bli offentlige | delvis | Vilkårene (2025-03-20): «Meldinger du sender inn kan bli offentlig tilgjengelige, med unntak av din e-postadresse». Bilder nevnes bare som noe som sendes til kommuner. Vilkårssiden har ingen erklæring og ingen behandlingsansvarlig | Stryk «med bilder». Skriv «vilkårene viser ikke til noen personvernerklæring» |
+| [41] | iOS: GPS fjernes avhengig av kamera eller bibliotek og format; enhet og tidspunkt beholdes | delvis | Bug 263192 (gjenåpnet 2023-10): kameraopplasting fjerner GPS uansett; «we convert the image to JPEG, stripping EXIF data». Ingenting om enhet og tidspunkt | «Enhet og tidspunkt beholdes» har ikke støtte. Kamerastien kan fjerne mer enn GPS |
+| [42] | iOS 16.4: GPS fjernes, andre felt beholdes; avhenger av format | delvis | «the other Exif data is now kept intact», uten å nevne felt. Fra 16.4 fjernes GPS med begge formater | Format betydde bare før 16.4. Stryk «og av formatet» |
+| [43] | Android sier ingenting om at metadata fjernes | støtter | Photo picker-siden nevner ikke EXIF, metadata eller posisjon | – |
+| [44] | DSA ikke innlemmet i EØS-avtalen | støtter | «DSA er foreløpig ikke innlemmet i EØS-avtalen» (2026-06-05) | – |
+| [45] | Innføringen i Norge er forsinket | støtter | Publisert 2026-01-30, ingen ny dato satt | Publiseringsdato 2026-01-30, ikke «ukjent» |
+| [46] | Fiktive navn på ekte personer er pseudonymisering | ikke nåbar | HTTP 403 | Sjekk manuelt i nettleser |
+| [47] | – | finnes ikke | Hull i nummereringen, [47] er aldri sitert | Gjør hullet kjent (renummerering ville bryte memlog-referansene) |
+| [48] | Mistral: slå av «Anonymous improvement data» | delvis | Reservasjon for API finnes: Admin panel → Privacy → «Data usage for improving our services». Uttrykket «Anonymous improvement data» står ikke lenger på siden (lederen hentet siden med curl) | Bytt navnet på innstillingen |
