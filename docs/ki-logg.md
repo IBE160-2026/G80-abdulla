@@ -2,7 +2,7 @@
 
 Logg over hvordan KI (Claude Code med BMAD-skills) er brukt i prosjektet. Hver økt har en egen oppføring: hva jeg ba om, hva KI foreslo, hva jeg bestemte, og hvilke commits det førte til. Detaljerte beslutninger med begrunnelse ligger i [beslutninger/](beslutninger/).
 
-**Verktøy:** Claude Code (CLI) med BMAD-skillene `bmad-product-brief`, `bmad-prd` og `bmad-ux` (september og oktober), og fra 28. oktober også `bmad-deep-recon`, `bmad-architecture`, `bmad-create-epics-and-stories`, `bmad-sprint-planning`, `bmad-build`, `bmad-code-review`, `bmad-walkthrough`, `bmad-retrospective`, `bmad-advanced-elicitation` og `bmad-help`, designskillen Impeccable og prosjektskillen `sesjonslogg`. Hver økt er også logget i [.logs/ali-yousef-abdulla/](../.logs/ali-yousef-abdulla/), og oppføringene under lenker dit.
+**Verktøy:** Claude Code (CLI) med BMAD-skillene `bmad-product-brief`, `bmad-prd` og `bmad-ux` (september og oktober), og fra 28. oktober også `bmad-deep-recon`, `bmad-architecture`, `bmad-create-epics-and-stories`, `bmad-sprint-planning`, `bmad-build`, `bmad-code-review`, `bmad-review`, `bmad-walkthrough`, `bmad-retrospective`, `bmad-advanced-elicitation` og `bmad-help`, designskillen Impeccable og prosjektskillen `sesjonslogg`. Hver økt er også logget i [.logs/ali-yousef-abdulla/](../.logs/ali-yousef-abdulla/), og oppføringene under lenker dit.
 
 ---
 
@@ -384,9 +384,100 @@ Logg over hvordan KI (Claude Code med BMAD-skills) er brukt i prosjektet. Hver �
 
 **Jeg bestemte:** `docs/planning-artifacts/` er den ene kilden, og `DESIGN.md` ligger bare i roten. Avvist: `docs/` som kilde, og `DESIGN.md` også i planning-artifacts. Detaljer: [en-kilde-for-brief-prd-ux](../.logs/ali-yousef-abdulla/926-2026-11-27-14-54-56-en-kilde-for-brief-prd-ux.md).
 
+### Chore-PR for loggene
+**KI gjorde:** Samlet loggene for PR #123 og #124 i en chore-PR, så de ikke ble liggende lokalt. PR #125 (`28e5ad7`). Detaljer: [logg-flettet-123-124](../.logs/ali-yousef-abdulla/925-2026-11-27-15-15-49-logg-flettet-123-124.md).
+
 ### Retrospektiv for hele v1
 **Ba om:** `bmad-retrospective`. Alle fire epics hadde allerede en retro, så jeg valgte en samlet retro for hele v1.
 
 **KI gjorde:** Lest de fire retroene, `sprint-status.yaml`, 74 øktlogger og `git`/`gh`, og skrevet [epic-v1-retro-2026-11-27.md](implementation-artifacts/epic-v1-retro-2026-11-27.md) med funn (alle med kilde), oppfølging av 18 handlingspunkter (17 er `done`) og atferdssjekk. KI rettet også sitt eget tall: det er 18 stories, ikke 17.
 
 **Jeg bestemte:** verdiktet accepted-with-open-items, og at KI skulle gjøre bokføringen i `issues.md` og skrive prosessregelen om uprøvde premisser i `docs/coaching-plan.md` i samme PR. Detaljer: [retrospektiv-for-hele-v1](../.logs/ali-yousef-abdulla/924-2026-11-27-15-26-25-retrospektiv-for-hele-v1.md).
+
+---
+
+## 2026-11-29: Testdekningen og de åpne punktene i fire bolker
+
+### Testdekningen oppdatert
+**Ba om:** Oppdatere `docs/testdekning.md` med testene som er lagt til siden Story 4.3 (handlingspunkt 3 fra retroen for hele v1).
+
+**KI gjorde:** Førte de nye testene inn under FR-1, FR-2, FR-5, NFR-5 og NFR-8, og målte `npm run test:unit` på nytt (94 filer, 1 204 tester). Bare det som kunne pekes på i repoet, ble skrevet. PR #127 (`f98d0e9`). Flettingen av PR #126 (retroen) ga to ganger `504 Gateway Timeout` fra GitHubs GraphQL-API og ble fullført via REST-API-et.
+
+### Gjennomgang av 60 åpne punkter
+**Ba om:** Fullføre de 60 åpne punktene i `issues.md`.
+
+**KI foreslo:** Sorterte punktene i fem grupper (bare jeg kan gjøre dem, trenger en beslutning, kan verifiseres, kan gjøres, blandet) og sa rett ut at KI ikke kunne fullføre alle.
+
+**Jeg bestemte:** «verifiser og lukk med bevis» (16 punkter) og «dokumenter og små kodeendringer» (10 punkter) først. Punktene som trengte en beslutning fra meg, ble tatt i fire bolker etterpå.
+
+**KI gjorde:**
+- **Verifisere og lukke:** 14 av 16 punkter lukket med bevis, blant annet manifestet kontrollert mot demoen og 38 CI-kjøringer gått gjennom. To står fortsatt med ny notis: `python.exe` blokkert av programkontrollen, og ESLint 9.39.5 «no longer supported». KI fant også at den ekte `auth-js` gir JWKS-feil som data, så try/catch i proxyen dekker bare sjeldne kast. PR #128 (`9bc9d44`).
+- **Dokumenter:** briefen følger PRD-en (statusflyt, egen bekreftelse, «Mine rapporter» og valgt KI-leverandør), PRD §8 sier at v1 bare bruker oppdiktede testdata, ny `research-beslutningslogg.md`, `PRODUCT.md` oppdatert, og avvikene i Story 2.3 ført i spec-en. PR #129 (`ac39d82`).
+- **Kode:** `next start` avslutter nå med kode 1 ved ugyldig `.env` i stedet for å svare 500, bildesjekken godtar tom filtype med kjent endelse, og en ny e2e-test sjekker den norske feilsiden og «Prøv igjen». Premisset i hvert punkt ble prøvd før rettelsen, og testene ble mutasjonssjekket. KI-ens egen første e2e-sjekk var feil (`framenavigated` fyrer også ved `replaceState`) og ble rettet. PR #130 (`279b8bd`).
+
+### Bolk 1: «før drift»
+**Jeg bestemte:** lukke alle ni «før drift»-punktene som bevisst utenfor v1. Avvist: holde personvern åpent, eller la alle stå.
+
+**KI gjorde:** Førte de fire som manglet, inn i «Deferred»-tabellen i arkitekturen (personvern for drift, grenser for opplasting og `sharp`, plattformgrenser, og «Send inn» bak et ekte KI-forslag), så alt som må gjøres før drift, står på ett sted. PR #131 (`4950cc1`).
+
+### Bolk 2: fire UX-valg
+**Jeg bestemte:** KI-ens anbefaling i alle fire: innloggede sendes bort fra innloggingssidene, fokus etter innlogging godtas som det er, bildet på detaljsiden får en fast 4:3-boks, og «Gjør bildet mindre …» vises når skaleringen tar mer enn 300 ms. Minnebruken for bilder på 48–50 MP godtas for v1.
+
+**KI gjorde:** Tre commits med nye e2e-tester, oppdaterte `EXPERIENCE.md` og `ux-beslutningslogg.md`, og kjørte hele `npm test` grønt fra en ren klone (335 Playwright-tester). PR #132 (`cb47650`).
+
+**Detaljer:** [oppdater-testdekning](../.logs/ali-yousef-abdulla/923-2026-11-29-14-53-28-oppdater-testdekning.md), [lukk-verifiserte-punkter](../.logs/ali-yousef-abdulla/922-2026-11-29-15-02-52-lukk-verifiserte-punkter.md), [dokumenter-fra-issues](../.logs/ali-yousef-abdulla/921-2026-11-29-15-06-35-dokumenter-fra-issues.md), [kode-fra-issues](../.logs/ali-yousef-abdulla/920-2026-11-29-15-26-17-kode-fra-issues.md), [bolk-1-for-drift](../.logs/ali-yousef-abdulla/919-2026-11-29-16-06-28-bolk-1-for-drift.md), [bolk-2-ux](../.logs/ali-yousef-abdulla/918-2026-11-29-17-17-30-bolk-2-ux.md).
+
+---
+
+## 2026-12-03: Bolk 3, research og sikkerhet i demoen
+
+### Bolk 3: «Logg ut» og proxyen
+**Jeg bestemte (2026-11-29):** KI-ens anbefalinger: «Logg ut» prøver én gang til å trekke tilbake økten hvis utloggingen feiler, try/catch rundt `getClaims()` i proxyen står, og Supabase CLI 3.x utsettes til etter v1.
+
+**KI gjorde:** `user-menu.tsx` kaller `auth.admin.signOut` én gang etter 2 s når `signOut` gir en feil, og en vakttest tillater bare dette admin-kallet. AD-3 og arkitekturloggen er oppdatert. Hele `npm test` var grønn fra en ren klone (337 Playwright-tester). PR #133 (`5d6df8e`).
+
+### Bolk 4: research
+**Ba om:** Research med `bmad-deep-recon` på Fiks Gata og Molde kommunes «Meld ifra», hvem som eier belysningen og stiene ved campus, og å fylle ut `competition.md`. Etter `bmad-help`: `bmad-review` på resultatet, en PRD-oppdatering med forskjellen fra Fiks Gata, og å fullføre personvernresearchen.
+
+**Jeg bestemte:** A, B og C, men ikke norske brukerstemmer (D) eller de manuelle punktene. Ingen testmeldinger og ingen innlogging i andres tjenester.
+
+**KI gjorde:**
+- Tillegg i brukerstemme-researchen med 12 nye kilder, verifisert med `curl` og NVDB: Fiks Gata har «sett» og «fikset» som fritekst, og alle innloggede kan markere «løst». Kommunen driver gatelysene ved campus.
+- `bmad-review` ga 11 forslag, og alle ble tatt inn, blant annet rettelser av tre presisjonsfeil.
+- PRD §1 skiller LocalFix fra Fiks Gata: én-trykks bekreftelse som teller og sorterer, og at bare moderator setter **Løst**. Ingen krav er endret. Briefen følger PRD-en.
+- Personvernresearchen: alle 48 kildene er sjekket på nytt (24 støtter, 17 delvis, 6 ikke nåbare, ingen sier det motsatte). Ingen anbefaling er endret.
+- Et forsøk på å hente sider som ga 403, med nettleser-identitet ble stoppet av tillatelsessystemet og ble ikke gjentatt.
+
+PR #134 (`de42bbc`).
+
+### Sikkerhet i Supabase-prosjektet for demoen
+**Ba om:** Lukke de to sikkerhetspunktene fra demoen: slette Supabase-tokenen fra oppsettet og rotere den hemmelige nøkkelen, siden 15 tegn av den var skrevet ut i en økt.
+
+**KI gjorde:** Sjekket først at verken tokenen eller den hemmelige nøkkelen brukes av noe (Vercel har bare URL, offentlig nøkkel og mock, og testene henter nøkkelen fra den lokale Supabase), og kontrollerte demoen etterpå. KI har ikke tilgang til kontoen.
+
+**Jeg gjorde:** slettet tokenen og roterte nøkkelen i Supabase-dashbordet.
+
+**Detaljer:** [bolk-3-logg-ut-og-proxy](../.logs/ali-yousef-abdulla/917-2026-12-03-09-27-53-bolk-3-logg-ut-og-proxy.md), [bolk-4-research](../.logs/ali-yousef-abdulla/916-2026-12-03-09-59-57-bolk-4-research.md), [supabase-sikkerhet](../.logs/ali-yousef-abdulla/915-2026-12-03-11-39-26-supabase-sikkerhet.md).
+
+---
+
+## 2026-12-05 til 2026-12-06: README for sensor
+
+**Ba om:** `bmad-help` viste at alle BMad-stegene for v1 var ferdige, og at README-en var det viktigste som gjensto før innlevering. Jeg ba om `bmad-review` på README-en.
+
+**KI gjorde:**
+- **Første gjennomgang (2026-12-05):** fire linser (adversarial, edge-case, structure og prose) med 39 funn. Seks feil ble sjekket mot repoet, blant annet «AD-1 til AD-15» (arkitekturen har AD-16) og «5 MB» mot «5 MiB». README-en ble ikke endret.
+- **Seks feil rettet:** `test:unit` (15 s) og `test:db` (54 s) målt i en ny klone, og `docs/tilbakemelding-prd.md` flyttet til `docs/tilbakemeldinger/`. PR #135 (`ca6d3ff`).
+- **Ny struktur:** «Kom i gang», som hadde 13 underseksjoner, ble delt i Kom i gang, Bruke appen, Kjør testene, Feilsøking og For utviklere, og dokumentasjonstabellen fikk fire nye rader. Tabeller og seksjoner som ikke skulle skrives om, ble kopiert ordrett med et skript. Prosaen gikk fra 3 174 til 2 889 ord. PR #136 (`f0c614c`).
+- **Andre gjennomgang:** 45 funn. De viktigste for sensor: portkonflikter med andre Supabase-prosjekter, at testene trenger `.env`, at første `test:db` laster ned `pg_prove`, og at KI-mocken bare var forklart for utviklere.
+- **Funnene tatt inn:** «Rask vei for sensor» øverst, tre portfeil i Feilsøking, mocken under «Som bruker», «Begrensninger i v1» og en utvidet «Arbeidsflyt». Påstandene ble sjekket mot koden, og mot at alle 18 story-spec-ene har en «Review Triage Log». PR #137.
+- **KI-loggen:** oppføringene fra 2026-11-29 til 2026-12-06 er skrevet fra øktloggene i `.logs/`.
+
+**Rettet underveis:** Den første push-en og PR-en ble stoppet av tillatelsessystemet, til jeg sa ja. En loggcommit som ble pushet til PR-branchen, startet CI på nytt for #135. Etter det havnet loggene på egne `logg/…-flettet`-brancher.
+
+**Jeg bestemte:**
+- rette de seks feilene først, så resten av forslagene fra første runde
+- fra andre runde: de fem viktigste funnene for sensor, pluss begrensninger i v1 og arbeidsflyt. Resten ble valgt bort.
+- KI-loggen fylles ut for øktene fra 2026-11-29 til 2026-12-06
+
+**Detaljer:** [readme-review](../.logs/ali-yousef-abdulla/914-2026-12-05-11-44-57-readme-review.md).
