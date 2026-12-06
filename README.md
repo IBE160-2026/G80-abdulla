@@ -25,11 +25,33 @@ _Til venstre lista på mobil (360 px), til høyre detaljsiden med moderatorpanel
 
 **Offentlig demo:** [https://g80-abdulla.vercel.app](https://g80-abdulla.vercel.app). Demoen har de samme oppdiktede testdataene og testbrukerne som den lokale appen (se [Testbrukere](#testbrukere)), og KI-en er i mock-modus. Registrering av nye kontoer er slått av. Alle som har lenken, kan logge inn med testbrukerne og se det andre skriver, så demoen tar ikke imot ekte personopplysninger. Den kjører på Vercel og Supabase Cloud (eu-west-1, Irland) og følger `main`, men er ikke appen satt i drift. Det som teller for vurderingen, er den lokale appen etter stegene under.
 
+### Begrensninger i v1
+
+Dette er bevisste valg i [PRD-en (§6.2)](docs/planning-artifacts/prds/prd-LocalFix-2026-09-18/prd.md#62-ute-av-omfang-for-v1) og kjente hull i [testdekningen](docs/testdekning.md):
+
+- Appen kjører bare lokalt med oppdiktede testdata og er ikke satt i drift for ekte brukere. Den offentlige demoen er heller ikke drift.
+- Glemt passord og sletting av konto finnes ikke, og en rapport kan ikke redigeres eller slettes etter innsending. Moderatorrollen kan bare gis med SQL.
+- Ingen varsler, sanntidsoppdatering, kart eller kobling til kommunen.
+- KI-en er i mock-modus lokalt. Cloudflare Workers AI er valgt etter SM-5-testen, mens Groq og Mistral ikke er målt.
+- Appen kan installeres som PWA, men har ingen service worker, så den virker ikke uten nett. Å legge den til på hjemskjermen er ikke prøvd på en telefon.
+- README-stegene er prøvd av utvikleren på Windows 11 og i CI på Ubuntu, men ikke av en som ikke kjenner prosjektet, og ikke på macOS. Tilgjengeligheten er sjekket med axe og tastatur, men ikke med skjermleser.
+
 ## Kom i gang
 
 Appen kjører helt lokalt. Du trenger ingen nøkler, kontoer eller betalte tjenester: databasen, innloggingen og bildelagringen kjører i Docker, og KI-en er i mock-modus.
 
 Stegene er prøvd på Windows 11 og på Ubuntu i CI (GitHub Actions). macOS er ikke prøvd. Står du fast, se [Feilsøking](#feilsøking).
+
+### Rask vei for sensor
+
+Har du 15–20 minutter, holder dette:
+
+1. Følg steg 1–3 under. Med Docker Desktop og Node 24 på plass tar det rundt 10 minutter første gang, mest for å laste ned Docker-bildene.
+2. Logg inn med [testbrukerne](#testbrukere), og prøv appen [som bruker](#som-bruker) og [som moderator](#som-moderator).
+3. Kjør de to raskeste delene av testene. `npm run test:unit` tok 15 sekunder og trenger ikke Supabase. `npm run test:db` tok 54 sekunder med Supabase i gang og Docker-bildet `supabase/pg_prove` lastet ned fra før. Første gang tar den lenger tid, fordi bildet lastes ned. Begge er målt 2026-12-06.
+4. Hele `npm test`, også de rundt 280 Playwright-testene, tar nesten 30 minutter første gang. Den kjøres på en ny Ubuntu-kjører hos GitHub ved hver pull request mot `main` som endrer kode. Kjøringene og tiden for hvert steg står under [Actions → npm test](https://github.com/IBE160-2026/G80-abdulla/actions/workflows/npm-test.yml).
+
+Får du ikke Docker til å virke, viser [skjermopptaket](docs/skjermbilder/kjerneflyt.webm) kjerneflyten.
 
 ### 1. Installer Docker Desktop først
 
@@ -87,7 +109,7 @@ cp .env.example .env
 npm run dev
 ```
 
-Åpne [http://localhost:3000](http://localhost:3000). Lista viser åtte rapporter fra testdataene, nyeste først, som på skjermbildet øverst.
+Åpne [http://localhost:3000](http://localhost:3000), eller adressen `npm run dev` skriver ut hvis port 3000 er i bruk (se [Feilsøking](#feilsøking)). Lista viser åtte rapporter fra testdataene, nyeste først, som på skjermbildet øverst.
 
 **Første oppstart tar tid.** Første gang laster `npx supabase start` ned sju Docker-bilder, til sammen omtrent 1,1 GB (omtrent 4 GB på disk etter utpakking). Ved en måling 2026-11-22 tok det 7 minutter og 25 sekunder, og på en linje med 2–5 Mbit/s tok det omtrent 55 minutter. Senere oppstarter tok 37 sekunder, fordi bildene ligger lagret i Docker.
 
@@ -133,7 +155,7 @@ Svaret skal være `UPDATE 1`. Står det `UPDATE 0`, finnes ikke e-postadressen, 
 
 - **Lista** viser alle synlige rapporter, nyeste først. Hvert kort viser kategori, status, oppsummering eller beskrivelse og «N har sett dette», og åpner detaljsiden med hele rapporten, bildet og «Sist oppdatert».
 - **Filtrere og sortere:** brikkene over kortene filtrerer på kategori og status, og sorteringen bytter mellom «Nyeste» og «Flest har sett». Valget står i adressen, for eksempel `?category=lighting&status=new&sort=confirmations`, så en omlasting eller en delt lenke gir samme visning. Når du er innlogget, står «Mine rapporter» først i brikkeraden og viser bare rapportene du selv har registrert.
-- **Registrere:** «Registrer problem» i topplinja (fra 640 px) eller «+»-knappen på lista (under 640 px). Når du forlater beskrivelsen, foreslår KI-en kategori og en kort oppsummering du kan endre. Får den det ikke til, velger du kategori selv. Du kan legge ved et bilde (JPEG, PNG eller WebP). Store bilder gjøres mindre i nettleseren før de sendes, grensen er 5 MiB, og serveren fjerner posisjon og andre metadata fra bildet før det lagres.
+- **Registrere:** «Registrer problem» i topplinja (fra 640 px) eller «+»-knappen på lista (under 640 px). Når du forlater beskrivelsen, foreslår KI-en kategori og en kort oppsummering du kan endre. Får den det ikke til, velger du kategori selv. Lokalt er KI-en i mock-modus og velger kategori etter ord i beskrivelsen: «gatelys» eller «lys» gir Belysning, «søppel» gir Søppel, «hærverk» eller «knust» gir Skadeverk, og «hull» eller «fortau» gir Vei og fortau. Andre beskrivelser gir Annet. Oppsummeringen er første setning i beskrivelsen. Skriv `ingenforslag` i beskrivelsen for å se skjemaet uten forslag. Du kan legge ved et bilde (JPEG, PNG eller WebP). Store bilder gjøres mindre i nettleseren før de sendes, grensen er 5 MiB, og serveren fjerner posisjon og andre metadata fra bildet før det lagres.
 - **Bekrefte:** «Jeg har også sett dette» på detaljsiden til en annens rapport, én gang per rapport. Telleren går opp med én.
 - **Bilder:** i testdataene har «Slukkede gatelys på gangveien» og «Hull i asfalten ved P2» bilde, og kortene deres i lista har et lite bildeikon. Bildet hentes med en signert lenke som virker i 60 sekunder, så last siden på nytt hvis det ikke vises.
 
@@ -152,7 +174,7 @@ Reglene håndheves i databasen, ikke bare i grensesnittet. En vanlig bruker som 
 
 ## Kjør testene
 
-Testene trenger Docker Desktop og lokal Supabase, så start Supabase først. Nettleseren til Playwright installerer du én gang:
+Testene trenger det samme som appen: avhengighetene fra `npm ci`, fila `.env` og lokal Supabase i gang (se [Start appen](#3-start-appen)). Uten `.env` stopper testene med en melding om at en variabel mangler. Nettleseren til Playwright installerer du én gang:
 
 ```sh
 npx supabase start
@@ -182,7 +204,7 @@ Utskriften viser antall tester som besto. `npx playwright show-report` åpner ra
 
 **Forventet tid:** 10–16 minutter for `npm test`, og nesten 30 minutter første gang med alt som skal lastes ned. Ved en måling 2026-11-22 i en ny klone, uten Docker-bilder og Chromium fra før, tok `npm ci` 39 s, `npx supabase start` 7 min 25 s, `npx playwright install chromium` 2 min 27 s og første `npm test` 15 min 41 s, til sammen 27 minutter. Mest tid går til de rundt 280 Playwright-testene, `db reset` og `next build`.
 
-**Har du kort tid?** Kjør de to raskeste delene: `npm run test:unit` tok 15 sekunder (uten Supabase), og `npm run test:db` tok 54 sekunder med Supabase i gang (målt 2026-12-06). Hele `npm test`, også Playwright, kjøres på en ny Ubuntu-kjører hos GitHub ved hver pull request mot `main` som endrer kode. Kjøringene og tiden for hvert steg står under [Actions → npm test](https://github.com/IBE160-2026/G80-abdulla/actions/workflows/npm-test.yml).
+Har du kort tid, se [Rask vei for sensor](#rask-vei-for-sensor).
 
 Hvilke tester som dekker hvert krav (FR-1–FR-9, NFR-1–NFR-8 og SM-1–SM-7), hva som er sjekket for hånd, og hvor det er hull, står i [docs/testdekning.md](docs/testdekning.md).
 
@@ -207,9 +229,15 @@ Bytt til Node 24 som beskrevet under [Forutsetninger](#2-forutsetninger), og kj�
 
 **`npx supabase start` stopper med `toomanyrequests: Rate exceeded`.** `public.ecr.aws` stenger for mange forespørsler. Supabase CLI prøver på nytt selv, og to av bildene (`postgres-meta` og `kong`) kan da komme fra `ghcr.io/supabase/`. Stopper kommandoen likevel, kjører du `npx supabase start` på nytt. Bildene som allerede er lastet ned, beholdes.
 
+**`npx supabase start` sier at en port er i bruk** (`port is already allocated`). Et annet Supabase-prosjekt på maskinen bruker trolig de samme portene, for eksempel 54321 og 54322. `npx supabase stop --all` stopper alle lokale Supabase-prosjekter og beholder dataene deres. Kjør så `npx supabase start` på nytt.
+
+**Port 3000 er i bruk.** `npm run dev` bytter da til en ledig port, for eksempel 3001, og skriver ut adressen. Åpne den. På `http://localhost:3000` svarer et annet program, kanskje en annen app.
+
 **Appen stopper og sier at en variabel mangler.** `.env` finnes ikke, eller den mangler en verdi. Kopier eksempelfila med `cp .env.example .env`, som under [Start appen](#3-start-appen).
 
 **`npm test` sier at `chrome-headless-shell.exe` mangler.** Første gang laster `npx playwright install chromium` ned nettleseren, og `npx supabase test db` laster ned Docker-bildet `supabase/pg_prove`. Brytes nedlastingen, kan kommandoen likevel avslutte uten feil. Kjør den da på nytt.
+
+**`npm test` stopper med `http://localhost:3100 is already used`.** Playwright starter appen selv på port 3100 og bruker ikke en server som kjører fra før. Ofte er det en `next start` fra en tidligere testkjøring som ikke ble avsluttet. Finn og stopp prosessen (`netstat -ano | findstr :3100` på Windows, `lsof -i :3100` ellers), og kjør `npm test` på nytt.
 
 **Bildet feiler med «Kunne ikke laste opp bildet. Prøv igjen.»** Går en rapport uten bilde gjennom, står årsaken i serverloggen (terminalen der `npm run dev` eller `next start` kjører). Linjen `createReport bilde_unavailable` betyr at `sharp` ikke lar seg laste på maskinen (kjør `npm ci` på nytt, og sjekk at programkontrollen ikke blokkerer filene i `node_modules/@img`). `createReport opplasting_<kode>` betyr at lagringen svarte med en feil (sjekk at `npx supabase status` viser at Storage kjører). Loggen har aldri filnavn, sti eller tekst fra rapporten.
 
@@ -219,12 +247,12 @@ Bytt til Node 24 som beskrevet under [Forutsetninger](#2-forutsetninger), og kj�
 
 Alle variablene står i `.env.example`, og `shared/lib/env.ts` validerer dem når appen starter. Mangler en verdi, stopper appen med en melding som sier hvilken variabel det gjelder. `.env` står i `.gitignore`, og repoet har ingen nøkler.
 
-| Variabel                                | Standard                 | Forklaring                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| --------------------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SUPABASE_URL`              | `http://127.0.0.1:54321` | Adressen til lokal Supabase                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`  | lokal standardnøkkel     | Den offentlige nøkkelen fra `npx supabase status`                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `AI_PROVIDER`                           | `mock`                   | `mock` trenger ingen nøkkel og gjør ingen nettverkskall: den svarer etter nøkkelord (for eksempel «gatelys» gir Belysning, «søppel» gir Søppel, «hull» gir Vei og fortau, «hærverk» gir Skadeverk, ellers Annet), og testordet `ingenforslag` i teksten gir ingen forslag. `openai` bruker et OpenAI-kompatibelt API (`POST {AI_BASE_URL}/chat/completions`). Svaret valideres alltid, og feil, ugyldig svar eller mer enn 5 sekunder gir «ingen forslag». Høyst 2000 tegn av beskrivelsen sendes |
-| `AI_BASE_URL`, `AI_MODEL`, `AI_API_KEY` | tomme                    | Påkrevd bare når `AI_PROVIDER=openai`                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Variabel                                | Standard                 | Forklaring                                                                                                                                                                                                                                                                                                                                               |
+| --------------------------------------- | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`              | `http://127.0.0.1:54321` | Adressen til lokal Supabase                                                                                                                                                                                                                                                                                                                              |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`  | lokal standardnøkkel     | Den offentlige nøkkelen fra `npx supabase status`                                                                                                                                                                                                                                                                                                        |
+| `AI_PROVIDER`                           | `mock`                   | `mock` trenger ingen nøkkel og gjør ingen nettverkskall, og svarer etter nøkkelord i beskrivelsen (se [Som bruker](#som-bruker)). `openai` bruker et OpenAI-kompatibelt API (`POST {AI_BASE_URL}/chat/completions`). Svaret valideres alltid, og feil, ugyldig svar eller mer enn 5 sekunder gir «ingen forslag». Høyst 2000 tegn av beskrivelsen sendes |
+| `AI_BASE_URL`, `AI_MODEL`, `AI_API_KEY` | tomme                    | Påkrevd bare når `AI_PROVIDER=openai`                                                                                                                                                                                                                                                                                                                    |
 
 ### Lokal Supabase
 
@@ -309,7 +337,13 @@ De eksakte versjonene står i `package.json` og Stack-tabellen i [arkitekturen](
 
 ## Arbeidsflyt
 
-Planleggingen følger BMAD: product brief → PRD → UX → arkitektur → epics og stories. Implementeringen gjøres med Claude Code. Hver story utvikles i en egen branch og flettes inn via en pull request.
+Prosjektet er planlagt og bygd med Claude Code og BMAD-metoden. [docs/ki-logg.md](docs/ki-logg.md) viser for hver økt hva KI-en foreslo, hva jeg bestemte og hva jeg avviste, og [docs/coaching-plan.md](docs/coaching-plan.md) beskriver hvordan jeg bruker Claude Code som coach.
+
+- **Planlegging:** product brief → PRD → UX → arkitektur → epics og stories, med research der beslutningene trengte det. Valgene i hver fase står i [beslutningsloggene](docs/beslutninger/).
+- **Hver story:** en spec med akseptansekriterier i [docs/implementation-artifacts/](docs/implementation-artifacts/), en egen branch og en pull request inn i `main`. Før fletting er koden sjekket av flere uavhengige KI-gjennomganger, blant annet Blind Hunter og Edge Case Hunter, og hvert funn er vurdert i spec-ens «Review Triage Log».
+- **CI:** `npm test` kjører på en ny Ubuntu-kjører ved hver pull request mot `main` ([npm-test.yml](.github/workflows/npm-test.yml)).
+- **Retro:** etter hver epic og for hele v1. Handlingspunktene følges opp i `sprint-status.yaml`.
+- **Sesjonslogg:** hver arbeidsøkt med Claude Code er logget i [.logs/](.logs/) med oppgave, plan og resultat, og åpne punkter samles i `issues.md`.
 
 ## Medlemmer
 
