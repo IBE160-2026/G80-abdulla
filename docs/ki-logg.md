@@ -470,7 +470,7 @@ PR #134 (`de42bbc`).
 - **Seks feil rettet:** `test:unit` (15 s) og `test:db` (54 s) målt i en ny klone, og `docs/tilbakemelding-prd.md` flyttet til `docs/tilbakemeldinger/`. PR #135 (`ca6d3ff`).
 - **Ny struktur:** «Kom i gang», som hadde 13 underseksjoner, ble delt i Kom i gang, Bruke appen, Kjør testene, Feilsøking og For utviklere, og dokumentasjonstabellen fikk fire nye rader. Tabeller og seksjoner som ikke skulle skrives om, ble kopiert ordrett med et skript. Prosaen gikk fra 3 174 til 2 889 ord. PR #136 (`f0c614c`).
 - **Andre gjennomgang:** 45 funn. De viktigste for sensor: portkonflikter med andre Supabase-prosjekter, at testene trenger `.env`, at første `test:db` laster ned `pg_prove`, og at KI-mocken bare var forklart for utviklere.
-- **Funnene tatt inn:** «Rask vei for sensor» øverst, tre portfeil i Feilsøking, mocken under «Som bruker», «Begrensninger i v1» og en utvidet «Arbeidsflyt». Påstandene ble sjekket mot koden, og mot at alle 18 story-spec-ene har en «Review Triage Log». PR #137.
+- **Funnene tatt inn:** «Rask vei for sensor» øverst, tre portfeil i Feilsøking, mocken under «Som bruker», «Begrensninger i v1» og en utvidet «Arbeidsflyt». Påstandene ble sjekket mot koden, og mot at alle 18 story-spec-ene har en «Review Triage Log». PR #137 (`4a14a87`).
 - **KI-loggen:** oppføringene fra 2026-11-29 til 2026-12-06 er skrevet fra øktloggene i `.logs/`.
 
 **Rettet underveis:** Den første push-en og PR-en ble stoppet av tillatelsessystemet, til jeg sa ja. En loggcommit som ble pushet til PR-branchen, startet CI på nytt for #135. Etter det havnet loggene på egne `logg/…-flettet`-brancher.
