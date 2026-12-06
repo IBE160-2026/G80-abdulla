@@ -29,6 +29,8 @@ Gruppeprosjekt (G80) i **IBE160 Programmering med KI** ved Høgskolen i Molde, h
 
 Appen kjører helt lokalt. Du trenger ingen nøkler, kontoer eller betalte tjenester: databasen, innloggingen og bildelagringen kjører i Docker, og KI-en er i mock-modus.
 
+Stegene er prøvd på Windows 11 og på Ubuntu i CI (GitHub Actions). macOS er ikke prøvd.
+
 ### 1. Installer Docker Desktop først
 
 Lokal Supabase kjører i Docker, så uten Docker starter ikke appen.
@@ -137,7 +139,7 @@ Svaret skal være `UPDATE 1`. Står det `UPDATE 0`, finnes ikke e-postadressen, 
 
 - **Lista** viser alle synlige rapporter, nyeste først. Hvert kort viser kategori, status, oppsummering eller beskrivelse og «N har sett dette», og åpner detaljsiden med hele rapporten, bildet og «Sist oppdatert».
 - **Filtrere og sortere:** brikkene over kortene filtrerer på kategori og status, og sorteringen bytter mellom «Nyeste» og «Flest har sett». Valget står i adressen, for eksempel `?category=lighting&status=new&sort=confirmations`, så en omlasting eller en delt lenke gir samme visning. Når du er innlogget, står «Mine rapporter» først i brikkeraden og viser bare rapportene du selv har registrert.
-- **Registrere:** «Registrer problem» i topplinja (fra 640 px) eller «+»-knappen på lista (under 640 px). Når du forlater beskrivelsen, foreslår KI-en kategori og en kort oppsummering du kan endre. Får den det ikke til, velger du kategori selv. Du kan legge ved et bilde (JPEG, PNG eller WebP, høyst 5 MB), og serveren fjerner posisjon og andre metadata fra bildet før det lagres.
+- **Registrere:** «Registrer problem» i topplinja (fra 640 px) eller «+»-knappen på lista (under 640 px). Når du forlater beskrivelsen, foreslår KI-en kategori og en kort oppsummering du kan endre. Får den det ikke til, velger du kategori selv. Du kan legge ved et bilde (JPEG, PNG eller WebP). Store bilder gjøres mindre i nettleseren før de sendes, grensen er 5 MiB, og serveren fjerner posisjon og andre metadata fra bildet før det lagres.
 - **Bekrefte:** «Jeg har også sett dette» på detaljsiden til en annens rapport, én gang per rapport. Telleren går opp med én.
 
 En besøkende som prøver å registrere eller bekrefte, sendes til innlogging og tilbake.
@@ -170,6 +172,8 @@ npx playwright install chromium
 npm test
 ```
 
+På Linux trenger Chromium også systembiblioteker. Bruk da `npx playwright install --with-deps chromium`, som CI gjør. Kommandoen installerer bibliotekene med `sudo`.
+
 `npm test` kjører alt med én kommando: først Vitest (ren logikk og komponenter i `features/` og `shared/`, og sjekker av Playwright-oppsettet i `playwright.config.test.ts` og av Vitest-oppsettet i `vitest.config.test.ts`), så databasetestene og til slutt Playwright (`e2e/`). Databasetestene tilbakestiller den lokale databasen (`npx supabase db reset`), tester lesereglene og bildereglene med pgTAP (`npx supabase test db`, filene i `supabase/tests/`), logger inn med hver testbruker i tabellen over og lager signerte lenker til testbildene. Testene som laster opp bilder, rydder bildelagringen selv etterpå, med service-role-nøkkelen fra `npx supabase status -o env`, så `db reset` ikke trengs først. Playwright tilbakestiller den lokale databasen (`npx supabase db reset`), bygger appen (`next build`) og starter den med `next start` på port 3100, så en åpen `npm run dev` på port 3000 ikke blir testet. KI-en går alltid i mock-modus i testene, også om `.env` har `AI_PROVIDER=openai`. Testene kjører i to skjermbredder, 360 og 1280 px, og sjekker tilgjengelighet med axe. Til slutt kjører prosjektet `reset` testene som trenger andre data enn seed (lista med 100 og 500 ekstra rapporter, en tom database og en rapport der bildet mangler i bildelagringen). De legger inn data med `npx supabase db query --local` og kjører `npx supabase db reset` selv, også etter siste test, så databasen har seed-dataene igjen når `npm test` er ferdig.
 
 | Kommando              | Hva den kjører                                                                                                                                                             |
@@ -181,6 +185,8 @@ npm test
 | `npm run db:types`  | Genererer `shared/supabase/database.types.ts` fra den lokale databasen. Kjøres etter hver ny migrering, og fila committes                                                   |
 
 **Forventet tid:** 10–16 minutter for `npm test`, og rundt 30 minutter første gang med alt som skal lastes ned. Ved en måling 2026-11-22 i en ny klone, uten Docker-bilder og Chromium fra før, tok `git clone` 6 s, `npm ci` 39 s, `npx supabase start` 7 min 25 s, `npx playwright install chromium` 2 min 27 s og første `npm test` 15 min 41 s (284 Playwright-tester, 14,1 min i Playwright), til sammen 27 minutter. Med Docker og Chromium fra før tok `npm test` 13 minutter og 30 sekunder (Story 4.3), og hele CI-jobben (med Docker-bilder og Chromium) tok 10 minutter og 52 sekunder på en GitHub-kjører, med 7,7 minutter i Playwright. Det meste av tiden går til Playwright-testene (rundt 280, én og én, i to skjermbredder), `db reset` (rundt et halvt minutt hver gang: databasetestene, Playwright før bygget og fire ganger i prosjektet `reset`) og `next build`.
+
+**Har du kort tid?** Første `npm test` tar nesten 30 minutter med nedlastingene. Kjør da de to raskeste delene: `npm run test:unit` tok 15 sekunder (uten Supabase), og `npm run test:db` tok 54 sekunder med Supabase i gang (målt 2026-12-06). Hele `npm test`, også Playwright, kjøres på en ny Ubuntu-kjører hos GitHub ved hver pull request mot `main` som endrer kode. Kjøringene og tiden for hvert steg står under [Actions → npm test](https://github.com/IBE160-2026/G80-abdulla/actions/workflows/npm-test.yml).
 
 Første gang laster `npx supabase test db` ned Docker-bildet `supabase/pg_prove`, og `npx playwright install chromium` laster ned nettleseren. Brytes nedlastingen, kan kommandoen likevel avslutte uten feil. Kjør den da på nytt. Sier `npm test` at `chrome-headless-shell.exe` mangler, er det samme årsak.
 
@@ -270,7 +276,7 @@ De eksakte versjonene står i `package.json` og Stack-tabellen i [arkitekturen](
 | [DESIGN.md](DESIGN.md)                                                                                                                                | Utseendet: fargetokens, typografi og komponenter. Ligger i roten, der designskillen Impeccable leser den                     |
 | [PRODUCT.md](PRODUCT.md)                                                                                                                              | Kort produktsammendrag for Impeccable, hentet fra PRD-en                                                                     |
 | [UX](docs/planning-artifacts/ux-designs/ux-LocalFix-2026-10-11/)                                                                                                                                  | `EXPERIENCE.md` (oppførsel) og skisser i `mockups/`                                                                     |
-| [Arkitektur](docs/planning-artifacts/architecture/architecture-LocalFix-2026-10-28/ARCHITECTURE-SPINE.md)                                             | Arkitekturbeslutninger (AD-1 til AD-15), datamodell, stack og mappestruktur. Vurderingene ligger i `reviews/` ved siden av |
+| [Arkitektur](docs/planning-artifacts/architecture/architecture-LocalFix-2026-10-28/ARCHITECTURE-SPINE.md)                                             | Arkitekturbeslutninger (AD-1 til AD-16), datamodell, stack og mappestruktur. Vurderingene ligger i `reviews/` ved siden av |
 | [Research: KI-leverandør](docs/planning-artifacts/research/technical-ki-leverandor-gratisniva-norsk-klassifis-2026-10-28/research.md)                | Språkmodeller med gratisnivå og norsk kvalitet                                                                             |
 | [Research: brukerstemmer og konkurrenter](docs/planning-artifacts/research/user-voice-brukerstemmer-og-konkurrenter-for-lokal-2026-10-29/research.md) | Hva brukere sier om lignende løsninger, og hvordan LocalFix skiller seg ut                                                  |
 | [Research: personvern](docs/planning-artifacts/research/domain-personvern-bilder-og-rapporter-2026-11-06/research.md)                                 | Personvernkrav for bilder og rapporter: hva som gjelder i v1 og hva som må på plass før drift                             |
@@ -278,7 +284,7 @@ De eksakte versjonene står i `package.json` og Stack-tabellen i [arkitekturen](
 | [docs/ki-logg.md](docs/ki-logg.md)                                                                                                                    | Hvordan KI er brukt i hver økt, hva jeg bestemte og hva jeg avviste                                                         |
 | [.logs/](.logs/)                                                                                                                                      | Sesjonslogg for hver arbeidsøkt med Claude Code (oppgave, plan, resultat) og `issues.md` med åpne punkter                |
 | [docs/beslutninger/](docs/beslutninger/)                                                                                                              | Fortløpende beslutningslogger fra hver planleggingsfase                                                                     |
-| [docs/tilbakemeldinger/](docs/tilbakemeldinger/)                                                                                                      | Tilbakemeldinger fra faglærer                                                                                               |
+| [docs/tilbakemeldinger/](docs/tilbakemeldinger/)                                                                                                      | Tilbakemeldinger fra faglærer på briefen og PRD-en                                                                          |
 
 `docs/planning-artifacts/` er den ene kilden for brief, PRD, UX, arkitektur, research og epics (BMAD-ens mappe). Det finnes ingen kopier av dem i `docs/`. Unntaket er `DESIGN.md`, som bare ligger i roten, der koden og designskillen Impeccable leser den.
 
