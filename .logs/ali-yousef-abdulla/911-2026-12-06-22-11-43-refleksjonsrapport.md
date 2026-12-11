@@ -106,6 +106,7 @@ Lage en disposisjon for refleksjonsrapporten. Prosjekteieren skrev «lag disposi
   - spørsmål prosjekteieren må svare på i hver del
   - tidsplan fra lørdag 12.12 til levering tirsdag 15.12 før kl. 12:00
 - Del 7.4 er merket som noe prosjekteieren skriver helt selv.
+- Prosjekteieren skrev «lag PR for loggbranchen», og PR [#145](https://github.com/IBE160-2026/G80-abdulla/pull/145) er opprettet via REST-API-et. Den tar med loggen for flettingen av #144 og denne disposisjonsøkten. PR-en er ikke flettet ennå.
 
 ### Åpne punkter
 - Ingen nye. Refleksjonsrapporten står allerede i `issues.md`.
