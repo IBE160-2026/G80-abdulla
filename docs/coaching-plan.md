@@ -2,7 +2,9 @@
 
 Plan for hvordan jeg bruker Claude Code som coach resten av prosjektet, fra epics og stories til ferdig app. Planleggingen (brief, PRD, UX, arkitektur) er ferdig. Det som gjenstår er kode, tester og README, og det er der kriterium 2–6 i sensorveiledningen avgjøres.
 
-Sist oppdatert: 2026-11-22
+Sist oppdatert: 2026-12-11
+
+**Status 2026-12-11:** Alle 18 stories er ferdige. Hele v1 har vært gjennom code review, og hver epic og v1 samlet har fått en retro. README er prøvd på en ren klone og gått gjennom med `bmad-review` to ganger. Innleveringsfristen for IBE160 er **15.12.2026 kl. 15:00**. Sensor sjekker ut siste commit før fristen, så alt som skal telle, må være flettet til `main` før det.
 
 ## Hvorfor coaching
 
@@ -77,8 +79,13 @@ Spre arbeidet over flere uker. Helst noen stories hver uke, ikke alt rett før f
 - Avviker dette fra PRD, UX eller arkitektur? Hvis ja, hvor skal det forklares?
 - Er det død kode, duplisering eller rester fra et tidligere forsøk her?
 
+## Avklart siden planen ble skrevet
+
+- **KI-leverandør:** Cloudflare Workers AI med `@cf/openai/gpt-oss-20b`, valgt med SM-5-testen 2026-11-18 (PRD §11). Appen bruker fortsatt mock som standard.
+- **Belysning:** Molde kommune (Teknisk forvaltning) driver gatelysene ved campus, og feil på bygg går via HiM til Statsbygg (research 2026-12-03, PRD §11 spørsmål 2).
+- **Innleveringsfrist:** 15.12.2026 kl. 15:00 for emnet. Alle 18 stories er ferdige, så det er ingen stories igjen å fordele.
+
 ## Ting som ikke er bestemt ennå
 
-- Endelig KI-leverandør (PRD §11).
-- Hvem som er moderator i praksis, og hvem som eier belysning og stier rundt campus.
-- Innleveringsfristen og hvor mange uker som er igjen til implementering. Fyll inn når den er kjent, og fordel stories etter det.
+- Hvem som er moderator i praksis, og hvor en sak moderatoren ikke kan fikse, sendes videre (PRD §11 spørsmål 2). Det avklares med HiM og Molde kommune og er ikke et krav i v1. I v1 gis moderatorrollen med SQL.
+- Hvem som eier stiene rundt campus.
