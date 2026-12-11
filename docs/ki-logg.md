@@ -6,6 +6,8 @@ Logg over hvordan KI (Claude Code med BMAD-skills) er brukt i prosjektet. Hver �
 
 **Hvem som har skrevet loggen:** KI (Claude Code) har skrevet oppføringene, og jeg har bestemt formatet og godkjent hver PR før den ble flettet. Oppføringene for 2026-09-18 og 2026-10-11 ble skrevet 2026-10-11 (PR #1). Resten er stort sett skrevet samlet i etterkant fra øktloggene i `.logs/`: 2026-10-28 til 2026-11-26 ble skrevet 2026-11-27 (PR #120), 2026-11-29 til 2026-12-06 ble skrevet 2026-12-06 (PR #138), som jeg godkjente uten endringer, og den siste seksjonen ble skrevet 2026-12-11. Oppføringene for 2026-11-27 ble skrevet samme dag, bortsett fra retroen, som ble skrevet 2026-11-29.
 
+**Prompts:** «Ba om» er et referat av det jeg ba om. Der det står «ordrett», er det mine egne ord fra Claude Code-øktene, med skrivefeilene. Øktfilene finnes bare fra 2026-11-06, så promptene fra september og oktober kan ikke siteres ordrett.
+
 ## Utvalgte eksempler på styring
 
 Eksempler på at jeg avviste, rettet eller presiserte det KI foreslo, med lenke til oppføringen:
@@ -236,8 +238,8 @@ Eksempler på at jeg avviste, rettet eller presiserte det KI foreslo, med lenke 
 - **Retro for Epic 1:** verdikt «godkjent med åpne punkter». Hovedfunn (F1): README var ikke fulgt på en ny klone. To av punktene ble gjort samme dag (README-sjekk som akseptansekriterium, og `.claude/**` i `globalIgnores`, som tok lint fra 93 advarsler til 0). PR #56 (`0d8b74b`).
 - **2.2:** registrere en rapport (beskrivelse, kategori, lokasjon, flytende «+»-knapp). **Commits:** `a35f2cf`, `aeca7e1`.
 - **2.3:** KI-forslag for kategori og oppsummering, med mock som standard og en OpenAI-kompatibel adapter. **Commits:** `917d712`, `a6f7fb5`. To runder code review (24 og 38 funn). PR #54 flettet (`e26aa31`).
-- **2.4:** legge ved et bilde med `sharp` (type, størrelse, dimensjoner, EXIF). **Commit:** `eee489c`. Under walkthroughen ba jeg om Advanced Elicitation på feilhåndteringen, og KI la til signatursjekk før `sharp` leser noe (`2d3ab74`) og README-avsnittet «Bilder feiler». PR #55 flettet (`cef114f`).
-- **2.5:** et testsett på 20 norske beskrivelser og et skript som kjører det mot leverandørene på kortlista. **Commit:** `5628ed2`. PR #57.
+- **2.4:** legge ved et bilde med `sharp` (type, størrelse, dimensjoner, EXIF). **Commit:** `eee489c`. Under walkthroughen ba jeg om Advanced Elicitation på feilhåndteringen (ordrett: «kjør advanced elicitation på feilhåndteringen»), og KI la til signatursjekk før `sharp` leser noe (`2d3ab74`) og README-avsnittet «Bilder feiler». PR #55 flettet (`cef114f`).
+- **2.5:** et testsett på 20 norske beskrivelser og et skript som kjører det mot leverandørene på kortlista. **Commit:** `5628ed2`. PR #57. Før testen skrev jeg (ordrett): «Jeg har laget .env.groq i rotmappen, men bruker Cloudflare Workers AI i stedet for Groq (base URL og modell står i filen). Sjekk at .env.groq er i .gitignore, og kjør testen.»
 
 **Jeg bestemte:**
 - under code review av 2.3: la et sent KI-forslag få stå (avvist funn)
@@ -264,7 +266,7 @@ Eksempler på at jeg avviste, rettet eller presiserte det KI foreslo, med lenke 
 
 ## 2026-11-19 til 2026-11-20: Story 3.2–3.3, vertical slices, Story 4.1
 
-**Ba om:** `bmad-build` for «Mine rapporter» (3.2), å bekrefte en rapport (3.3) og å endre status (4.1). Koden skulle også legges om til «vertical slices»: isolert per funksjon, men DRY.
+**Ba om:** `bmad-build` for «Mine rapporter» (3.2), å bekrefte en rapport (3.3) og å endre status (4.1). Koden skulle også legges om til «vertical slices»: isolert per funksjon, men DRY. Ordrett: «jeg ønsker at du legger inn epics som "vertical slices", det vil si at koden er så isolert som mulig, men det er selvfølglig vesentlig at du gjenbruker komponmenter (DRY-prinsippet). lag heller fellesfoldere for felles komponenter eller biblioteker»
 
 **KI gjorde:**
 - **3.2:** `mine=true` i URL-en. **Commit:** `87ec1aa`.
@@ -292,7 +294,7 @@ Eksempler på at jeg avviste, rettet eller presiserte det KI foreslo, med lenke 
 ### Vercel, CI og blokkering av flett
 **Ba om:** Ta ned Vercel-siden (PRD §6 sier at v1 ikke settes i drift), kjøre CI på alle PR-er og blokkere flett når CI feiler.
 
-**KI gjorde:** `vercel project rm` krevde min eksplisitte godkjenning, og jeg skrev «ja slett g80-abdulla». CI kjører nå på PR-er mot `main` (PR #83, `paths-ignore` for `.logs/**` og `docs/**`). `gh api` viste at jeg ikke har administratorrettigheter, så GitHub-blokkering gikk ikke.
+**KI gjorde:** `vercel project rm` krevde min eksplisitte godkjenning, og jeg skrev (ordrett) «ja slett g80-abdulla». CI kjører nå på PR-er mot `main` (PR #83, `paths-ignore` for `.logs/**` og `docs/**`). `gh api` viste at jeg ikke har administratorrettigheter, så GitHub-blokkering gikk ikke.
 
 **Jeg bestemte:** prosessregel i stedet for GitHub-blokkering: PR-en flettes først når CI er grønn.
 
@@ -304,7 +306,7 @@ Eksempler på at jeg avviste, rettet eller presiserte det KI foreslo, med lenke 
 **Jeg bestemte:** ingen betalingskort er lagt inn hos Cloudflare (oppgitt av meg og ikke sjekket i kontoen), og ordlyden om regionen. Handlingspunkt 7 og 10 fra retroen for Epic 2 ble satt til `done` etter mine ord.
 
 ### Offentlig demo
-**Ba om:** Gjøre appen offentlig tilgjengelig. Jeg valgte først «ekte brukere», men PRD §6.2 og §11 (moderator, sletting, personvern, EXIF, bildestørrelse på Vercel) måtte lukkes først, så jeg valgte en offentlig demo med testdata.
+**Ba om:** Gjøre appen offentlig tilgjengelig. Jeg valgte først «ekte brukere», men PRD §6.2 og §11 (moderator, sletting, personvern, EXIF, bildestørrelse på Vercel) måtte lukkes først, så jeg valgte en offentlig demo med testdata. Ordrett: «nei jeg skal ha appen ofentlig», og like etter «hvilen moderator anebfaler du meg, må jeg avklare med him og kommuen siden den er en skoleoppgave».
 
 **KI gjorde:** Satte opp en offentlig demo med Vercel og et Supabase-prosjekt (migreringer, seed og testbilder, registrering slått av). Første deploy ga 500 på alle sider fordi miljøvariablene fikk et linjeskift gjennom PowerShell, og de ble lagt inn på nytt og kontrollert. Underveis skrev KI ut de 15 første tegnene av Supabase-prosjektets hemmelige nøkkel, og det ble ført som et åpent punkt. Nøkkelen ble rotert 2026-12-03 (se [Sikkerhet i Supabase-prosjektet for demoen](#sikkerhet-i-supabase-prosjektet-for-demoen)). PR #99 (`bed671c`).
 
@@ -326,7 +328,7 @@ Eksempler på at jeg avviste, rettet eller presiserte det KI foreslo, med lenke 
 **Detaljer:** [tilbakepil-og-epic-3-retro](../.logs/ali-yousef-abdulla/941-2026-11-23-14-46-00-tilbakepil-og-epic-3-retro-15-17-18.md), [epics-md-tilbakepil](../.logs/ali-yousef-abdulla/940-2026-11-23-15-12-00-epics-md-tilbakepil.md), [tilbakepil-history-state](../.logs/ali-yousef-abdulla/939-2026-11-23-15-31-00-tilbakepil-history-state.md), [godta-stempel-v1](../.logs/ali-yousef-abdulla/938-2026-11-25-18-55-00-godta-stempel-v1.md), [norsk-404-side](../.logs/ali-yousef-abdulla/937-2026-11-25-21-04-00-norsk-404-side.md).
 
 ### Code review av v1 i seks grupper
-**Ba om:** `bmad-code-review` av hele v1 i deler, med `epics.md` som spec.
+**Ba om:** `bmad-code-review` av hele v1 i deler, med `epics.md` som spec. Ordrett: «hele v1 i deler, med subagenter».
 
 **KI gjorde:** Delte kodebasen (cirka 21 000 linjer) i seks grupper og kjørte fire reviewere på hver: Blind Hunter, Edge Case Hunter, Verification Gap og Acceptance Auditor. Hvert funn ble sjekket mot koden før det ble rettet, utsatt eller avvist.
 - **Gruppe A** (`app/`, `shared/`, `proxy.ts`, `next.config.ts`): 34 funn, 7 patcher, 5 utsatt og 22 avvist. Blant patchene er sikkerhetsheadere og en test for at id-en til den innloggede brukeren ikke står i HTML-en. PR #107 (`d43f647`).
@@ -359,6 +361,8 @@ Eksempler på at jeg avviste, rettet eller presiserte det KI foreslo, med lenke 
 
 ### Bilder skaleres ned i nettleseren
 **KI gjorde:** `image-resize.ts` (`createImageBitmap` med EXIF-orientering, canvas, hvit bakgrunn, JPEG med kvalitetstrapp 0,85 → 0,7 → 0,55 til under 4 MiB). Serveren er uendret (5 MiB, `sharp` og EXIF-fjerning). PR #116 (`e902182`). CI var først rød fordi Chromium gir `postData() === null` for en forespørsel med fil, og testhjelperen ble rettet til å kjenne igjen `multipart/form-data` og lese `content-length`.
+
+**Rettet underveis:** Subagenten som skrev koden, ventet i cirka 18 minutter på sin egen testkjøring. Jeg skrev (ordrett) «stopp subagenten og verifiser selv», og KI verifiserte koden selv og gikk gjennom den med tre reviewere (Blind Hunter, Edge Case Hunter og Verification Gap).
 
 ### Brukermenyen som åpne-/lukkepanel
 **Ba om:** `bmad-build` for å erstatte den ikke-modale Radix-menyen, som jeg ikke hadde godkjent.
@@ -439,7 +443,7 @@ Eksempler på at jeg avviste, rettet eller presiserte det KI foreslo, med lenke 
 **KI gjorde:** Førte de nye testene inn under FR-1, FR-2, FR-5, NFR-5 og NFR-8, og målte `npm run test:unit` på nytt (94 filer, 1 204 tester). Bare det som kunne pekes på i repoet, ble skrevet. PR #127 (`f98d0e9`). Flettingen av PR #126 (retroen) ga to ganger `504 Gateway Timeout` fra GitHubs GraphQL-API og ble fullført via REST-API-et.
 
 ### Gjennomgang av 60 åpne punkter
-**Ba om:** Fullføre de 60 åpne punktene i `issues.md`.
+**Ba om:** Fullføre de 60 åpne punktene i `issues.md`. Ordrett: «kan du fullføre de 60 pinkter som ar åpne i issues.md og alle valgfrie».
 
 **KI foreslo:** Sorterte punktene i fem grupper (bare jeg kan gjøre dem, trenger en beslutning, kan verifiseres, kan gjøres, blandet) og sa rett ut at KI ikke kunne fullføre alle.
 
@@ -540,7 +544,7 @@ PR #134 (`de42bbc`).
 
 **KI gjorde:** Tre linser (adversarial, structure og prose) ga 36 funn: 16 om innholdet, 8 om oppbyggingen og 12 om språket. Alle commit-hasher og PR-numre stemte. De største hullene var at code review av gruppe B–F manglet, at to av valgene mine fra arkitekturen manglet, og at det ikke sto hvem som har skrevet loggen.
 
-**Jeg bestemte:** ta inn funnene KI anbefalte (blant annet code review i seks grupper, valgene fra arkitekturen, hvem som har skrevet loggen, eksemplene på styring øverst og lenker til alle øktloggene) og språkrettelsene. Ordrette prompts og grunnen til oppholdene i tidslinjen venter på meg. De andre forslagene er ikke tatt inn.
+**Jeg bestemte:** ta inn funnene KI anbefalte (blant annet code review i seks grupper, valgene fra arkitekturen, hvem som har skrevet loggen, eksemplene på styring øverst og lenker til alle øktloggene) og språkrettelsene. Grunnen til oppholdene i tidslinjen venter på meg. Ordrette prompts ble lagt inn 2026-12-11: KI foreslo tolv fra øktfilene, og jeg valgte åtte. De andre forslagene er ikke tatt inn.
 
 **Detaljer:** [ki-logg-review](../.logs/ali-yousef-abdulla/910-2026-12-06-22-18-45-ki-logg-review.md).
 
