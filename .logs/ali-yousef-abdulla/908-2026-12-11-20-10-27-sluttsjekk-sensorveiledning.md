@@ -58,6 +58,7 @@ Rette F1–F3 fra sluttsjekken i én PR. Prosjekteieren skrev «rett F1–F3 i �
   - Tallene er fra CI: 96 filer og 1 233 enhetstester, 6 filer og 53 databasetester, og 337 Playwright-tester.
 - Alle lenker og ankere i de fire filene virker.
 - Faktafila til refleksjonsrapporten, som ligger utenfor repoet, har fått de samme testtallene.
+- PR [#144](https://github.com/IBE160-2026/G80-abdulla/pull/144): full `npm test` i CI var grønn og ga de samme tallene (1 233, 53 og 337). Vercel var også grønn. Etter «flett PR #144» ble PR-en flettet 2026-12-11 kl. 20:54 (merge-commit `ffea725`), og `docs/sluttsjekk-rettinger` og `logg/logg-pr-143-flettet` er slettet lokalt og på GitHub. Denne linjen ligger på `logg/sluttsjekk-flettet` og blir med i neste PR.
 
 ### Åpne punkter
 - Ingen nye. Sluttsjekk-punktet i `issues.md` er lukket.
