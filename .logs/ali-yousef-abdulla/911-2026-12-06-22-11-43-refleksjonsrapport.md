@@ -22,3 +22,50 @@ Prosjekteieren sa at prosjektet har en innleveringsfrist, som de skal sjekke og 
 ### Åpne punkter
 - Refleksjonsrapporten (del 2, 30 %) skal skrives etter malen. Oppgaveteksten og malen er mottatt. Gjenstår å avklare: regler for KI-bruk i rapporten, hvor og når den leveres, hva «delvurdering 3» er, og hvor mye KI skal skrive.
 - Innleveringsfristen mangler fortsatt i `docs/coaching-plan.md` (står alt åpen i `issues.md` fra 2026-11-06).
+
+## 2026-12-11 kl. 12:07 — Ali Yousef Abdulla
+
+### Oppgave
+Samle fakta til refleksjonsrapporten, ordnet etter malen, slik at prosjekteieren kan skrive refleksjonen selv. Prosjekteieren skrev «start med fakta til rapporten». Reglene for KI-bruk i rapporten er fortsatt ikke kjent, så KI har ikke skrevet rapporttekst.
+
+### Plan
+- Følge malens sju deler (`Downloads\reflection-report-template.md`). Under hver del står fakta med kilde og en liste over det prosjekteieren må vurdere selv.
+- Hente tall fra `git` og GitHub: commits per måned, forfattere, commit-trailere for KI, flettede PR-er og kodelinjer. Versjoner er hentet fra `package.json`, og resten fra KI-loggen, coaching-planen, retroene, PRD-en og PR-beskrivelsene.
+- Legge fila utenfor repoet, så et arbeidsdokument ikke havner hos sensor av del 1.
+
+### Resultat
+- Ny fil `C:\Users\Ali Yousef Abdulla\Documents\Programering med KI\refleksjonsrapport-fakta.md` (cirka 3 250 ord). Den er utenfor repoet og ikke committet.
+- **Tall i fila:**
+  - 541 commits på `main` (3 i september, 51 i oktober, 434 i november og 53 i desember)
+  - 415 commits fra studenten, 120 flettecommits fra GitHub-kontoen og 6 fra faglærer
+  - 412 commits med trailer for Claude, 206 for Sonnet 5.5 og 206 for Opus 5.5
+  - 121 flettede PR-er
+  - cirka 21 400 linjer TypeScript, TSX og SQL
+  - 90 øktlogger
+- **Innhold:**
+  - seks tekniske utfordringer å velge mellom
+  - KI-spesifikke feil med kilde
+  - fordeler med konkrete feil som review fant
+  - data delt med KI-verktøy og hendelsen med nøkkelen
+  - de åtte ordrette promptene
+- Gruppen har én student. Faglærer står bak de seks andre commitene (oppstart, tilbakemeldinger og sesjonslogg-skillen).
+
+### Åpne punkter
+- Prosjekteieren skriver refleksjonen ut fra faktafila. Fortsatt uavklart: regler for KI-bruk i rapporten, hvor den leveres, og hva «delvurdering 3» er (står i `issues.md`).
+
+## 2026-12-11 kl. 12:20 — Ali Yousef Abdulla
+
+### Oppgave
+Lage en PR for loggbranchen `logg/ki-logg-prompts-flettet`, så loggene kommer inn i `main` før fristen. Prosjekteieren skrev «lag PR for loggbranchen».
+
+### Plan
+- Opprette PR-en via REST-API-et, fordi `gh pr create` (GraphQL) svarte 504 tidligere i dag.
+- Logge opprettelsen som egen commit på samme branch, så den følger med i PR-en.
+- Vente på Vercel og ikke flette før prosjekteieren sier «flett PR #142».
+
+### Resultat
+- PR [#142](https://github.com/IBE160-2026/G80-abdulla/pull/142) er opprettet mot `main`. Den inneholder bare øktlogger: loggen for flettingen av #141 og loggene for faktaene til refleksjonsrapporten.
+- Ikke flettet ennå.
+
+### Åpne punkter
+- Ingen nye. Refleksjonsrapporten står allerede i `issues.md`.
