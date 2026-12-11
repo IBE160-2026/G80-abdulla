@@ -86,3 +86,26 @@ Ta inn loggbranchen `logg/refleksjonsrapport-flettet` med en PR. Prosjekteieren 
 
 ### Åpne punkter
 - Ingen nye.
+
+## 2026-12-11 kl. 20:59 — Ali Yousef Abdulla
+
+### Oppgave
+Lage en disposisjon for refleksjonsrapporten. Prosjekteieren skrev «lag disposisjon». KI-reglene for rapporten er fortsatt ikke kjent, så disposisjonen har bare ordbudsjett, fordeling av eksempler og spørsmål, ikke rapporttekst.
+
+### Plan
+- Følge malens deler og koble dem til de tre kravene i oppgaveteksten.
+- Henvise til faktafila i stedet for å gjenta fakta.
+- Gi hvert hovedeksempel én del, så rapporten ikke gjentar seg.
+
+### Resultat
+- Ny fil `C:\Users\Ali Yousef Abdulla\Documents\Programering med KI\refleksjonsrapport-disposisjon.md`. Den ligger utenfor repoet og er ikke committet. Innhold:
+  - ordbudsjett på cirka 4 200 ord (del 2: 1 000, 3: 700, 4: 900, 5: 600, 6: 400, 7: 600)
+  - forslag til rød tråd (fra «hva anbefaler du» til styring) som prosjekteieren kan velge bort
+  - tabell som gir hvert eksempel én hoveddel
+  - tre anbefalte tekniske utfordringer: innloggingstesten, Supabase som ble blokkert i Windows, og telefonbildene
+  - spørsmål prosjekteieren må svare på i hver del
+  - tidsplan fra lørdag 12.12 til levering tirsdag 15.12 før kl. 12:00
+- Del 7.4 er merket som noe prosjekteieren skriver helt selv.
+
+### Åpne punkter
+- Ingen nye. Refleksjonsrapporten står allerede i `issues.md`.
