@@ -306,6 +306,36 @@ Begge bruker [http://localhost:3000](http://localhost:3000), og en annen adresse
 
 De eksakte versjonene står i `package.json` og Stack-tabellen i [arkitekturen](docs/planning-artifacts/architecture/architecture-LocalFix-2026-10-28/ARCHITECTURE-SPINE.md#stack).
 
+## Mappestruktur
+
+Koden er delt etter funksjon («vertical slices»). Hver funksjon har sin egen mappe i `features/`, og det flere funksjoner bruker, ligger i `shared/`. Reglene og hele treet står i [arkitekturen](docs/planning-artifacts/architecture/architecture-LocalFix-2026-10-28/ARCHITECTURE-SPINE.md#structural-seed) (AD-16 og «Structural Seed»).
+
+```text
+app/                 sidene og rutene (Next.js App Router)
+features/            én mappe per funksjon
+  rapporter/         lista, detaljsiden, filteret og «Mine rapporter»
+  registrering/      skjemaet for ny rapport, bildet og KI-forslaget (ai/)
+  auth/              innlogging, registrering og brukermenyen
+  bekreftelser/      «Jeg har også sett dette»
+  moderering/        status og skjuling
+shared/              felles kode: ui/ (shadcn/ui), layout/, report/, supabase/ og lib/
+supabase/            migrations/ (tabeller og regler), seed.sql og seed-images/ (testdata), tests/ (pgTAP)
+e2e/                 Playwright-testene, med axe for tilgjengelighet
+evals/sm5/           testsettet som ble brukt til å velge KI-leverandør (SM-5)
+scripts/             databasetypene, skjermbildene og skjermopptaket
+public/icons/        ikonene til PWA-en
+docs/                planlegging, beslutninger, KI-logg, testdekning og skjermbilder
+.logs/               sesjonslogg for hver arbeidsøkt med Claude Code
+.github/workflows/   CI: npm test ved hver pull request
+.claude/ og _bmad/   verktøy for Claude Code: BMAD-skillene, designskillen Impeccable og sesjonslogg-skillen
+```
+
+Filene i roten, utenom vanlig oppsett for Next.js, TypeScript, ESLint og Tailwind:
+
+- `proxy.ts` fornyer innloggingen ved hver forespørsel (fra startpakken), og `instrumentation.ts` stopper serveren ved oppstart hvis `.env` er ugyldig.
+- `vitest.config.test.ts` og `playwright.config.test.ts` tester selve testoppsettet, for eksempel at Playwright alltid kjører KI-en i mock-modus, og at et vanlig `npm test` ikke sender ekte KI-kall fra SM-5-testene. De kjøres med `npm run test:unit`.
+- `DESIGN.md` og `PRODUCT.md` brukes av designskillen Impeccable (se [Dokumentasjon](#dokumentasjon)), og `CLAUDE.md` er instruksen til Claude Code.
+
 ## Dokumentasjon
 
 | Dokument                                                                                                                                              | Innhold                                                                                                                    |
