@@ -106,7 +106,28 @@ Lage en disposisjon for refleksjonsrapporten. Prosjekteieren skrev «lag disposi
   - spørsmål prosjekteieren må svare på i hver del
   - tidsplan fra lørdag 12.12 til levering tirsdag 15.12 før kl. 12:00
 - Del 7.4 er merket som noe prosjekteieren skriver helt selv.
-- Prosjekteieren skrev «lag PR for loggbranchen», og PR [#145](https://github.com/IBE160-2026/G80-abdulla/pull/145) er opprettet via REST-API-et. Den tar med loggen for flettingen av #144 og denne disposisjonsøkten. PR-en er ikke flettet ennå.
+- Prosjekteieren skrev «lag PR for loggbranchen», og PR [#145](https://github.com/IBE160-2026/G80-abdulla/pull/145) er opprettet via REST-API-et. Den tar med loggen for flettingen av #144 og denne disposisjonsøkten. Vercel var grønn. Etter «flett PR #145» ble PR-en flettet 2026-12-11 kl. 21:03 (merge-commit `82221da`), og den flettede branchen er slettet lokalt og på GitHub. Denne linjen ligger på `logg/refleksjonsrapport-pr-145-flettet` og blir med i neste ordentlige PR.
+
+### Åpne punkter
+- Ingen nye. Refleksjonsrapporten står allerede i `issues.md`.
+
+## 2026-12-11 kl. 22:02 — Ali Yousef Abdulla
+
+### Oppgave
+Prosjekteieren kjørte `/bmad-help` to ganger for å se status etter PR #145, og skrev deretter «commit og push husk loggen».
+
+### Plan
+- Sjekke `main`, åpne PR-er og kursmappen for et nytt utkast.
+- Føre statussjekken i denne loggen, og pushe loggbranchen uten egen PR.
+
+### Resultat
+- Status er uendret siden PR #145:
+  - `origin/main` er `82221da`, og ingen PR-er er åpne.
+  - Det finnes ikke noe utkast til rapporten. Kursmappen har bare fakta- og disposisjonsfilen og de to sensorveiledningene.
+- Ingen filer i repoet er endret utenom denne loggen.
+- Neste påkrevde steg er fortsatt at prosjekteieren skriver refleksjonsrapporten etter disposisjonen, etter å ha spurt faglæreren om KI-reglene, leveringsstedet og «delvurdering 3». Når det finnes et utkast, er `bmad-review` (prose og adversarial) valgfritt.
+- Loggen ligger på `logg/refleksjonsrapport-pr-145-flettet` sammen med linjen om #145.
+- Prosjekteieren skrev «lag PR for loggbranchen». PR [#146](https://github.com/IBE160-2026/G80-abdulla/pull/146) er opprettet mot `main` via REST-API-et, og den endrer bare denne øktloggen.
 
 ### Åpne punkter
 - Ingen nye. Refleksjonsrapporten står allerede i `issues.md`.
