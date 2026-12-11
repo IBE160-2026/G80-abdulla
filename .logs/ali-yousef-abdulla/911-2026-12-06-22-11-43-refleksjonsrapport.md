@@ -65,7 +65,7 @@ Lage en PR for loggbranchen `logg/ki-logg-prompts-flettet`, så loggene kommer i
 
 ### Resultat
 - PR [#142](https://github.com/IBE160-2026/G80-abdulla/pull/142) er opprettet mot `main`. Den inneholder bare øktlogger: loggen for flettingen av #141 og loggene for faktaene til refleksjonsrapporten.
-- Ikke flettet ennå.
+- Vercel var grønn. Etter «flett PR #142» ble PR-en flettet 2026-12-11 kl. 12:21 (merge-commit `4ba6c80`), og den flettede branchen er slettet lokalt og på GitHub.
 
 ### Åpne punkter
 - Ingen nye. Refleksjonsrapporten står allerede i `issues.md`.
