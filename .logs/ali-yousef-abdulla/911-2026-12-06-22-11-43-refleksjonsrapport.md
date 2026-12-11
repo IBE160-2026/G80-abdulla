@@ -127,7 +127,7 @@ Prosjekteieren kjørte `/bmad-help` to ganger for å se status etter PR #145, og
 - Ingen filer i repoet er endret utenom denne loggen.
 - Neste påkrevde steg er fortsatt at prosjekteieren skriver refleksjonsrapporten etter disposisjonen, etter å ha spurt faglæreren om KI-reglene, leveringsstedet og «delvurdering 3». Når det finnes et utkast, er `bmad-review` (prose og adversarial) valgfritt.
 - Loggen ligger på `logg/refleksjonsrapport-pr-145-flettet` sammen med linjen om #145.
-- Prosjekteieren skrev «lag PR for loggbranchen». PR [#146](https://github.com/IBE160-2026/G80-abdulla/pull/146) er opprettet mot `main` via REST-API-et, og den endrer bare denne øktloggen.
+- Prosjekteieren skrev «lag PR for loggbranchen». PR [#146](https://github.com/IBE160-2026/G80-abdulla/pull/146) er opprettet mot `main` via REST-API-et, og den endrer bare denne øktloggen. Vercel var grønn. Etter «flett PR #146» ble PR-en flettet 2026-12-11 kl. 22:05 (merge-commit `c44bb08`), og den flettede branchen er slettet lokalt og på GitHub. Denne linjen ligger på `logg/refleksjonsrapport-pr-146-flettet` og blir med i neste ordentlige PR.
 
 ### Åpne punkter
 - Ingen nye. Refleksjonsrapporten står allerede i `issues.md`.
