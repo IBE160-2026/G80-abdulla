@@ -1,8 +1,23 @@
 # KI-logg
 
-Logg over hvordan KI (Claude Code med BMAD-skills) er brukt i prosjektet. Hver økt har en egen oppføring: hva jeg ba om, hva KI foreslo, hva jeg bestemte, og hvilke commits det førte til. Detaljerte beslutninger med begrunnelse ligger i [beslutninger/](beslutninger/).
+Logg over hvordan KI (Claude Code med BMAD-skills) er brukt i prosjektet. Hver økt har en egen oppføring: hva jeg ba om, hva KI foreslo, hva jeg bestemte, og hvilke PR-er og commits det førte til. Detaljerte beslutninger med begrunnelse ligger i [beslutninger/](beslutninger/).
 
 **Verktøy:** Claude Code (CLI) med BMAD-skillene `bmad-product-brief`, `bmad-prd` og `bmad-ux` (september og oktober), og fra 28. oktober også `bmad-deep-recon`, `bmad-architecture`, `bmad-create-epics-and-stories`, `bmad-sprint-planning`, `bmad-build`, `bmad-code-review`, `bmad-review`, `bmad-walkthrough`, `bmad-retrospective`, `bmad-advanced-elicitation` og `bmad-help`, designskillen Impeccable og prosjektskillen `sesjonslogg`. Hver økt er også logget i [.logs/ali-yousef-abdulla/](../.logs/ali-yousef-abdulla/), og oppføringene under lenker dit.
+
+**Hvem som har skrevet loggen:** KI (Claude Code) har skrevet oppføringene, og jeg har bestemt formatet og godkjent hver PR før den ble flettet. Oppføringene for 2026-09-18 og 2026-10-11 ble skrevet 2026-10-11 (PR #1). Resten er stort sett skrevet samlet i etterkant fra øktloggene i `.logs/`: 2026-10-28 til 2026-11-26 ble skrevet 2026-11-27 (PR #120), 2026-11-29 til 2026-12-06 ble skrevet 2026-12-06 (PR #138), som jeg godkjente uten endringer, og den siste seksjonen ble skrevet 2026-12-11. Oppføringene for 2026-11-27 ble skrevet samme dag, bortsett fra retroen, som ble skrevet 2026-11-29.
+
+## Utvalgte eksempler på styring
+
+Eksempler på at jeg avviste, rettet eller presiserte det KI foreslo, med lenke til oppføringen:
+
+- **Avviste utvidelser av v1:** KI foreslo utvidet statusrett, generalisering av adresser og en «rapporter»-knapp i den første PRD-en. Jeg avviste alle tre ([2026-09-18](#2026-09-18-product-brief-og-første-prd)).
+- **Avviste KI-ens valg av språkmodell:** KI anbefalte Claude via Anthropic API. Faglærers tilbakemelding krever gratisnivå, så jeg valgte en leverandør med gratisnivå ([PRD, 2026-10-11](#prd)).
+- **Mine valg etter vurderingen av arkitekturen:** forfatterens uuid ble godtatt i v1 og lagt til før drift, og lista viser ingen bilder ([Arkitektur final](#arkitektur-final)).
+- **Godkjente ikke menyen KI valgte:** den ikke-modale menyen fra Story 2.1 ble erstattet av et åpne-/lukkepanel ([Brukermenyen](#brukermenyen-som-åpne-lukkepanel)).
+- **KI bygde på feil antagelser:** try/catch i `getViewer` og en toast i «Logg ut» bygde på antagelser som viste seg å være feil mot den ekte klienten. Koden ble fjernet eller låst med tester, og det ble en prosessregel i `docs/coaching-plan.md` ([getViewer og «Logg ut»](#getviewer-og-logg-ut)).
+- **Feil i KI-skrevet kode funnet i review:** to åpne omdirigeringer (i walkthroughen av PR #44 og i code review av gruppe C), og at CI ikke kjørte ESLint ([Code review av v1 i seks grupper](#code-review-av-v1-i-seks-grupper)).
+- **En test som avslørte en feil:** testen for `updateSession` viste at et kast fra `getClaims()` ga 500 på alle sider ([Testhull](#testhull-fra-code-review-av-gruppe-a)).
+- **KI skrev ut en hemmelig nøkkel:** 15 tegn av nøkkelen til Supabase-prosjektet for demoen ble skrevet ut i en økt, og jeg roterte den ([Sikkerhet i demoen](#sikkerhet-i-supabase-prosjektet-for-demoen)).
 
 ---
 
@@ -17,7 +32,7 @@ Logg over hvordan KI (Claude Code med BMAD-skills) er brukt i prosjektet. Hver �
 **Jeg bestemte:**
 - Norsk som dokumentspråk.
 - Hurtigsporet i PRD-en, med antagelser jeg gikk gjennom etterpå.
-- Hold v1 enkel: KI-en foreslo utvidet statusrett, generalisering av adresser og en «rapporter»-knapp. Jeg avviste alle tre (se `prd-beslutningslogg.md`).
+- Hold v1 enkel: KI foreslo utvidet statusrett, generalisering av adresser og en «rapporter»-knapp. Jeg avviste alle tre (se `prd-beslutningslogg.md`).
 
 **Commits:** `08676b0`, `f38a9fa` (lastet opp 2026-09-21). Disse inneholder bare product briefen. Den første PRD-en ble liggende i BMAD-mappen utenfor repoet og kom inn i repoet først i `ceeedc3` 2026-10-11, da i oppdatert versjon.
 
@@ -49,7 +64,7 @@ Logg over hvordan KI (Claude Code med BMAD-skills) er brukt i prosjektet. Hver �
 - bilde er valgfritt
 - PRD-en legges i `docs/`
 
-**Avviste KI-forslag:** KI-en anbefalte Claude via Anthropic API som språkmodell, med begrunnelsen at det var billig og at mock-modus gjorde gratisnivå unødvendig. Jeg sjekket faglærers tilbakemelding, som krever **gratisnivå**, og valgte i stedet en leverandør med gratisnivå (alternativ A). Valget av leverandør tas i arkitekturfasen.
+**Avviste KI-forslag:** KI anbefalte Claude via Anthropic API som språkmodell, med begrunnelsen at det var billig og at mock-modus gjorde gratisnivå unødvendig. Jeg sjekket faglærers tilbakemelding, som krever **gratisnivå**, og valgte i stedet en leverandør med gratisnivå. Valget av leverandør tas i arkitekturfasen.
 
 **Commits:** `ceeedc3`, `f1510ae`
 
@@ -112,7 +127,7 @@ Logg over hvordan KI (Claude Code med BMAD-skills) er brukt i prosjektet. Hver �
 **Ba om:** Mer research (brukerstemmer og konkurrenter, kjørt i økten), og at briefen og arkitekturen skulle oppdateres etter funnene.
 
 **KI gjorde:**
-- `research.md` med 29+1 kilder og 7 anbefalinger. Kildestatus: 0 verifisert, 9 uverifisert, 3 omstridte, 1 overstyrt. Grunnlaget er tynt, nesten ingen norske brukerstemmer.
+- `research.md` med 30 kilder og 7 anbefalinger. Ingen påstand var dobbeltverifisert (0 verifisert, 9 uverifisert, 3 omstridte og 1 overstyrt). Grunnlaget er tynt, nesten ingen norske brukerstemmer.
 - Oppdaterte briefen: forskjellen er en én-trykks teller som sorterer lista. Fallgruvesetningen er attribuert til tidligere research, siden den nye researchen ikke fant data på duplikater og spam.
 - Arkitekturen dekker FR-8 «sist oppdatert»: `reports.status_changed_at` (AD-4), satt av triggeren `reports_guard_update` (AD-7).
 
@@ -149,12 +164,16 @@ Logg over hvordan KI (Claude Code med BMAD-skills) er brukt i prosjektet. Hver �
 ### Arkitektur final
 **Ba om:** Gjøre arkitekturspinen ferdig med PRD og UX som grunnlag.
 
-**KI gjorde:** To vurderingsrunder som fant til sammen 2 kritiske, 10 høye og 19 middels funn. Rettet dem, og spinen ble `final`.
+**KI gjorde:** To vurderingsrunder som fant til sammen 2 kritiske, 10 høye og 19 middels funn, og mange av dem overlappet. Rettet det som var klart, og spinen ble `final`. To tidligere beslutninger ble endret etter vurderingene: `mine=true` ignoreres for besøkende (var «tom liste»), og menyen viser e-postadressen, siden det ikke lagres noe navn. AD-10, AD-12, AD-13 og AD-14 ble ikke merket `[ADOPTED]`, fordi jeg ikke hadde godkjent dem hver for seg.
 
-**Jeg bestemte:** Godkjente antagelsene fra 2026-10-28. PR #13 ble flettet etter min godkjenning.
+**Jeg bestemte:**
+- godkjente antagelsene fra 2026-10-28
+- personvern: at forfatterens uuid kan leses via REST og bildemappen står i lenken, godtas i v1 og legges i Deferred til før drift. Appen sender aldri disse feltene til nettleseren.
+- bilder i lista: ingen. Kortet viser et bildeikon, og bildet vises bare på detaljsiden.
+- PR #13 ble flettet etter min godkjenning
 
 ### Coaching-plan
-**Ba om:** En coachingplan i en md-fil. Det fantes ingen tidligere omtale, så KI tolket den som en plan for hvordan Claude Code brukes som coach.
+**Ba om:** En coachingplan i en md-fil. Det fantes ingen tidligere omtale av en coachingplan, så KI tolket den som en plan for hvordan Claude Code brukes som coach.
 
 **KI gjorde:** `docs/coaching-plan.md` (rollefordeling: jeg bestemmer, Claude gir én anbefaling per valg). PR #15.
 
@@ -173,7 +192,7 @@ Logg over hvordan KI (Claude Code med BMAD-skills) er brukt i prosjektet. Hver �
 
 **KI gjorde:** Første forsøk med `wsl --install --no-distribution` feilet etter 49 minutter (tilkoblingen ble tilbakestilt på en treg linje). Etter omstart virket `docker run hello-world` (Docker 29.9.2, Compose v5.6.1).
 
-**Detaljer:** [sensorsjekk-del-1](../.logs/ali-yousef-abdulla/991-2026-11-06-11-07-02-sensorsjekk-del-1.md), [arkitektur-final](../.logs/ali-yousef-abdulla/989-2026-11-06-14-33-33-arkitektur-final.md), [epics-og-stories](../.logs/ali-yousef-abdulla/985-2026-11-06-20-50-45-epics-og-stories.md), [docker-desktop](../.logs/ali-yousef-abdulla/984-2026-11-06-21-24-02-docker-desktop.md).
+**Detaljer:** [sensorsjekk-del-1](../.logs/ali-yousef-abdulla/991-2026-11-06-11-07-02-sensorsjekk-del-1.md), [ux-etter-prd-vurdering](../.logs/ali-yousef-abdulla/990-2026-11-06-11-26-34-ux-etter-prd-vurdering.md), [arkitektur-final](../.logs/ali-yousef-abdulla/989-2026-11-06-14-33-33-arkitektur-final.md), [coaching-plan](../.logs/ali-yousef-abdulla/988-2026-11-06-14-41-52-coaching-plan.md), [research-personvern](../.logs/ali-yousef-abdulla/987-2026-11-06-19-30-10-research-personvern.md), [ux-presiseringer](../.logs/ali-yousef-abdulla/986-2026-11-06-19-44-50-ux-presiseringer.md), [epics-og-stories](../.logs/ali-yousef-abdulla/985-2026-11-06-20-50-45-epics-og-stories.md), [docker-desktop](../.logs/ali-yousef-abdulla/984-2026-11-06-21-24-02-docker-desktop.md).
 
 ---
 
@@ -187,7 +206,7 @@ Logg over hvordan KI (Claude Code med BMAD-skills) er brukt i prosjektet. Hver �
 - **1.2:** Vitest 5.0.5, Playwright 1.65.0 og axe-core, med én testkommando og den første kjerneflyttesten.
 - **1.3:** datamodellen i en migrering, faste testdata med innloggbare kontoer, pgTAP-tester og genererte typer.
 
-**Detaljer:** [story-1-1](../.logs/ali-yousef-abdulla/982-2026-11-07-23-44-08-story-1-1-startpakke.md), [story-1-2](../.logs/ali-yousef-abdulla/981-2026-11-08-18-47-29-story-1-2-testoppsett.md), [story-1-3](../.logs/ali-yousef-abdulla/980-2026-11-08-20-59-49-story-1-3-testrapporter.md).
+**Detaljer:** [status-før-story-1-1](../.logs/ali-yousef-abdulla/983-2026-11-07-22-21-16-status-for-story-1-1.md), [story-1-1](../.logs/ali-yousef-abdulla/982-2026-11-07-23-44-08-story-1-1-startpakke.md), [story-1-2](../.logs/ali-yousef-abdulla/981-2026-11-08-18-47-29-story-1-2-testoppsett.md), [story-1-3](../.logs/ali-yousef-abdulla/980-2026-11-08-20-59-49-story-1-3-testrapporter.md).
 
 ---
 
@@ -224,7 +243,7 @@ Logg over hvordan KI (Claude Code med BMAD-skills) er brukt i prosjektet. Hver �
 - under code review av 2.3: la et sent KI-forslag få stå (avvist funn)
 - å flette PR-ene først når full `npm test` var grønn
 
-**Detaljer:** [epic-1-retrospektiv](../.logs/ali-yousef-abdulla/973-2026-11-10-11-26-17-epic-1-retrospektiv.md), [story-2-2](../.logs/ali-yousef-abdulla/972-2026-11-10-13-22-00-story-2-2-registrere-en-rapport.md), [story-2-3](../.logs/ali-yousef-abdulla/971-2026-11-10-15-10-15-story-2-3-ki-forslag.md), [story-2-4](../.logs/ali-yousef-abdulla/970-2026-11-10-20-44-04-story-2-4-legge-ved-et-bilde.md), [story-2-5](../.logs/ali-yousef-abdulla/969-2026-11-10-23-00-40-story-2-5-velge-ki-leverandor.md).
+**Detaljer:** [installere-impeccable](../.logs/ali-yousef-abdulla/974-2026-11-10-10-38-42-installere-impeccable.md), [epic-1-retrospektiv](../.logs/ali-yousef-abdulla/973-2026-11-10-11-26-17-epic-1-retrospektiv.md), [story-2-2](../.logs/ali-yousef-abdulla/972-2026-11-10-13-22-00-story-2-2-registrere-en-rapport.md), [story-2-3](../.logs/ali-yousef-abdulla/971-2026-11-10-15-10-15-story-2-3-ki-forslag.md), [story-2-4](../.logs/ali-yousef-abdulla/970-2026-11-10-20-44-04-story-2-4-legge-ved-et-bilde.md), [story-2-5](../.logs/ali-yousef-abdulla/969-2026-11-10-23-00-40-story-2-5-velge-ki-leverandor.md).
 
 ---
 
@@ -233,7 +252,7 @@ Logg over hvordan KI (Claude Code med BMAD-skills) er brukt i prosjektet. Hver �
 **Ba om:** Finne ut hva som gjensto for Story 2.5, og få en gyldig Cloudflare-måling for å velge KI-leverandør. Så retrospektiv for Epic 2 og Story 3.1.
 
 **KI gjorde:**
-- **Cloudflare-401:** koden var riktig, og `.env.groq` hadde en plassholder som token. Etter nytt token ble SM-5-målingen gjort. Code review av PR #57 ga 38 funn (4 patcher, 1 utsatt, 25 avvist og 4 påstander motbevist). Valget (Cloudflare Workers AI med `@cf/openai/gpt-oss-20b`) er ført i dokumentene (commit `c0b1729`).
+- **Cloudflare-401:** koden var riktig, og `.env.groq` hadde en plassholder som token. Etter nytt token ble SM-5-målingen gjort. Code review av PR #57 ga 38 funn fra fire reviewere. Etter sjekk mot koden ble det 1 manglende test, 4 patcher, 1 utsatt og 25 avvist, og fire påstander i funnene ble motbevist. Valget (Cloudflare Workers AI med `@cf/openai/gpt-oss-20b`) er ført i dokumentene (commit `c0b1729`).
 - **Retro for Epic 2:** verdikt `accepted-with-open-items`. Hovedfunn: den ustabile `e2e/les/innlogging.spec.ts` var ikke ny.
 - **3.1:** filtrere og sortere lista med brikkerad for kategori og status, sortering («Nyeste», «Flest har sett») og valget i URL-en. Tabelldrevet e2e over 48 kombinasjoner.
 
@@ -282,14 +301,14 @@ Logg over hvordan KI (Claude Code med BMAD-skills) er brukt i prosjektet. Hver �
 
 **KI gjorde:** Klonekjøring: `supabase start` tok 7 min 25 s og traff `toomanyrequests` på `public.ecr.aws`; hele oppsettet tok 27 minutter (PR #85, `e258e99`). Funn om Cloudflare: gratisgrense 10 000 Neurons per dag, og regionen for Workers AI er ikke oppgitt og kan ikke begrenses.
 
-**Jeg bestemte:** ingen betalingskort er lagt inn hos Cloudflare (oppgitt av meg og ikke sjekket i kontoen), og ordlyden om regionen. Item 7 og 10 ble satt til `done` etter mine ord.
+**Jeg bestemte:** ingen betalingskort er lagt inn hos Cloudflare (oppgitt av meg og ikke sjekket i kontoen), og ordlyden om regionen. Handlingspunkt 7 og 10 fra retroen for Epic 2 ble satt til `done` etter mine ord.
 
 ### Offentlig demo
 **Ba om:** Gjøre appen offentlig tilgjengelig. Jeg valgte først «ekte brukere», men PRD §6.2 og §11 (moderator, sletting, personvern, EXIF, bildestørrelse på Vercel) måtte lukkes først, så jeg valgte en offentlig demo med testdata.
 
-**KI gjorde:** Satte opp en offentlig demo med Vercel og et Supabase-prosjekt (migreringer, seed og testbilder, registrering slått av). Første deploy ga 500 på alle sider fordi miljøvariablene fikk et linjeskift gjennom PowerShell, og de ble lagt inn på nytt og kontrollert. Underveis skrev KI ut de 15 første tegnene av Supabase-prosjektets hemmelige nøkkel, og det er ført som et åpent punkt (rotere nøkkelen). PR #99 (`bed671c`).
+**KI gjorde:** Satte opp en offentlig demo med Vercel og et Supabase-prosjekt (migreringer, seed og testbilder, registrering slått av). Første deploy ga 500 på alle sider fordi miljøvariablene fikk et linjeskift gjennom PowerShell, og de ble lagt inn på nytt og kontrollert. Underveis skrev KI ut de 15 første tegnene av Supabase-prosjektets hemmelige nøkkel, og det ble ført som et åpent punkt. Nøkkelen ble rotert 2026-12-03 (se [Sikkerhet i Supabase-prosjektet for demoen](#sikkerhet-i-supabase-prosjektet-for-demoen)). PR #99 (`bed671c`).
 
-**Detaljer:** [story-4-2](../.logs/ali-yousef-abdulla/960-2026-11-21-23-40-00-story-4-2-skjule-og-vise-en-rapport.md), [story-4-3](../.logs/ali-yousef-abdulla/958-2026-11-22-12-15-00-story-4-3-sensor-kan-starte-og-vurdere-appen.md), [epic-4-retrospektiv](../.logs/ali-yousef-abdulla/957-2026-11-22-12-45-00-epic-4-retrospektiv.md), [vercel-nedtatt](../.logs/ali-yousef-abdulla/953-2026-11-22-14-25-00-vercel-nedtatt.md), [ci-pa-pr-er](../.logs/ali-yousef-abdulla/952-2026-11-22-14-30-00-ci-pa-pr-er.md), [readme-pa-ren-maskin](../.logs/ali-yousef-abdulla/951-2026-11-22-15-25-00-readme-pa-ren-maskin.md), [cloudflare-avklaringer](../.logs/ali-yousef-abdulla/950-2026-11-22-15-55-00-cloudflare-avklaringer.md), [blokkering-av-flett](../.logs/ali-yousef-abdulla/949-2026-11-22-16-00-00-blokkering-av-flett.md), [epic-3-retrospektiv](../.logs/ali-yousef-abdulla/944-2026-11-22-21-11-14-epic-3-retrospektiv.md), [offentlig-demo](../.logs/ali-yousef-abdulla/943-2026-11-22-22-25-09-offentlig-demo.md), [felles-e2e-hjelpere](../.logs/ali-yousef-abdulla/942-2026-11-22-23-24-08-felles-e2e-hjelpere.md).
+**Detaljer:** [story-4-2](../.logs/ali-yousef-abdulla/960-2026-11-21-23-40-00-story-4-2-skjule-og-vise-en-rapport.md), [epic-3-done](../.logs/ali-yousef-abdulla/959-2026-11-22-00-12-04-epic-3-done.md), [story-4-3](../.logs/ali-yousef-abdulla/958-2026-11-22-12-15-00-story-4-3-sensor-kan-starte-og-vurdere-appen.md), [epic-4-retrospektiv](../.logs/ali-yousef-abdulla/957-2026-11-22-12-45-00-epic-4-retrospektiv.md), [statuspanel-fokus-og-toast-test](../.logs/ali-yousef-abdulla/956-2026-11-22-13-00-00-statuspanel-fokus-og-toast-test.md), [prosessregler-i-coaching-planen](../.logs/ali-yousef-abdulla/955-2026-11-22-13-20-00-prosessregler-i-coaching-planen.md), [beslutningslogg-4-2-og-vercel](../.logs/ali-yousef-abdulla/954-2026-11-22-14-10-00-beslutningslogg-4-2-og-vercel.md), [vercel-nedtatt](../.logs/ali-yousef-abdulla/953-2026-11-22-14-25-00-vercel-nedtatt.md), [ci-pa-pr-er](../.logs/ali-yousef-abdulla/952-2026-11-22-14-30-00-ci-pa-pr-er.md), [readme-pa-ren-maskin](../.logs/ali-yousef-abdulla/951-2026-11-22-15-25-00-readme-pa-ren-maskin.md), [cloudflare-avklaringer](../.logs/ali-yousef-abdulla/950-2026-11-22-15-55-00-cloudflare-avklaringer.md), [blokkering-av-flett](../.logs/ali-yousef-abdulla/949-2026-11-22-16-00-00-blokkering-av-flett.md), [epic-2-retro-item-10-done](../.logs/ali-yousef-abdulla/948-2026-11-22-16-10-00-epic-2-retro-item-10-done.md), [prosjekteieroppgaver-i-spec](../.logs/ali-yousef-abdulla/947-2026-11-22-16-20-00-prosjekteieroppgaver-i-spec.md), [readme-sjekkliste](../.logs/ali-yousef-abdulla/946-2026-11-22-16-30-00-readme-sjekkliste.md), [flettinger-87-til-92](../.logs/ali-yousef-abdulla/945-2026-11-22-16-05-00-flettinger-87-til-92.md), [epic-3-retrospektiv](../.logs/ali-yousef-abdulla/944-2026-11-22-21-11-14-epic-3-retrospektiv.md), [offentlig-demo](../.logs/ali-yousef-abdulla/943-2026-11-22-22-25-09-offentlig-demo.md), [felles-e2e-hjelpere](../.logs/ali-yousef-abdulla/942-2026-11-22-23-24-08-felles-e2e-hjelpere.md).
 
 ---
 
@@ -299,15 +318,26 @@ Logg over hvordan KI (Claude Code med BMAD-skills) er brukt i prosjektet. Hver �
 
 **KI gjorde:**
 - **«←»:** rettet i kode (PR #101, `88a74e9`), og `epics.md` og UX-dokumentene følger regelen. Et oppfølgingspunkt om `history.state` etter oppdatering ble rettet i PR #103 (`210604a`).
-- **«←» etter overskrevet oppføring:** testen var rød på dagens kode. Alternativene (pakke inn `history.replaceState`, som kan knekke ved en Next-oppgradering, eller å godta det) ble lagt fram, og det ble godtatt for v1.
+- **«←» etter overskrevet oppføring:** testen var rød på dagens kode. KI la fram to alternativer: pakke inn `history.replaceState`, som kan knekke ved en Next-oppgradering, eller godta feilen. Feilen ble godtatt for v1.
 - **Norsk 404:** `app/not-found.tsx` («Fant ikke siden.»), uten «←» i topplinja. PR #105 (`0d4bd06`) flettet etter grønn `npm test`.
-- **Code review av gruppe A** (`app/`, `shared/`, `proxy.ts`, `next.config.ts`): 34 funn fra fire lag, med 1 beslutning, 6 patcher, 5 utsatt og 22 avvist.
 
-**Jeg bestemte:**
-- «←» godtatt for v1 etter overskrevet historikkoppføring
-- sikkerhetsheadere: minimumsheadere uten CSP (D1, valg 1)
+**Jeg bestemte:** «←» godtatt for v1 etter overskrevet historikkoppføring.
 
-**Detaljer:** [tilbakepil-og-epic-3-retro](../.logs/ali-yousef-abdulla/941-2026-11-23-14-46-00-tilbakepil-og-epic-3-retro-15-17-18.md), [tilbakepil-history-state](../.logs/ali-yousef-abdulla/939-2026-11-23-15-31-00-tilbakepil-history-state.md), [godta-stempel-v1](../.logs/ali-yousef-abdulla/938-2026-11-25-18-55-00-godta-stempel-v1.md), [norsk-404-side](../.logs/ali-yousef-abdulla/937-2026-11-25-21-04-00-norsk-404-side.md), [code-review-v1-gruppe-a](../.logs/ali-yousef-abdulla/936-2026-11-25-21-51-00-code-review-v1-gruppe-a.md).
+**Detaljer:** [tilbakepil-og-epic-3-retro](../.logs/ali-yousef-abdulla/941-2026-11-23-14-46-00-tilbakepil-og-epic-3-retro-15-17-18.md), [epics-md-tilbakepil](../.logs/ali-yousef-abdulla/940-2026-11-23-15-12-00-epics-md-tilbakepil.md), [tilbakepil-history-state](../.logs/ali-yousef-abdulla/939-2026-11-23-15-31-00-tilbakepil-history-state.md), [godta-stempel-v1](../.logs/ali-yousef-abdulla/938-2026-11-25-18-55-00-godta-stempel-v1.md), [norsk-404-side](../.logs/ali-yousef-abdulla/937-2026-11-25-21-04-00-norsk-404-side.md).
+
+### Code review av v1 i seks grupper
+**Ba om:** `bmad-code-review` av hele v1 i deler, med `epics.md` som spec.
+
+**KI gjorde:** Delte kodebasen (cirka 21 000 linjer) i seks grupper og kjørte fire reviewere på hver: Blind Hunter, Edge Case Hunter, Verification Gap og Acceptance Auditor. Hvert funn ble sjekket mot koden før det ble rettet, utsatt eller avvist.
+- **Gruppe A** (`app/`, `shared/`, `proxy.ts`, `next.config.ts`): 34 funn, 7 patcher, 5 utsatt og 22 avvist. Blant patchene er sikkerhetsheadere og en test for at id-en til den innloggede brukeren ikke står i HTML-en. PR #107 (`d43f647`).
+- **Gruppe B** (`features/registrering`): cirka 35 funn, 3 patcher, 1 utsatt og 20 avvist. `clipInput` kutter nå lengden før teksten deles opp, så en tekst på opptil 6 MB ikke gjøres om til en tabell ved hvert kall. PR #109 (`6caf71f`).
+- **Gruppe C** (`features/auth`, bekreftelser, moderering og rapporter): cirka 40 funn, 2 patcher, 1 utsatt og 22 avvist. Det viktigste var en åpen omdirigering etter innlogging: `safeNextPath` godtok for eksempel `/..//evil.example`, fordi URL-parseren fjerner punktsegmentene, og appen sendte da brukeren til `//evil.example`. PR #110 (`3b3d899`).
+- **Gruppe D** (`supabase/`): cirka 35 funn, 1 patch (gamle kommentarer i pgTAP-testene) og 17 avvist. Det viktigste avviste funnet, at anonyme kan lese `author_id` via REST, hadde jeg allerede godtatt for v1 (se [Arkitektur final](#arkitektur-final)). PR #111 (`911aa18`).
+- **Gruppe E og F** (`e2e/`, `evals/`, `scripts/`, `.github/` og konfig): blant annet at en e2e-test aldri satte bredden tilbake fra 320 til 360 px, at CI ikke kjørte ESLint, og at `vitest run sm5` kunne sende 20 ekte KI-kall med nøkkelen fra `.env`. PR #112 (`c55df03`), se også 2026-11-26.
+
+**Jeg bestemte:** sikkerhetsheadere uten CSP i v1 (gruppe A).
+
+**Detaljer:** [code-review-v1-gruppe-a](../.logs/ali-yousef-abdulla/936-2026-11-25-21-51-00-code-review-v1-gruppe-a.md). Gruppe B–D har ingen egen øktlogg, men funnene står i PR-beskrivelsene.
 
 ---
 
@@ -362,9 +392,9 @@ Logg over hvordan KI (Claude Code med BMAD-skills) er brukt i prosjektet. Hver �
 ### getViewer og «Logg ut»
 **Ba om:** `bmad-build` for to utsatte punkter: manglende try/catch i `getViewer()` og manglende feilhåndtering i «Logg ut».
 
-**KI foreslo og bygget:** try/catch i `getViewer` og en toast ved feil i «Logg ut», på antakelsen at et Auth-utfall gir feilsiden og at en mislykket utlogging lar sesjonen stå.
+**KI foreslo og bygget:** try/catch i `getViewer` og en toast ved feil i «Logg ut», på antagelsen at et Auth-utfall gir feilsiden og at en mislykket utlogging lar sesjonen stå.
 
-**Rettet underveis:** KI prøvde antakelsene mot den ekte `auth-js`-klienten. Begge var feil: `signOut({ scope: "local" })` fjerner sesjonen før nettverkskallet, og `getUser()` gir nettverksfeil og 5xx som data, så en bruker får allerede en besøkende, ikke feilsiden. Tre reviewere pekte uavhengig på det samme for `getViewer`.
+**Rettet underveis:** KI prøvde antagelsene mot den ekte `auth-js`-klienten. Begge var feil: `signOut({ scope: "local" })` fjerner sesjonen før nettverkskallet, og `getUser()` gir nettverksfeil og 5xx som data, så en bruker får allerede en besøkende, ikke feilsiden. Tre reviewere pekte uavhengig på det samme for `getViewer`.
 
 **Jeg bestemte:**
 - «Logg ut»: behold koden, lås oppførselen med en e2e-test, ingen toast
@@ -376,6 +406,11 @@ Logg over hvordan KI (Claude Code med BMAD-skills) er brukt i prosjektet. Hver �
 **Ba om:** Lage opptaket av kjerneflyten på nytt, siden det viste den gamle menyen, og en chore-PR med loggene.
 
 **KI gjorde:** Kjørte README-oppskriften fra en ren klone av `main` i Temp (`supabase.exe` er blokkert i prosjektmappen): `npm ci`, `db reset`, bygg, `scripts/opptak.mjs` og `db reset` igjen. Nytt `docs/skjermbilder/kjerneflyt.webm` (90 sekunder). Sjekket stillbilder fra videoen i Chromium: det nye menypanelet vises. Detaljer: [opptak-og-flettet-120-121](../.logs/ali-yousef-abdulla/928-2026-11-27-14-38-02-opptak-og-flettet-120-121.md).
+
+### Figur-PR #66 lukket
+**Ba om:** Lukke PR #66 (en figur over epics, stories og sprint fra 2026-11-19), som hadde stått åpen i over en uke, og slette branchen.
+
+**KI gjorde:** Sjekket hva PR-en inneholdt før den ble lukket uten fletting. Ingenting fra den kom inn i `main`. Detaljer: [figur-pr-66-lukket](../.logs/ali-yousef-abdulla/927-2026-11-27-14-49-30-figur-pr-66-lukket.md).
 
 ### Én kilde for brief, PRD og UX
 **Ba om:** Velge én kilde for brief, PRD og UX, siden de lå både i `docs/planning-artifacts/` og som kopier i `docs/`.
@@ -439,14 +474,14 @@ Logg over hvordan KI (Claude Code med BMAD-skills) er brukt i prosjektet. Hver �
 ### Bolk 4: research
 **Ba om:** Research med `bmad-deep-recon` på Fiks Gata og Molde kommunes «Meld ifra», hvem som eier belysningen og stiene ved campus, og å fylle ut `competition.md`. Etter `bmad-help`: `bmad-review` på resultatet, en PRD-oppdatering med forskjellen fra Fiks Gata, og å fullføre personvernresearchen.
 
-**Jeg bestemte:** A, B og C, men ikke norske brukerstemmer (D) eller de manuelle punktene. Ingen testmeldinger og ingen innlogging i andres tjenester.
+**Jeg bestemte:** de tre punktene over, men ikke norske brukerstemmer eller de manuelle punktene. Ingen testmeldinger og ingen innlogging i andres tjenester.
 
 **KI gjorde:**
 - Tillegg i brukerstemme-researchen med 12 nye kilder, verifisert med `curl` og NVDB: Fiks Gata har «sett» og «fikset» som fritekst, og alle innloggede kan markere «løst». Kommunen driver gatelysene ved campus.
 - `bmad-review` ga 11 forslag, og alle ble tatt inn, blant annet rettelser av tre presisjonsfeil.
 - PRD §1 skiller LocalFix fra Fiks Gata: én-trykks bekreftelse som teller og sorterer, og at bare moderator setter **Løst**. Ingen krav er endret. Briefen følger PRD-en.
 - Personvernresearchen: alle 48 kildene er sjekket på nytt (24 støtter, 17 delvis, 6 ikke nåbare, ingen sier det motsatte). Ingen anbefaling er endret.
-- Et forsøk på å hente sider som ga 403, med nettleser-identitet ble stoppet av tillatelsessystemet og ble ikke gjentatt.
+- KI prøvde å hente sidene som ga 403, med en nettleser-identitet. Forsøket ble stoppet av tillatelsessystemet i Claude Code og ble ikke gjentatt.
 
 PR #134 (`de42bbc`).
 
@@ -463,7 +498,7 @@ PR #134 (`de42bbc`).
 
 ## 2026-12-05 til 2026-12-06: README for sensor
 
-**Ba om:** `bmad-help` viste at alle BMad-stegene for v1 var ferdige, og at README-en var det viktigste som gjensto før innlevering. Jeg ba om `bmad-review` på README-en.
+**Ba om:** `bmad-review` på README-en, etter at `bmad-help` viste at alle BMad-stegene for v1 var ferdige og at README-en var det viktigste som gjensto.
 
 **KI gjorde:**
 - **Første gjennomgang (2026-12-05):** fire linser (adversarial, edge-case, structure og prose) med 39 funn. Seks feil ble sjekket mot repoet, blant annet «AD-1 til AD-15» (arkitekturen har AD-16) og «5 MB» mot «5 MiB». README-en ble ikke endret.
@@ -471,13 +506,47 @@ PR #134 (`de42bbc`).
 - **Ny struktur:** «Kom i gang», som hadde 13 underseksjoner, ble delt i Kom i gang, Bruke appen, Kjør testene, Feilsøking og For utviklere, og dokumentasjonstabellen fikk fire nye rader. Tabeller og seksjoner som ikke skulle skrives om, ble kopiert ordrett med et skript. Prosaen gikk fra 3 174 til 2 889 ord. PR #136 (`f0c614c`).
 - **Andre gjennomgang:** 45 funn. De viktigste for sensor: portkonflikter med andre Supabase-prosjekter, at testene trenger `.env`, at første `test:db` laster ned `pg_prove`, og at KI-mocken bare var forklart for utviklere.
 - **Funnene tatt inn:** «Rask vei for sensor» øverst, tre portfeil i Feilsøking, mocken under «Som bruker», «Begrensninger i v1» og en utvidet «Arbeidsflyt». Påstandene ble sjekket mot koden, og mot at alle 18 story-spec-ene har en «Review Triage Log». PR #137 (`4a14a87`).
-- **KI-loggen:** oppføringene fra 2026-11-29 til 2026-12-06 er skrevet fra øktloggene i `.logs/`.
 
-**Rettet underveis:** Den første push-en og PR-en ble stoppet av tillatelsessystemet, til jeg sa ja. En loggcommit som ble pushet til PR-branchen, startet CI på nytt for #135. Etter det havnet loggene på egne `logg/…-flettet`-brancher.
+**Rettet underveis:** Den første push-en og PR-en ble stoppet av tillatelsessystemet i Claude Code til jeg sa ja. En loggcommit som ble pushet til PR-branchen, startet CI på nytt for #135. Etter det havnet loggene på egne `logg/…-flettet`-brancher.
 
 **Jeg bestemte:**
 - rette de seks feilene først, så resten av forslagene fra første runde
 - fra andre runde: de fem viktigste funnene for sensor, pluss begrensninger i v1 og arbeidsflyt. Resten ble valgt bort.
-- KI-loggen fylles ut for øktene fra 2026-11-29 til 2026-12-06
 
 **Detaljer:** [readme-review](../.logs/ali-yousef-abdulla/914-2026-12-05-11-44-57-readme-review.md).
+
+---
+
+## 2026-12-06 til 2026-12-11: KI-loggen, review og innleveringsfrist
+
+### KI-loggen fram til 2026-12-06
+**Ba om:** Oppføringene fra 2026-11-29 til 2026-12-06, skrevet av KI fra øktloggene, med ordlyden bestemt av meg.
+
+**KI gjorde:** Skrev oppføringene fra øktloggene og hentet PR-numre og flettecommits fra GitHub.
+
+**Jeg bestemte:** godkjente ordlyden uten endringer. PR #138 (`7624762`).
+
+**Rettet underveis:** Den første flettingen av PR #138 ble stoppet av tillatelsessystemet i Claude Code, fordi godkjenningen min gjaldt ordlyden og ikke flettingen. PR-en ble flettet etter at jeg skrev «Flett PR #138».
+
+**Detaljer:** [ki-logg-desember](../.logs/ali-yousef-abdulla/913-2026-12-06-18-49-23-ki-logg-desember.md).
+
+### Rydding av brancher
+**Ba om:** Slette brancher som allerede var flettet inn i `main`.
+
+**KI gjorde:** Sjekket at hver branch var flettet før den ble slettet, og slettet åtte brancher på GitHub og lokalt. Ingen commits gikk tapt. Detaljer: [rydd-brancher](../.logs/ali-yousef-abdulla/912-2026-12-06-22-03-05-rydd-brancher.md).
+
+### Review av KI-loggen
+**Ba om:** `bmad-review` på denne loggen.
+
+**KI gjorde:** Tre linser (adversarial, structure og prose) ga 36 funn: 16 om innholdet, 8 om oppbyggingen og 12 om språket. Alle commit-hasher og PR-numre stemte. De største hullene var at code review av gruppe B–F manglet, at to av valgene mine fra arkitekturen manglet, og at det ikke sto hvem som har skrevet loggen.
+
+**Jeg bestemte:** ta inn funnene KI anbefalte (blant annet code review i seks grupper, valgene fra arkitekturen, hvem som har skrevet loggen, eksemplene på styring øverst og lenker til alle øktloggene) og språkrettelsene. Ordrette prompts og grunnen til oppholdene i tidslinjen venter på meg. De andre forslagene er ikke tatt inn.
+
+**Detaljer:** [ki-logg-review](../.logs/ali-yousef-abdulla/910-2026-12-06-22-18-45-ki-logg-review.md).
+
+### Innleveringsfrist og refleksjonsrapport
+**Ba om:** Føre inn innleveringsfristen, 15.12.2026 kl. 15:00, i coaching-planen.
+
+**KI gjorde:** Oppdaterte `docs/coaching-plan.md` med fristen og flyttet KI-leverandøren og belysningen fra «ikke bestemt» til «avklart». Fant i sensorveiledningen at refleksjonsrapporten teller 30 %, og tok vare på oppgaveteksten og malen til rapporten. PR #139 (`d9fcc7e`).
+
+**Detaljer:** [refleksjonsrapport](../.logs/ali-yousef-abdulla/911-2026-12-06-22-11-43-refleksjonsrapport.md), [innleveringsfrist](../.logs/ali-yousef-abdulla/909-2026-12-11-11-15-43-innleveringsfrist.md).
