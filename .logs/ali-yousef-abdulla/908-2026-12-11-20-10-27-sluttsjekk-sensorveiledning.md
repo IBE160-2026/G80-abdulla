@@ -32,3 +32,32 @@ Sjekke repoet mot de sju kriteriene i sensorveiledningen for del 1 før fristen 
 
 ### Åpne punkter
 - Prosjekteieren velger om F1–F3 skal rettes før fristen.
+
+## 2026-12-11 kl. 20:38 — Ali Yousef Abdulla
+
+### Oppgave
+Rette F1–F3 fra sluttsjekken i én PR. Prosjekteieren skrev «rett F1–F3 i én PR». PR-en tar også med loggbranchen `logg/logg-pr-143-flettet`.
+
+### Plan
+- Branch `docs/sluttsjekk-rettinger`, laget fra loggbranchen, med én commit per funn.
+- Bruke testtallene fra CI-loggen for PR #133 (siste kodeendring, samme kode som `main`). Lokalt kunne `npm run test:unit` ikke laste `image-process.test.ts`, fordi programkontrollen i Windows blokkerer den native modulen til `sharp`. Ellers var resultatet 95 av 96 filer og 1 205 tester grønne.
+- Ingen `prettier --write`, for å holde endringene små. Prettier-avvikene er like mange før og etter i alle fire filene.
+
+### Resultat
+- **F1, `2c3842f`:** `ARCHITECTURE-SPINE.md`
+  - «ingen hostet utgave … og ingen CI» er erstattet med CI (PR #83) og den offentlige demoen, som ikke er drift og ikke har ekte brukerdata.
+  - Deferred-raden gjelder nå bare hosting for ekte brukere.
+  - Mappetreet har fått `instrumentation.ts`, `scripts/`, `public/icons/` og `.github/workflows/`.
+  - `moderering/` er beskrevet med `setReportStatus` og `setReportHidden`.
+  - `updated` er satt til 2026-12-11.
+  - Arkitektur-beslutningsloggen har fått en `(change)`-linje om at spinen er rettet etter repoet, og at ingen beslutning er endret.
+- **F2, `b50b644`:** README har fått avsnittet «Mappestruktur» med tre over mappene og forklaring av rotfilene (`proxy.ts`, `instrumentation.ts`, `vitest.config.test.ts`, `playwright.config.test.ts`, `DESIGN.md`, `PRODUCT.md` og `CLAUDE.md`), og lenker til «Structural Seed».
+- **F3, `5345b00`:** `testdekning.md`
+  - Datoen er satt til 2026-12-11.
+  - PR #133 er nevnt med testene for «Logg ut». Det er sjekket at commit `04335a7` la til de to testene.
+  - Tallene er fra CI: 96 filer og 1 233 enhetstester, 6 filer og 53 databasetester, og 337 Playwright-tester.
+- Alle lenker og ankere i de fire filene virker.
+- Faktafila til refleksjonsrapporten, som ligger utenfor repoet, har fått de samme testtallene.
+
+### Åpne punkter
+- Ingen nye. Sluttsjekk-punktet i `issues.md` er lukket.
