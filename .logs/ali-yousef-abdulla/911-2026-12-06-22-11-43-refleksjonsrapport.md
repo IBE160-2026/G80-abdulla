@@ -106,7 +106,7 @@ Lage en disposisjon for refleksjonsrapporten. Prosjekteieren skrev «lag disposi
   - spørsmål prosjekteieren må svare på i hver del
   - tidsplan fra lørdag 12.12 til levering tirsdag 15.12 før kl. 12:00
 - Del 7.4 er merket som noe prosjekteieren skriver helt selv.
-- Prosjekteieren skrev «lag PR for loggbranchen», og PR [#145](https://github.com/IBE160-2026/G80-abdulla/pull/145) er opprettet via REST-API-et. Den tar med loggen for flettingen av #144 og denne disposisjonsøkten. PR-en er ikke flettet ennå.
+- Prosjekteieren skrev «lag PR for loggbranchen», og PR [#145](https://github.com/IBE160-2026/G80-abdulla/pull/145) er opprettet via REST-API-et. Den tar med loggen for flettingen av #144 og denne disposisjonsøkten. Vercel var grønn. Etter «flett PR #145» ble PR-en flettet 2026-12-11 kl. 21:03 (merge-commit `82221da`), og den flettede branchen er slettet lokalt og på GitHub. Denne linjen ligger på `logg/refleksjonsrapport-pr-145-flettet` og blir med i neste ordentlige PR.
 
 ### Åpne punkter
 - Ingen nye. Refleksjonsrapporten står allerede i `issues.md`.
