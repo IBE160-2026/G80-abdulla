@@ -7,7 +7,7 @@ paradigm: 'Databasestyrt, servergjengitt monolitt: Postgres (RLS, triggere, visn
 scope: 'LocalFix v1: hele systemet, kjørt lokalt'
 status: final
 created: '2026-10-28'
-updated: '2026-11-29'
+updated: '2026-12-11'
 binds: [FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, FR-9, NFR-1, NFR-2, NFR-3, NFR-4, NFR-5, NFR-6, NFR-7, NFR-8]
 sources:
   - docs/planning-artifacts/prds/prd-LocalFix-2026-09-18/prd.md
@@ -267,7 +267,10 @@ graph LR
   end
 ```
 
-Det finnes ett miljø i v1: lokalt. Det er ingen hostet utgave, ingen produksjonsdatabase og ingen CI.
+Utvikling, testing og vurdering skjer lokalt (NFR-2). I tillegg finnes to tjenester, men ingen av dem er drift, og det finnes ingen produksjonsdatabase med ekte brukerdata:
+
+- **CI:** GitHub Actions kjører `npm run lint` og `npm test` på en ny Ubuntu-maskin ved hver PR mot `main` ([`npm-test.yml`](../../../../.github/workflows/npm-test.yml), PR #83, 2026-11-22). En PR som bare endrer `docs/` eller `.logs/`, hopper over jobben.
+- **Offentlig demo:** Next.js på Vercel og Supabase Cloud (eu-west-1) med de samme oppdiktede testdataene og testbrukerne, `AI_PROVIDER=mock` og registrering slått av (arkitektur-beslutningsloggen, 2026-11-22).
 
 ```text
 localfix/
@@ -277,7 +280,7 @@ localfix/
     registrering/       # skjema og actions.ts (suggestReport, createReport), ai/ (suggest-grensesnitt, mock- og OpenAI-kompatibel adapter, validering), bildeinput og bildebehandling
     auth/               # skjemaene for innlogging og registrering, brukermenyen, auth-errors.ts og safe-next.ts
     bekreftelser/       # bekreftknappen, actions.ts (confirmReport) og confirm-state.ts
-    moderering/         # opprettes i Story 4.1: status og skjuling
+    moderering/         # status og skjuling (Story 4.1 og 4.2): actions.ts (setReportStatus, setReportHidden) og status-steps.ts
   shared/               # det mer enn én slice bruker, uten kunnskap om noen slice (AD-16)
     ui/                 # shadcn/ui
     layout/             # site-header (tar innholdet til høyre som slot) og back-link
@@ -285,6 +288,7 @@ localfix/
     supabase/           # server (cookie-sesjon), client (kun innlogging), auth.ts (getViewer, requireUser), proxy.ts, images.ts, database.types.ts, types.ts (radtyper for visningen)
     lib/                # env.ts (validerte miljøvariabler), errors.ts (oversetter databasefeilkoder), format.ts (dato og relativ tid i Europe/Oslo), limits.ts (lengdegrenser delt mellom skjema og database), utils.ts
   proxy.ts              # sesjonsfornyelse (fra startpakken)
+  instrumentation.ts    # validerer .env når serveren starter, og stopper ved feil
   supabase/
     config.toml
     migrations/         # skjema, enum, grants, RLS, triggere, visning, storage-policy
@@ -293,6 +297,9 @@ localfix/
     tests/              # pgTAP og hjelperne tests.as_user / tests.as_anon
   e2e/                  # Playwright: kjerneflyt, axe (a11y.ts) og tastatur, ytelse (AD-15)
   evals/sm5/            # 20 beskrivelser med fasit og skript som bruker features/registrering/ai
+  scripts/              # databasetypene (db-types.mjs), skjermbilder og skjermopptak
+  public/icons/         # ikonene til PWA-en
+  .github/workflows/    # CI: npm-test.yml
   .env.example
   README.md
 ```
@@ -329,7 +336,7 @@ localfix/
 | Kompatibilitet mellom shadcn CLI 4.x og startpakkens Tailwind 3.4, og mellom Vitest 5 og Next.js | Ikke sjekket | Ved oppstart: `npx shadcn@4.23.0 add button`, og sjekk at `globals.css` ikke får v4-syntaks. Støtter ikke CLI 4 Tailwind 3.4, låses siste CLI som gjør det, og Tailwind oppgraderes ikke |
 | Kobling av rapporter og bekreftelser til én person via `author_id`, `user_id` og bildemappen i lenken (AD-5) | Godtatt i v1, som bare kjører lokalt med testdata. Lukkes ved å bruke bildenavn uten forfattermappe (eier fra Storage) og skjule forfatteren i API-et | Før appen settes i drift (PRD §6.2) |
 | Opprydding av bildefiler som blir liggende etter en feilet innsending | Ingen kan lese dem (AD-6), og lokalt koster de bare plass | Før appen settes i drift |
-| Hosting av Next.js og Supabase, HTTPS, CI | Ikke et krav i v1, har egne personvern-, region- og kostnadsspørsmål. Installerbarhet (NFR-5) testes på localhost | Hvis en offentlig demo ønskes |
+| Hosting for ekte brukere (drift) | CI og en offentlig demo med testdata finnes fra 2026-11-22 (se «Structural Seed»). Drift med ekte brukerdata har egne personvern-, region- og kostnadsspørsmål (raden om personvern for drift under). Installerbarhet (NFR-5) er testet på localhost | Før appen settes i drift (PRD §6.2) |
 | Paginering | Lista viser alle synlige rapporter, og NFR-6 (100 rapporter under 2 s) er grensen i v1 | Hvis lista blir tregere enn NFR-6 |
 | Varsler, sanntid, kart, frakoblet modus | Utenfor omfang i v1 (PRD §6.2) | Etter v1 |
 | Rate limiting av KI-kallet utover innlogging, 2000 tegn og ett kall om gangen | Gratiskvoten er liten, og registrering er åpen | Hvis kvoten tømmes i praksis |
