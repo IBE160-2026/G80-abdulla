@@ -69,3 +69,20 @@ Lage en PR for loggbranchen `logg/ki-logg-prompts-flettet`, så loggene kommer i
 
 ### Åpne punkter
 - Ingen nye. Refleksjonsrapporten står allerede i `issues.md`.
+
+## 2026-12-11 kl. 12:24 — Ali Yousef Abdulla
+
+### Oppgave
+Ta inn loggbranchen `logg/refleksjonsrapport-flettet` med en PR. Prosjekteieren skrev «ta inn loggbranchen med en PR».
+
+### Plan
+- Opprette PR-en via REST-API-et, fordi `gh pr create` (GraphQL) svarte 504 tidligere i dag.
+- Logge opprettelsen som en egen commit på samme branch.
+- Vente på Vercel og ikke flette før prosjekteieren sier «flett PR #143».
+
+### Resultat
+- PR [#143](https://github.com/IBE160-2026/G80-abdulla/pull/143) er opprettet mot `main`. Den endrer bare denne øktloggen.
+- PR-en er ikke flettet ennå.
+
+### Åpne punkter
+- Ingen nye.
