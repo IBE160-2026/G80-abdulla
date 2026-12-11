@@ -52,3 +52,20 @@ Samle fakta til refleksjonsrapporten, ordnet etter malen, slik at prosjekteieren
 
 ### Åpne punkter
 - Prosjekteieren skriver refleksjonen ut fra faktafila. Fortsatt uavklart: regler for KI-bruk i rapporten, hvor den leveres, og hva «delvurdering 3» er (står i `issues.md`).
+
+## 2026-12-11 kl. 12:20 — Ali Yousef Abdulla
+
+### Oppgave
+Lage en PR for loggbranchen `logg/ki-logg-prompts-flettet`, så loggene kommer inn i `main` før fristen. Prosjekteieren skrev «lag PR for loggbranchen».
+
+### Plan
+- Opprette PR-en via REST-API-et, fordi `gh pr create` (GraphQL) svarte 504 tidligere i dag.
+- Logge opprettelsen som egen commit på samme branch, så den følger med i PR-en.
+- Vente på Vercel og ikke flette før prosjekteieren sier «flett PR #142».
+
+### Resultat
+- PR [#142](https://github.com/IBE160-2026/G80-abdulla/pull/142) er opprettet mot `main`. Den inneholder bare øktlogger: loggen for flettingen av #141 og loggene for faktaene til refleksjonsrapporten.
+- Ikke flettet ennå.
+
+### Åpne punkter
+- Ingen nye. Refleksjonsrapporten står allerede i `issues.md`.
