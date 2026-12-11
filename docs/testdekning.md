@@ -2,7 +2,7 @@
 
 Tabellen viser hvilke tester som dekker hvert krav i [PRD-en](planning-artifacts/prds/prd-LocalFix-2026-09-18/prd.md): FR-1–FR-9 (§4), NFR-1–NFR-8 (§7) og SM-1–SM-7 (§10). Kolonnen «Sjekket for hånd» sier hva som ikke er automatisert. «Hull» betyr at kravet, eller en del av det, ikke har en automatisk test. Er det sjekket for hånd i stedet, står det i samme celle. Alle testene unntatt `npm run eval:sm5` kjøres med `npm test` (se [README](../README.md#kjør-testene)).
 
-Sist oppdatert 2026-11-29, etter at v1 var ferdig. Siden Story 4.3 (2026-11-22) er testene for innlogging og Auth-feil, proxyen, manifestet, statusmerket og feilsiden lagt til (se [retroen for hele v1](implementation-artifacts/epic-v1-retro-2026-11-27.md)). `npm run test:unit` kjører nå 94 filer og 1 204 tester (første måling i SM-7: 1 108 tester 2026-11-22).
+Sist oppdatert 2026-12-11. Siden Story 4.3 (2026-11-22) er testene for innlogging og Auth-feil, proxyen, manifestet, statusmerket og feilsiden lagt til (se [retroen for hele v1](implementation-artifacts/epic-v1-retro-2026-11-27.md)), og PR #133 (2026-12-03) la til testene for at «Logg ut» prøver én gang til når Auth feiler. Tallene er fra CI for PR #133, den siste endringen i koden: `npm run test:unit` kjører 96 filer og 1 233 tester, `npm run test:db` 6 filer og 53 tester, og Playwright 337 tester (første måling i SM-7: 1 108 enhetstester 2026-11-22).
 
 ## Testtypene
 
