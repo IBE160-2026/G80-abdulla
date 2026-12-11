@@ -110,3 +110,23 @@ Lage en disposisjon for refleksjonsrapporten. Prosjekteieren skrev «lag disposi
 
 ### Åpne punkter
 - Ingen nye. Refleksjonsrapporten står allerede i `issues.md`.
+
+## 2026-12-11 kl. 22:02 — Ali Yousef Abdulla
+
+### Oppgave
+Prosjekteieren kjørte `/bmad-help` to ganger for å se status etter PR #145, og skrev deretter «commit og push husk loggen».
+
+### Plan
+- Sjekke `main`, åpne PR-er og kursmappen for et nytt utkast.
+- Føre statussjekken i denne loggen, og pushe loggbranchen uten egen PR.
+
+### Resultat
+- Status er uendret siden PR #145:
+  - `origin/main` er `82221da`, og ingen PR-er er åpne.
+  - Det finnes ikke noe utkast til rapporten. Kursmappen har bare fakta- og disposisjonsfilen og de to sensorveiledningene.
+- Ingen filer i repoet er endret utenom denne loggen.
+- Neste påkrevde steg er fortsatt at prosjekteieren skriver refleksjonsrapporten etter disposisjonen, etter å ha spurt faglæreren om KI-reglene, leveringsstedet og «delvurdering 3». Når det finnes et utkast, er `bmad-review` (prose og adversarial) valgfritt.
+- Loggen ligger på `logg/refleksjonsrapport-pr-145-flettet` sammen med linjen om #145, og blir med i neste ordentlige PR.
+
+### Åpne punkter
+- Ingen nye. Refleksjonsrapporten står allerede i `issues.md`.
