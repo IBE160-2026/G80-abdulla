@@ -2,7 +2,7 @@
 scope: LocalFix v1: hele systemet
 purpose: Konsistenskontrakt for bygging av LocalFix (IBE160), bare spine
 altitude: initiative (hele systemet, greenfield)
-updated: 2026-11-22T17:15
+updated: 2026-12-11
 ---
 
 - (direction) (by user) Coaching-vei, bare spinen som leveranse (build substrate). Mål: konsistenskontrakt for LocalFix v1, IBE160-vurdering, solo-utvikler
@@ -83,3 +83,4 @@ updated: 2026-11-22T17:15
 - (decision) (by user) 2026-11-29 Ni «før drift»-punkter fra `issues.md` er lukket som bevisst utenfor v1, siden v1 ikke settes i drift for ekte brukere (PRD §6) og demoen bare har testdata. Fem sto i «Deferred» fra før (kobling via `author_id`, foreldreløse bildefiler, kvote for KI-kall, leverandørbytte) eller ble godtatt i triagen (avviste lavfunn fra Story 2.2). Fire er lagt til i «Deferred»: personvern for drift, grenser mot parallelle opplastinger og minnebruk i `sharp`, plattformens grense for forespørsler og EXIF utenom Server Action, og «Send inn» som venter bak et KI-forslag med ekte leverandør. Alt som må gjøres før drift, står nå i «Deferred»
 - (decision) (by user) 2026-11-29 (AD-3) «Logg ut» prøver én gang til å tilbakekalle sesjonen når kallet til Auth feiler. Menyen henter tilgangsnøkkelen med `getSession()` før `signOut({ scope: "local" })`, og gir det `{ error }`, kaller den `auth.admin.signOut(nøkkel, "local")` én gang etter 2 s. Feiler også det, gis det opp stille: sesjonen er uansett fjernet i nettleseren, og tokenet utløper. Lukker restrisikoen fra 2026-11-27. `admin.signOut` bruker brukerens egen nøkkel, ikke en tjenestenøkkel, og vakttesten i `shared/supabase/client.test.ts` tillater bare dette admin-kallet. Låst med en e2e-test i `e2e/les/innlogging.spec.ts`
 - (decision) (by user) 2026-11-29 (AD-3) try/catch rundt `getClaims()` i `shared/supabase/proxy.ts` står. Den ekte `auth-js` gir JWKS-feil (nettverk, 5xx, ugyldig JSON) som data, så forsvaret dekker bare sjeldne feil som ikke er Auth-feil, men et kast der ville gitt 500 på hver forespørsel, også for besøkende. Kommentaren i `proxy.ts` sier nå dette
+- (change) 2026-12-11 (sluttsjekk mot sensorveiledningen) Spinen er rettet etter repoet, uten at noen beslutning er endret. «Structural Seed» sa «ingen hostet utgave, ingen produksjonsdatabase og ingen CI», og Deferred hadde «Hosting av Next.js og Supabase, HTTPS, CI» som utsatt. CI har kjørt `npm run lint` og `npm test` på PR-er mot `main` siden PR #83 (2026-11-22), og den offentlige demoen finnes siden samme dag (linja om demoen over). Deferred-raden gjelder nå bare drift for ekte brukere. Mappetreet har fått `instrumentation.ts`, `scripts/`, `public/icons/` og `.github/workflows/`, og `moderering/` står ikke lenger som noe som skal opprettes.
