@@ -251,6 +251,7 @@ Prosjekteieren kjørte `bmad-help` og sa ja til forslaget om en språkgjennomgan
 - Prosjekteieren skrev «ja, rett til «over 600 commits» i rapporten». «rundt 600 commits» er endret til «over 600 commits» i 2.2 og 4.3, og ingen «rundt 600» står igjen. `main` hadde 644 commits etter PR #167. Antall ord er det samme.
 - Ny tilbakemelding kl. 12:33. Rapporten var ikke endret etter rettelsen kl. 12:21, så det var ingen nye funn. Tallene stemmer fortsatt: `main` har 648 commits (over 600), 148 flettede PR-er (over 130) og 492 commits med Claude som medforfatter (over 420). CI kjørte i dag 1 868 tester med pgTAP og 1 623 uten (over 1 600), og demoen svarte 200. Rapporten er klar til levering.
 - Ny tilbakemelding kl. 12:41. Rapporten var fortsatt ikke endret etter kl. 12:21, og det var ingen nye filer i mappen. Ingen nye funn.
+- Ny tilbakemelding kl. 12:45. Rapporten var fortsatt uendret, så det var ingen nye funn. Prosjekteieren fikk tilbud om en adversarial review av rapporten (`bmad-review`, adversarial-linsen) som et nytt blikk fra sensors side.
 
 ### Åpne punkter
 - Ingen nye. Valget av rettelser er gjort, og punktet er lukket i `issues.md`. Leveringen i WISEflow og spørsmålet om «delvurdering 3» står på det eksisterende punktet.
