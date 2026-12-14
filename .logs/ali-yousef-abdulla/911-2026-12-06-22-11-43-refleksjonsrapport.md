@@ -363,3 +363,28 @@ Prosjekteieren kjørte `bmad-help` og sa ja til forslaget om en språkgjennomgan
   - Claude er medforfatter på 543 av 548.
 
   Loggarbeidet i dag har gjort «rundt 300 commits og over 40 pull requests med bare øktlogger» for lavt. Forslaget er «over 300 commits og over 50 pull requests», uten nye ord. Ingenting er endret i rapporten.
+- Prosjekteieren sa ja til å rette tallene i 2.2. Tallene ble talt på nytt rett før endringen: 344 logg-commits og 55 logg-PR-er. 2.2 sier nå «i tillegg til over 300 commits og over 50 pull requests med bare øktlogger». Ordantallet er uendret, 4 920 ord. Sikkerhetskopi i scratchpad: `Refleksjonsrapport-backup-før-tall-2-2.md`.
+- Prosjekteieren ga sitt eget innhold til 4.1 og 6.2:
+  - 4.1: fem stikkord om hva prosjekteieren lærte, nemlig hvordan delene henger sammen, å bygge en hel løsning, å sjekke det Claude Code lager, å stille spørsmål og teste selv, og forskjellen på at noe virker og å forstå hvorfor. Stikkordene er skrevet om til to setninger. De erstatter hele det generelle avsnittet «Læring og forståelse», som var skrevet av KI.
+  - 6.2: prosjekteieren skrev selv at løsningen ikke ble sammenlignet systematisk med eksemplene fra undervisningen. Leddet «og sammenlignet med eksempler fra undervisningen» er fjernet, og teksten til prosjekteieren står ordrett som et eget avsnitt.
+
+  Del 2–7 er nå 4 997 ord (`word_metrics.py`), eller 5 063 med overskrifter. «Ordantall» er endret til «Ca. 5 000». Sikkerhetskopi i scratchpad: `Refleksjonsrapport-backup-før-4-1-og-6-2.md`. Tre setninger skrevet av KI som gjentar andre deler, er foreslått fjernet for å komme under 5 000 også med overskrifter: én i 6.1 (27 ord), én i 7.3 (18 ord) og én i 2.2 (28 ord). Det er ikke gjort.
+- Kl. 15:48 skrev prosjekteieren «bare behold de og bli ferdig med rapporten nå». De tre setningene i 6.1, 7.3 og 2.2 står fortsatt, og rapporten er ferdig:
+  - Del 2–7 har 4 997 ord med `word_metrics.py` og 5 063 med overskrifter. «Ordantall» er «Ca. 5 000», og datoen er 15.12.2026.
+  - Funnene som bevisst ikke er tatt inn: 4 (at KI vurderte språket), 8 (de viktigste vurderingene med egne ord), 9 (11 dager før nøkkelen ble rotert), 10 (eget eksempel i 6.1), 13 (lærdommen om CI i 7.2) og 14 (spriket mellom 7.4 og loggene).
+  - Punktet om å velge funn er lukket i `issues.md`.
+  - Det som gjenstår, gjør prosjekteieren selv: levere i WISEflow innen 15.12.2026 kl. 15:00, og finne ut hva «delvurdering 3» er.
+- Kl. 15:52 ba prosjekteieren om å rette alle funnene og spurte hvor lang tid det tar. Prosjekteieren valgte «rett 4 funn, fjern 3 setninger». Funn 8 (egne ord) og 14 (7.4) er ikke rettet, fordi de krever prosjekteieren selv, og 7.4 skal skrives uten KI. Endringene:
+  - Funn 4, i 4.4: «Språket i oppsummeringene ble vurdert av Claude, altså av KI.» Kilden er arkitektur-beslutningsloggen: «Oppsummeringene er lest av Claude».
+  - Funn 9, i 5.5: «Ti av tegnene var det faste prefikset `sb_secret_`, så bare fem tegn av selve nøkkelen ble vist.» Kilden er øktlogg 915. Grunnen til at det tok 11 dager før nøkkelen ble rotert, er ikke skrevet, fordi den ikke står noe sted.
+  - Funn 10, i 6.1: «Feilhåndteringen KI la inn i `getViewer` (se 3.3), ble for eksempel fjernet som død kode.» Kilden er KI-loggen: «fjern try/catch (død forsvarskode)».
+  - Funn 13, i 7.2: «latt CI kjøre på hver pull request fra første story i stedet for fra 22. november».
+  - Fjernet tre setninger som gjentok noe som står et annet sted: i 6.1 («Når mye kode lages raskt …»), i 7.3 («Gi alltid kontekst …») og i 2.2 («I planleggingen brukte jeg det …»).
+
+  Del 2–7 har nå 4 980 ord (`word_metrics.py`), eller 5 046 med overskrifter. «Ordantall» er endret til «Ca. 4 980». Sikkerhetskopi i scratchpad: `Refleksjonsrapport-backup-før-siste-funn.md`. Av de 15 funnene er 13 rettet. 8 og 14 er prosjekteierens.
+- Kl. 15:56 skrev prosjekteieren «rett funn 8». KI kan ikke skrive egne ord for prosjekteieren, så KI ba om svar på fire spørsmål. Prosjekteieren limte inn svarene. I punkt 3 sto det en plassholder i klammer og en instruks om å stryke den siste setningen hvis den ikke stemte. Prosjekteieren valgte alle fire områdene (database, innlogging, KI-integrasjonen og brukergrensesnittet) og ville beholde den siste setningen. Endringene:
+  - 4.4: fem setninger skrevet av KI («netto positiv faktor …», «Den gjorde det mulig for én person …», «Den viktigste lærdommen …», «Gevinsten var heller ikke gratis …» og «KI kan skrive koden …») er erstattet av svar 1, som er hovedvurderingen, og svar 2, som er den største ulempen og står som eget avsnitt. SM-5-setningene og avsnittet om begrensninger står som før.
+  - 5.3: de generelle setningene skrevet av KI om ferdigheter og «sirkel», og avsnittet om balanse, er erstattet av svar 3, om ferdighetene prosjekteieren ikke fikk øvd på, og svar 4, om hva prosjekteieren vil gjøre annerledes.
+  - For å holde ordgrensen er to setninger skrevet av KI fjernet, fordi de nå gjentar det prosjekteieren selv skriver: «Totalt sett mener jeg sluttresultatet ble bedre med KI …» i 4.3 og «Noen ganger førte dette til at jeg fikk en løsning som fungerte …» i 4.2.
+
+  Del 2–7 har nå 4 986 ord, eller 5 052 med overskrifter. «Ordantall» er endret til «Ca. 4 990». Sikkerhetskopi i scratchpad: `Refleksjonsrapport-backup-før-funn-8.md`. Av de 15 funnene er nå 14 rettet. Bare funn 14 gjenstår, og det gjelder 7.4, som skal skrives uten KI.
