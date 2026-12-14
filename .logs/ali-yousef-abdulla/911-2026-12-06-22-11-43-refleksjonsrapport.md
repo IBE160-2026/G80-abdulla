@@ -152,6 +152,22 @@ Prosjekteieren skal skrive refleksjonsrapporten nå og ba om hjelp til å skrive
 - Lengde: del 2–6 med korte svar og cirka 600 ord i del 7 gir rundt 5 000 ord, som er taket i malen. Del 2 og 5 ble kortet ned med cirka 100 ord for å få plass.
 - Minnet om rapporten er oppdatert: KI-reglene er kjent, og utkastet ligger i kursmappen.
 - Prosjekteieren skrev «lag PR for loggbranchen». PR [#147](https://github.com/IBE160-2026/G80-abdulla/pull/147) er opprettet mot `main` via REST-API-et. Den inneholder linjen om at #146 er flettet, og denne økten. Vercel var grønn. Etter «flett PR #147» ble PR-en flettet 2026-12-14 kl. 09:17 (merge-commit `ea3d52f`), og den flettede branchen er slettet lokalt og på GitHub. Denne linjen ligger på `logg/refleksjonsrapport-pr-147-flettet` og blir med i neste ordentlige PR.
+- Prosjekteieren skrev sitt eget utkast, `Refleksjonsrapport G80-abdulla..md` i kursmappen (alle deler, cirka 3 900 ord, med egne «[SJEKK: …]»-merker), og ba om å få sjekket hva som er riktig og feil, sammenlignet med KI-utkastet og slått sammen. Sjekket mot repoet, loggene og koden:
+  - Riktig: beskrivelsen av appen, rollene og statusene, Supabase og Next.js, at Git og testing var viktig, og refleksjonene om å jobbe alene, læring, avhengighet, ansvar, transparens, arbeidsmarkedet og framtiden.
+  - Feil: «Claude API» som KI i appen (det er Cloudflare Workers AI med gpt-oss-20b, og Claude via Anthropic API ble avvist 2026-10-11), rekkefølgen i utviklingen (innlogging var ikke først, KI-forslaget kom i Epic 2 og moderering sist), kategorien «Sikkerhet» (den finnes ikke, kategoriene er Søppel, Belysning, Vei og fortau, Skadeverk og Annet), og at tilgangsreglene og testene kom sent (de var med fra Story 1.2 og 1.3).
+  - Ikke funnet i loggene, og delvis motsagt av repoet: de tre tekniske utfordringene. Ingen logg viser at KI foreslo å slå av radnivåsikkerhet. Unik bekreftelse per bruker lå i arkitekturen fra starten (AD-1) og ble håndhevet i databasen fra Story 3.3. KI-funksjonen gir ingen forslag ved ugyldig kategori, så brukeren velger selv (den setter ikke «Annet»), og forslaget hentes før innsending. Det er heller ingen revert i `main`.
+  - Promptene i utkastet var eksempler, ikke ekte prompts, og er byttet ut med de ordrette promptene fra KI-loggen.
+- Ny fil `C:\Users\Ali Yousef Abdulla\Documents\Programering med KI\Refleksjonsrapport G80-abdulla (sammenslått).md`, utenfor repoet. Begge utkastene er urørt. Innhold:
+  - Struktur og formatering etter prosjekteierens utkast (malens oppsett)
+  - Prosjekteierens refleksjoner er beholdt der de stemmer, med fakta fra KI-utkastet i stedet for det som var feil
+  - de tre tekniske utfordringene fra KI-utkastet
+  - hendelsen med nøkkelen er lagt inn i 5.5
+  - del 7.4 er uendret
+  - erklæring om KI-bruk i del 1
+  - lenker i del 8: repoet og demoen (demoen svarte 200)
+  - fem «[SJEKK: …]»-merker igjen: erklæringen, claude.ai i planleggingen, «skrev deler selv» i 5.3, tekniske valg i 7.2, og 7.4 med egne ord
+  - cirka 4 950 ord i del 2–7
+- Minnet om rapporten er oppdatert med den sammenslåtte fila.
 
 ### Åpne punkter
 - Ingen nye. Det som gjenstår for rapporten, er ført på det eksisterende punktet i `issues.md`.
