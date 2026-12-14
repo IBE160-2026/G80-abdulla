@@ -402,3 +402,19 @@ Prosjekteieren kjørte `bmad-help` og sa ja til forslaget om en språkgjennomgan
   - 5.2: «og det finnes en øktlogg for hver arbeidsøkt» er endret til «og det er ført øktlogger siden 28. oktober».
 
   Ordtallet er uendret, 4 999 ord i del 2–7. Ikke endret: 5.2 sier at PR-beskrivelsene er merket med Claude Code, og det gjelder 167 av 170 flettede PR-er (#1–#3 fra 11. oktober er ikke merket). Sikkerhetskopi i scratchpad: `Refleksjonsrapport-backup-før-øktlogger.md`.
+
+## 2026-12-15 kl. 00:06 — Ali Yousef Abdulla
+
+### Oppgave
+Prosjekteieren sa at refleksjonsrapporten er levert. Leveringen skal stå i loggen og i `issues.md`.
+
+### Plan
+- Føre leveringen her og på punktet i `issues.md`. Rapporten endres ikke.
+
+### Resultat
+- Kl. 00:00 sa prosjekteieren at rapporten er levert i WISEflow. Fila som skulle leveres, er `Documents\Programering med KI\Refleksjonsrapport G80-abdulla.md` (se seksjonen over). Leveringen er oppgitt av prosjekteieren og ikke sjekket av Claude.
+- Punktet om leveringen i `issues.md` er oppdatert. Det står fortsatt åpent, fordi det ikke er avklart hva «delvurdering 3» i oppgaveteksten er.
+- Rettelsene fra kl. 23:33 og 23:38 i går følger PR [#191](https://github.com/IBE160-2026/G80-abdulla/pull/191), se [sluttsjekk-kodebase](907-2026-12-14-12-06-46-sluttsjekk-kodebase.md).
+
+### Åpne punkter
+- Hva «delvurdering 3» i oppgaveteksten er, er fortsatt ukjent. Det står på det eksisterende punktet i `issues.md`.
