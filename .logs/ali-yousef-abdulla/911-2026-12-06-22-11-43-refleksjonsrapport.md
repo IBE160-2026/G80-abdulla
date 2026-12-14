@@ -169,6 +169,7 @@ Prosjekteieren skal skrive refleksjonsrapporten nå og ba om hjelp til å skrive
   - cirka 4 950 ord i del 2–7
 - Minnet om rapporten er oppdatert med den sammenslåtte fila.
 - Prosjekteieren skrev «lag PR for loggbranchen». PR [#148](https://github.com/IBE160-2026/G80-abdulla/pull/148) er opprettet mot `main` via REST-API-et. Den inneholder linjen om at #147 er flettet, og sammenslåingen av rapporten. Vercel var grønn. Etter «flett PR #148» ble PR-en flettet 2026-12-14 kl. 09:40 (merge-commit `bbc6dc4`), og den flettede branchen er slettet lokalt og på GitHub. Denne linjen ligger på `logg/refleksjonsrapport-pr-148-flettet` og blir med i neste ordentlige PR.
+- Prosjekteieren fikk tilbakemelding på den sammenslåtte rapporten: fire punkter som må rettes (erklæringen og 7.4, «prøvde selv først» i 5.3 og 7.1, lærdom 4 uten dekning, de andre «[SJEKK]»-merkene), fire som bør rettes og fire som kan vurderes. Prosjekteieren skrev at erklæringen ikke trenger å nevne om de har brukt KI. Erklæringen sier nå generelt at rapporten er skrevet med hjelp av KI-verktøy, hva Claude Code gjorde, og at prosjekteieren har godkjent teksten. «[SJEKK]»-merket og påstanden om at 7.4 er skrevet med egne ord er fjernet. Fire «[SJEKK]»-merker står igjen.
 
 ### Åpne punkter
 - Ingen nye. Det som gjenstår for rapporten, er ført på det eksisterende punktet i `issues.md`.
