@@ -396,3 +396,25 @@ Prosjekteieren kjørte `bmad-help` og sa ja til forslaget om en språkgjennomgan
 
   Del 2–7 har nå 4 999 ord, og «Ordantall» er fortsatt «Ca. 5 000». Sikkerhetskopi i scratchpad: `Refleksjonsrapport-backup-før-skråstrek-og-prd.md`. Ikke endret: 7.3, der to avsnitt står uten tom linje mellom og derfor blir ett avsnitt i Markdown.
 - Kl. 23:19 ba prosjekteieren om en ny sjekk av rapporten. Prompt-sitatene, «hvor står liken til appen», coachingplanen, tilbakemeldingene fra faglærer, PR #118, PR #138 og tallene i 5.2 stemmer. Én feil ble funnet: 3.1 sa at regelen om ustabile tester kom fra retroen for Epic 2, men den kom fra retroen for Epic 4 (tiltak 3 i `epic-4-retro-2026-11-22.md`). Kl. 23:20 skrev prosjekteieren «ja, rett 3.1 med Epic 4-retrospektiven»: «Retrospektiven førte til en regel i coachingplanen» er endret til «Epic 4-retrospektiven ga en regel i coachingplanen». Ordantallet er uendret, 4 999 ord i del 2–7. Sikkerhetskopi i scratchpad: `Refleksjonsrapport-backup-før-3-1-retro.md`.
+- Kl. 23:33 ba prosjekteieren om en sjekk av at fila er Markdown. Den er det: `.md`, UTF-8 uten BOM, én H1, åtte H2 (del 1–8) og 23 H3, skillelinjer med tom linje foran, og alle `**` og backticks står i par. Det eneste funnet var at tre punkter i 2.4 startet med en dato («- 19. november:» osv.), som i CommonMark og GitHub-Markdown blir en nøstet nummerert liste. Det ble prøvd med en nøytral testlinje i GitHubs Markdown-API, uten tekst fra rapporten. Kl. 23:36 skrev prosjekteieren «ja, sett fet skrift på de tre datoene i 2.4», og datoene står nå som `**19. november:**`, `**25. november:**` og `**29. november:**`. Det gir vanlige punkter, og ordtallet er uendret (4 999 i del 2–7). Sikkerhetskopi i scratchpad: `Refleksjonsrapport-backup-før-fet-dato.md`.
+- Kl. 23:38 ba prosjekteieren om en siste sjekk for feil. Hele rapporten er lest på nytt, og de automatiske sjekkene (plassholdere, doble mellomrom og ord, tegnsetting, Markdown og UTF-8) er rene. Én påstand stod to steder: 2.2 og 5.2 sa at hver økt hadde en øktlogg, men den første øktloggen er fra 28. oktober (fil 999, commit `c70587e`), og arbeidet før det, blant annet 18. september og 11. oktober, har ingen. Kl. 23:41 skrev prosjekteieren «ja, rett 2.2 og 5.2 om øktloggene»:
+  - 2.2: «Etter hver økt ble det skrevet en øktlogg» er endret til «Fra 28. oktober fikk hver økt en øktlogg».
+  - 5.2: «og det finnes en øktlogg for hver arbeidsøkt» er endret til «og det er ført øktlogger siden 28. oktober».
+
+  Ordtallet er uendret, 4 999 ord i del 2–7. Ikke endret: 5.2 sier at PR-beskrivelsene er merket med Claude Code, og det gjelder 167 av 170 flettede PR-er (#1–#3 fra 11. oktober er ikke merket). Sikkerhetskopi i scratchpad: `Refleksjonsrapport-backup-før-øktlogger.md`.
+
+## 2026-12-15 kl. 00:06 — Ali Yousef Abdulla
+
+### Oppgave
+Prosjekteieren sa at refleksjonsrapporten er levert. Leveringen skal stå i loggen og i `issues.md`.
+
+### Plan
+- Føre leveringen her og på punktet i `issues.md`. Rapporten endres ikke.
+
+### Resultat
+- Kl. 00:00 sa prosjekteieren at rapporten er levert i WISEflow. Fila som skulle leveres, er `Documents\Programering med KI\Refleksjonsrapport G80-abdulla.md` (se seksjonen over). Leveringen er oppgitt av prosjekteieren og ikke sjekket av Claude.
+- Punktet om leveringen i `issues.md` er oppdatert. Det står fortsatt åpent, fordi det ikke er avklart hva «delvurdering 3» i oppgaveteksten er.
+- Rettelsene fra kl. 23:33 og 23:38 i går følger PR [#191](https://github.com/IBE160-2026/G80-abdulla/pull/191), se [sluttsjekk-kodebase](907-2026-12-14-12-06-46-sluttsjekk-kodebase.md).
+
+### Åpne punkter
+- Hva «delvurdering 3» i oppgaveteksten er, er fortsatt ukjent. Det står på det eksisterende punktet i `issues.md`.
