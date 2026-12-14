@@ -374,3 +374,11 @@ Prosjekteieren kjørte `bmad-help` og sa ja til forslaget om en språkgjennomgan
   - Funnene som bevisst ikke er tatt inn: 4 (at KI vurderte språket), 8 (de viktigste vurderingene med egne ord), 9 (11 dager før nøkkelen ble rotert), 10 (eget eksempel i 6.1), 13 (lærdommen om CI i 7.2) og 14 (spriket mellom 7.4 og loggene).
   - Punktet om å velge funn er lukket i `issues.md`.
   - Det som gjenstår, gjør prosjekteieren selv: levere i WISEflow innen 15.12.2026 kl. 15:00, og finne ut hva «delvurdering 3» er.
+- Kl. 15:52 ba prosjekteieren om å rette alle funnene og spurte hvor lang tid det tar. Prosjekteieren valgte «rett 4 funn, fjern 3 setninger». Funn 8 (egne ord) og 14 (7.4) er ikke rettet, fordi de krever prosjekteieren selv, og 7.4 skal skrives uten KI. Endringene:
+  - Funn 4, i 4.4: «Språket i oppsummeringene ble vurdert av Claude, altså av KI.» Kilden er arkitektur-beslutningsloggen: «Oppsummeringene er lest av Claude».
+  - Funn 9, i 5.5: «Ti av tegnene var det faste prefikset `sb_secret_`, så bare fem tegn av selve nøkkelen ble vist.» Kilden er øktlogg 915. Grunnen til at det tok 11 dager før nøkkelen ble rotert, er ikke skrevet, fordi den ikke står noe sted.
+  - Funn 10, i 6.1: «Feilhåndteringen KI la inn i `getViewer` (se 3.3), ble for eksempel fjernet som død kode.» Kilden er KI-loggen: «fjern try/catch (død forsvarskode)».
+  - Funn 13, i 7.2: «latt CI kjøre på hver pull request fra første story i stedet for fra 22. november».
+  - Fjernet tre setninger som gjentok noe som står et annet sted: i 6.1 («Når mye kode lages raskt …»), i 7.3 («Gi alltid kontekst …») og i 2.2 («I planleggingen brukte jeg det …»).
+
+  Del 2–7 har nå 4 980 ord (`word_metrics.py`), eller 5 046 med overskrifter. «Ordantall» er endret til «Ca. 4 980». Sikkerhetskopi i scratchpad: `Refleksjonsrapport-backup-før-siste-funn.md`. Av de 15 funnene er 13 rettet. 8 og 14 er prosjekteierens.
