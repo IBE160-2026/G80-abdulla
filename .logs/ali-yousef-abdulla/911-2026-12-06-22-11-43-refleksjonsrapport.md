@@ -305,3 +305,9 @@ Prosjekteieren kjørte `bmad-help` og sa ja til forslaget om en språkgjennomgan
   - 6.3: anbefalingene handler nå om utviklingsprosessen (CI som krav før fletting, beslutningslogger, prøve antakelser og sjekke funn fra KI-review) og overlapper ikke lenger 7.3. Første avsnitt er kortet med tre ord.
 
   Del 2–7 har 4 995 ord med `word_metrics.py`, og «Ordantall» er endret til «Ca. 4 995». En telling som Word gjør det, med overskriftene, gir rundt 5 060, og uten overskrifter rundt 4 965. Funn 1, 2, 3, 5, 12 og 15 er nå rettet, og 9 gjenstår.
+- Ny runde med tilbakemelding kl. 15:00. Delene 2.4 og 4–7 er lest på nytt etter endringene, og ingenting er endret i rapporten. Nye funn:
+  - `docs/ki-logg.md` slutter ved «2026-12-06 til 2026-12-11». Økten 14. desember mangler, selv om den endret repoet: PR #167 kjørte `npm audit fix` og rettet `.env.example`. Rapporten sier i 2.4 at «alle stegene står i `docs/ki-logg.md`», og KI-loggen sier at hver økt har en egen oppføring.
+  - Fase 2 i 2.4 står som «7. november til 11. desember», men koden ble sist endret 14. desember.
+  - I 7.2 står «oftere» to ganger etter hverandre («committet oftere fra starten» og «tilbakemelding fra andre oftere»).
+
+  Fra før gjenstår: ordtellingen i Word, som gir rundt 5 060 med overskrifter, funn 4, 9, 10, 11 og 13 fra adversarial-reviewen, og prosjekteierens egne deler: eksempel i 4.1, eksempel i 3.3 og 7.4.
