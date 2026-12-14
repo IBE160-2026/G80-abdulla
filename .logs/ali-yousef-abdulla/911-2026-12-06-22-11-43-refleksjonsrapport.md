@@ -321,3 +321,20 @@ Prosjekteieren kjørte `bmad-help` og sa ja til forslaget om en språkgjennomgan
     - i 6.1: forklaringen av rotårsakene i innloggingstesten, som står i 3.1
     - i 7.2: grunnen til at promptene fra september og oktober mangler, som står i 2.4 og 5.2
   - Del 2–7 er nå 4 921 ord med `word_metrics.py`. Med overskriftene, slik Word teller, er det 4 987, så rapporten er under 5 000 begge veier. «Ordantall» er endret til «Ca. 4 920».
+- Prosjekteieren limte inn forslag til tekst for 4.1, et eksempel om administratorsider, og for 3.3, prompten «fiks innloggingen». Begge er sjekket før noe ble endret, og ingen av dem stemmer:
+  - Appen har ingen administratorsider.
+  - AD-1 bestemte 6. november at databasen eier reglene, før utviklingen startet.
+  - «fiks innloggingen» finnes ikke i noen av de 21 lagrede øktene, i fire prosjektmapper.
+
+  Prosjekteieren valgte «bruk en ekte hendelse». I øktene ligger dette fra 22. november kl. 20:13:
+  1. Prosjekteieren skrev «hvor står liken til appen».
+  2. KI svarte at appen bare kjørte lokalt, og spurte om prosjekteieren mente lenken til PR #98.
+  3. Prosjekteieren svarte «nei jeg skal ha appen ofentlig». Det står allerede ordrett i KI-loggen under «Offentlig demo».
+  4. Demoen ble satt opp samme kveld (PR #99).
+
+  Prosjekteieren sa ja til å legge inn eksempelet og fjerne to setninger, og det er gjort:
+  - 3.3: «KI noen ganger misforsto korte prompter» er byttet ut med «korte prompter kunne gi svar på noe annet enn det jeg ville», og eksempelet er lagt inn.
+  - 4.3: «Sluttresultatet hadde dermed vært enklere …» er fjernet. Den gjentok setningen før.
+  - 6.2: «Siden også reviewerne var KI …» er fjernet. Det står i 3.3 og 4.4.
+
+  Del 2–7 er nå 4 918 ord, eller 4 984 med overskriftene. Sikkerhetskopi i scratchpad: `Refleksjonsrapport-backup-før-3-3.md`. 4.1 er ikke endret. Eksempelet der må komme fra prosjekteieren selv.
