@@ -62,3 +62,14 @@ Prosjekteieren skrev: «Siden kodebase teller 70 % av karakteren, så ville jeg 
 - Prosjekteieren skrev «lag PR for loggbranchen». PR [#177](https://github.com/IBE160-2026/G80-abdulla/pull/177) er opprettet mot `main`. Den inneholder linjen om at #176 er flettet og endringene i rapporten (SM-5, begrensninger og rettelser). Den flettes ikke før prosjekteieren sier «flett PR #177».
 - Prosjekteieren skrev «flett PR #177». PR-en var `MERGEABLE` og endret bare `.logs/**`. Vercel-sjekken var rød på grunn av grensen for deployer, ikke på grunn av koden. Den ble flettet med `gh pr merge 177 --merge --delete-branch` (2026-12-14 kl. 14:59, merge-commit `6406567`), og branchen `logg/sluttsjekk-kodebase-pr-176-flettet` er slettet. Denne linjen ligger på `logg/sluttsjekk-kodebase-pr-177-flettet` og venter til neste PR med reelt innhold.
 - Prosjekteieren skrev «lag PR for loggbranchen». PR [#178](https://github.com/IBE160-2026/G80-abdulla/pull/178) er opprettet mot `main`. Den inneholder linjen om at #177 er flettet og tilbakemeldingen på rapporten kl. 15:00. Den flettes ikke før prosjekteieren sier «flett PR #178».
+- Prosjekteieren skrev «flett PR #178». PR-en var `MERGEABLE` og endret bare `.logs/**`. Vercel-sjekken var rød på grunn av grensen for deployer, ikke på grunn av koden. Den ble flettet med `gh pr merge 178 --merge --delete-branch` (2026-12-14 kl. 15:04, merge-commit `099a81f`), og branchen `logg/sluttsjekk-kodebase-pr-177-flettet` er slettet. Denne linjen ligger på `logg/sluttsjekk-kodebase-pr-178-flettet` og venter til neste PR med reelt innhold.
+- Kl. 15:08 sa prosjekteieren ja til tre ting: legge inn KI-loggen for 14. desember via PR, rette rapporten og korte den. Commit `da9edaa` i `docs/ki-logg.md` gjør dette:
+  - Ny seksjon «2026-12-11 til 2026-12-14: Sluttsjekker og refleksjonsrapport», med tre deler:
+    - sluttsjekken mot sensorveiledningen, PR #144 (`ffea725`), som også manglet
+    - sluttsjekken av kodebasen, PR #167 (`a398d93`), der det står at flettingen ventet på grønn CI
+    - reviewen av refleksjonsrapporten
+  - Linjen «Hvem som har skrevet loggen» sier at den siste seksjonen ble skrevet 2026-12-14.
+  - Ingen nye ordrette prompts, så tallet åtte i rapporten stemmer fortsatt.
+
+  Sjekket: alle lenker til `.logs/` virker, hashene finnes, og linjeskiftene er CRLF som i resten av fila. Prettier ville bare lagt til tomme linjer etter overskriftene, det samme som i resten av fila. Branchen `docs/ki-logg-sluttsjekker` er laget fra `logg/sluttsjekk-kodebase-pr-178-flettet`, så linjen om at #178 er flettet, følger med.
+- PR [#179](https://github.com/IBE160-2026/G80-abdulla/pull/179) er opprettet mot `main` fra `docs/ki-logg-sluttsjekker`. Den inneholder KI-loggen for 2026-12-11 til 2026-12-14, øktloggene og linjen om at #178 er flettet. Den flettes ikke før prosjekteieren sier «flett PR #179».
