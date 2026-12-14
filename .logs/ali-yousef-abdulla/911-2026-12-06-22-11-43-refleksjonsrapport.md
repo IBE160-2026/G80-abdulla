@@ -135,7 +135,13 @@ Prosjekteieren kjørte `/bmad-help` to ganger for å se status etter PR #145, og
 ## 2026-12-14 kl. 09:15 — Ali Yousef Abdulla
 
 ### Oppgave
-Prosjekteieren skal skrive refleksjonsrapporten nå og ba om hjelp til å skrive en del av den, med noen spørsmål de svarer på selv. De valgte utkast til del 2, 3, 4, 5 og 6, og oppga at KI er lov i rapporten hvis det oppgis.
+Prosjekteieren skal skrive refleksjonsrapporten nå og ba om hjelp til å skrive en del av den, med noen spørsmål de svarer på selv. De valgte utkast til del 2, 3, 4, 5 og 6, og oppga at KI er lov i rapporten hvis det oppgis. Senere i økten ba prosjekteieren om flere ting:
+- å slå sammen utkastet sitt med KI-utkastet etter en faktasjekk
+- tilbakemelding i flere runder
+- å legge inn sine egne svar og sin egen 7.4
+- å fjerne KI-erklæringen i del 1, sette datoen og legge testbrukerne inn i del 8
+- å slette de gamle utkastene
+- en logg-PR etter hver runde
 
 ### Plan
 - Bygge på `refleksjonsrapport-fakta.md` og `refleksjonsrapport-disposisjon.md` i kursmappen, og sjekke detaljene mot `docs/coaching-plan.md`, `docs/ki-logg.md` og arkitekturloggen.
@@ -198,5 +204,7 @@ Prosjekteieren skal skrive refleksjonsrapporten nå og ba om hjelp til å skrive
 - Prosjekteieren kjørte `bmad-help` en gang til, uten endring i status. Deretter skrev prosjekteieren «lag PR for loggbranchen», og PR [#164](https://github.com/IBE160-2026/G80-abdulla/pull/164) er opprettet via REST-API-et. Vercel var grønn. Etter «flett PR #164» ble PR-en flettet 2026-12-14 kl. 11:41 (merge-commit `70083e7`), og den flettede branchen er slettet lokalt og på GitHub. Denne linjen ligger på `logg/refleksjonsrapport-pr-164-flettet` og venter til neste PR med reelt innhold.
 - Ny tilbakemelding: rapporten var uendret siden kl. 11:24, og det var ingen nye funn. Demotesten trenger ikke stå i rapporten. Prosjekteieren skrev så «lag PR for loggbranchen», og PR [#165](https://github.com/IBE160-2026/G80-abdulla/pull/165) er opprettet via REST-API-et. Vercel var grønn. Etter «flett PR #165» ble PR-en flettet 2026-12-14 kl. 11:45 (merge-commit `e3cd211`), og den flettede branchen er slettet lokalt og på GitHub. Denne linjen ligger på `logg/refleksjonsrapport-pr-165-flettet` og venter til neste PR med reelt innhold.
 
+- Prosjekteieren skrev «commit og push og loggen». Alt arbeid var allerede committet og pushet. Seksjonen er avsluttet: Oppgave beskriver nå hele økten, og Åpne punkter er presisert. Rapporten ligger ferdig i `Documents\Programering med KI\Refleksjonsrapport G80-abdulla..md`. Loggbranchen `logg/refleksjonsrapport-pr-165-flettet` er pushet, men har ingen PR.
+
 ### Åpne punkter
-- Ingen nye. Det som gjenstår for rapporten, er ført på det eksisterende punktet i `issues.md`.
+- Ingen nye. Det som gjenstår for rapporten, står på det eksisterende punktet i `issues.md`: rapporten skal leveres i WISEflow innen 15.12.2026 kl. 15:00, og det må avklares hva «delvurdering 3» er.
