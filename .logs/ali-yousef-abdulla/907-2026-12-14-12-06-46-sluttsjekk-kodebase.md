@@ -52,3 +52,4 @@ Prosjekteieren skrev: «Siden kodebase teller 70 % av karakteren, så ville jeg 
   - `npm audit` fant 0 sårbarheter.
   - Vercel-bygget av `22178e3` er grønt.
   - Demoen svarer: `/` og `/auth/login` gir 200, og `/rapporter/ny` gir 307 (omdirigering til innlogging).
+- Prosjekteieren skrev «lag PR for loggbranchen». PR [#174](https://github.com/IBE160-2026/G80-abdulla/pull/174) er opprettet mot `main`. Den inneholder linjen om at #173 er flettet og den nye kodekontrollen. Den flettes ikke før prosjekteieren sier «flett PR #174».
