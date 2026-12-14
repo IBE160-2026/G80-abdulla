@@ -357,3 +357,9 @@ Prosjekteieren kjørte `bmad-help` og sa ja til forslaget om en språkgjennomgan
   - I 3.3 står det nå «skrev jeg ordrett «hvor står liken til appen»», slik at skrivefeilen er merket som sitat.
 
   Del 2–7 er 4 920 ord, eller 4 986 med overskrifter. «Ordantall: Ca. 4 920» stemmer fortsatt. Sikkerhetskopi i scratchpad: `Refleksjonsrapport-backup-før-2-2.md`. Det som gjenstår, er eksempelet i 4.1, som prosjekteieren skriver selv, og «eksempler fra undervisningen» i 6.2, som prosjekteieren må bekrefte.
+- Ny runde med tilbakemelding kl. 15:40. Siden forrige runde er bare 2.2 og 3.3 endret, og begge leses greit. Tallene i 2.2 er talt på nytt:
+  - Commits: 714 totalt, 166 merge, 340 logg og 208 med innhold.
+  - PR-er: 163 flettet, hvorav 54 logg-PR-er.
+  - Claude er medforfatter på 543 av 548.
+
+  Loggarbeidet i dag har gjort «rundt 300 commits og over 40 pull requests med bare øktlogger» for lavt. Forslaget er «over 300 commits og over 50 pull requests», uten nye ord. Ingenting er endret i rapporten.
