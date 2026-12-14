@@ -208,3 +208,41 @@ Prosjekteieren skal skrive refleksjonsrapporten nå og ba om hjelp til å skrive
 
 ### Åpne punkter
 - Ingen nye. Det som gjenstår for rapporten, står på det eksisterende punktet i `issues.md`: rapporten skal leveres i WISEflow innen 15.12.2026 kl. 15:00, og det må avklares hva «delvurdering 3» er.
+
+## 2026-12-14 kl. 11:52 — Ali Yousef Abdulla
+
+### Oppgave
+Prosjekteieren kjørte `bmad-help` og sa ja til forslaget om en språkgjennomgang av refleksjonsrapporten («ja, kjør review på rapporten»). Målet er en siste gjennomlesing for uklare setninger før leveringen i WISEflow.
+
+### Plan
+- `bmad-help`: lese katalogen, `sprint-status.yaml`, retroene og `issues.md`.
+- `bmad-review` med bare prose-linsen på `Documents\Programering med KI\Refleksjonsrapport G80-abdulla..md`. Det er den gjeldende rapporten. Fila med navnet `(sammenslått)` finnes ikke lenger, fordi prosjekteieren har gitt den nytt navn. Ingen subagenter. Stilguiden er Microsoft Writing Style Guide (standard), og leseren er sensor.
+- Innholdet endres ikke. Funnene er bare forslag, og ingenting er skrevet inn i rapporten.
+
+### Resultat
+- `bmad-help`: samme status som før. Alle fasene er fullført, og alle 18 stories er `done`. Bare tiltak 12 fra retroen for Epic 4 (README på en ren maskin) står som `in-progress`.
+- `word_metrics.py`: 5 181 ord i hele fila, del 1 og 8 inkludert.
+- Prose-linsen ga 18 rader og 12 mindre rettelser. Rapporten er ikke endret. Radene, i den rekkefølgen de ble lagt fram:
+  1. 2.4, linje 50 og 66: avsnittene som begynner med «11. oktober» og «27. november», blir nummererte lister når Markdown vises formatert. Rettelsen er å skrive «Den 11. oktober …». Linje 50 deles også, så «som» ikke kan vise til briefen.
+  2. 5.1: «… nettsider som hadde avvist den, ved å utgi seg for å være en vanlig nettleser» er tvetydig. Leddet flyttes.
+  3. 5.2: «Over 420 commits har Claude oppført som medforfatter» blir «Claude står som medforfatter på over 420 commits».
+  4. 3.1: «tok en meny som var på vei ut, for å være åpen» skrives om.
+  5. 3.1: «da det ble en egen oppgave» blir «da feilsøkingen ble en egen oppgave».
+  6. 2.2: «skriver kode og tester og fører logg» får komma.
+  7. 2.2: «sesjonslogg» blir «øktlogg», som i 4.2 og 5.2.
+  8. 3.1: overskriften «5 MB» blir «5 MiB», som i teksten.
+  9. 6.2: setningen om sperren mot åpen omdirigering, som er over 50 ord, deles i to.
+  10. 4.1: lista over feil KI-review fant, gjøres parallell.
+  11. 2.4: «… definert» med verbet sist, og gjentakelsen «utvide … utvidet statusrett».
+  12. 2.4: «epics og stories ble laget, med 4 epics, 18 stories» blir «fire epics og 18 stories».
+  13. 2.4: «Alle stegene, med dato, …» stokkes om, så subjekt og verb kommer først.
+  14. 6.2: «før fletting» står to ganger, og setningen deles.
+  15. 4.4: «også funn fra KI-review» blir «blant annet funn fra KI-review».
+  16. 4.2 og 7.2: «hurtigspor» er ikke forklart. Prosjekteieren må si hva det var.
+  17. Forslag: kort forklaring ved første bruk av BMAD, adversarial review og advanced elicitation, subagent, Fiks Gata og e2e.
+  18. 2.1: «legger hun inn» blir «Den som registrerer et problem, legger inn».
+  - De 12 mindre rettelsene: statusene i parentes i 2.1, «både» foran tre ledd i 4.1, forkortelsene v1, PR og CI ved første bruk, «gjennomført» to ganger i 2.1, «grensen» to ganger i 3.1, «der 25 ble avvist» i 3.3, «rundt» to ganger i 4.3, at prompten fra 25. november gjaldt code review, «funksjon» i 6.1, «Claude» og «Claude Code» om hverandre, og bindestrek i stedet for tankestrek i tittelen og i del 1.
+- 7.4 fikk ingen forslag. Det er prosjekteierens egen tekst, og den leser klart.
+
+### Åpne punkter
+- Prosjekteieren velger hvilke av de 18 radene og de 12 mindre rettelsene fra språkgjennomgangen som skal inn i rapporten før leveringen, og forklarer hva «hurtigspor» var (rad 16).
