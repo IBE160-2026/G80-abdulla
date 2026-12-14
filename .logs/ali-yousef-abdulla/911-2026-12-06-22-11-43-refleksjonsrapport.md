@@ -168,6 +168,7 @@ Prosjekteieren skal skrive refleksjonsrapporten nå og ba om hjelp til å skrive
   - fem «[SJEKK: …]»-merker igjen: erklæringen, claude.ai i planleggingen, «skrev deler selv» i 5.3, tekniske valg i 7.2, og 7.4 med egne ord
   - cirka 4 950 ord i del 2–7
 - Minnet om rapporten er oppdatert med den sammenslåtte fila.
+- Prosjekteieren skrev «lag PR for loggbranchen». PR [#148](https://github.com/IBE160-2026/G80-abdulla/pull/148) er opprettet mot `main` via REST-API-et. Den inneholder linjen om at #147 er flettet, og sammenslåingen av rapporten. Den flettes ikke før prosjekteieren sier «flett PR #148».
 
 ### Åpne punkter
 - Ingen nye. Det som gjenstår for rapporten, er ført på det eksisterende punktet i `issues.md`.
