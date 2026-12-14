@@ -346,3 +346,9 @@ Prosjekteieren kjørte `bmad-help` og sa ja til forslaget om en språkgjennomgan
   5. 19. november ba prosjekteieren om en SVG-figur og «forklar hvorfor vi gjør dette steget» om epics, stories og sprint.
 
   Hva prosjekteieren lærte, må prosjekteieren skrive selv.
+- Ny runde med tilbakemelding (kl. 15:36). Hele rapporten er lest på nytt.
+  - Rettet med en gang: da setningen i 6.2 ble fjernet, forsvant også den tomme linjen før «### 6.3». Den er satt inn igjen, og nå har alle overskriftene en tom linje foran seg. Innholdet er ikke endret.
+  - Nye funn, som ikke er rettet:
+    - 2.2 sier «Etter hver økt ble det skrevet en øktlogg og en oppføring i KI-loggen». KI-loggen sier selv at oppføringene «stort sett [er] skrevet samlet i etterkant fra øktloggene».
+    - Sitatet «hvor står liken til appen» i 3.3 er ikke merket som ordrett, så skrivefeilen kan se ut som en feil i rapporten.
+  - Fra før gjenstår eksempelet i 4.1, som prosjekteieren skriver selv, «eksempler fra undervisningen» i 6.2, som prosjekteieren må bekrefte, nøkkelhendelsen i 5.5 og 7.4.
