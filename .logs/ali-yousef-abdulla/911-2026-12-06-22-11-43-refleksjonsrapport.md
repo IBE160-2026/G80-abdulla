@@ -364,3 +364,8 @@ Prosjekteieren kjørte `bmad-help` og sa ja til forslaget om en språkgjennomgan
 
   Loggarbeidet i dag har gjort «rundt 300 commits og over 40 pull requests med bare øktlogger» for lavt. Forslaget er «over 300 commits og over 50 pull requests», uten nye ord. Ingenting er endret i rapporten.
 - Prosjekteieren sa ja til å rette tallene i 2.2. Tallene ble talt på nytt rett før endringen: 344 logg-commits og 55 logg-PR-er. 2.2 sier nå «i tillegg til over 300 commits og over 50 pull requests med bare øktlogger». Ordantallet er uendret, 4 920 ord. Sikkerhetskopi i scratchpad: `Refleksjonsrapport-backup-før-tall-2-2.md`.
+- Prosjekteieren ga sitt eget innhold til 4.1 og 6.2:
+  - 4.1: fem stikkord om hva prosjekteieren lærte, nemlig hvordan delene henger sammen, å bygge en hel løsning, å sjekke det Claude Code lager, å stille spørsmål og teste selv, og forskjellen på at noe virker og å forstå hvorfor. Stikkordene er skrevet om til to setninger. De erstatter hele det generelle avsnittet «Læring og forståelse», som var skrevet av KI.
+  - 6.2: prosjekteieren skrev selv at løsningen ikke ble sammenlignet systematisk med eksemplene fra undervisningen. Leddet «og sammenlignet med eksempler fra undervisningen» er fjernet, og teksten til prosjekteieren står ordrett som et eget avsnitt.
+
+  Del 2–7 er nå 4 997 ord (`word_metrics.py`), eller 5 063 med overskrifter. «Ordantall» er endret til «Ca. 5 000». Sikkerhetskopi i scratchpad: `Refleksjonsrapport-backup-før-4-1-og-6-2.md`. Tre setninger skrevet av KI som gjentar andre deler, er foreslått fjernet for å komme under 5 000 også med overskrifter: én i 6.1 (27 ord), én i 7.3 (18 ord) og én i 2.2 (28 ord). Det er ikke gjort.
