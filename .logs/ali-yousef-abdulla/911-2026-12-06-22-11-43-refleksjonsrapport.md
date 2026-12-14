@@ -135,7 +135,13 @@ Prosjekteieren kjørte `/bmad-help` to ganger for å se status etter PR #145, og
 ## 2026-12-14 kl. 09:15 — Ali Yousef Abdulla
 
 ### Oppgave
-Prosjekteieren skal skrive refleksjonsrapporten nå og ba om hjelp til å skrive en del av den, med noen spørsmål de svarer på selv. De valgte utkast til del 2, 3, 4, 5 og 6, og oppga at KI er lov i rapporten hvis det oppgis.
+Prosjekteieren skal skrive refleksjonsrapporten nå og ba om hjelp til å skrive en del av den, med noen spørsmål de svarer på selv. De valgte utkast til del 2, 3, 4, 5 og 6, og oppga at KI er lov i rapporten hvis det oppgis. Senere i økten ba prosjekteieren om flere ting:
+- å slå sammen utkastet sitt med KI-utkastet etter en faktasjekk
+- tilbakemelding i flere runder
+- å legge inn sine egne svar og sin egen 7.4
+- å fjerne KI-erklæringen i del 1, sette datoen og legge testbrukerne inn i del 8
+- å slette de gamle utkastene
+- en logg-PR etter hver runde
 
 ### Plan
 - Bygge på `refleksjonsrapport-fakta.md` og `refleksjonsrapport-disposisjon.md` i kursmappen, og sjekke detaljene mot `docs/coaching-plan.md`, `docs/ki-logg.md` og arkitekturloggen.
@@ -196,7 +202,50 @@ Prosjekteieren skal skrive refleksjonsrapporten nå og ba om hjelp til å skrive
 - Prosjekteieren ba igjen om tilbakemelding. Rapporten var uendret siden kl. 11:24, så det var ingen nye funn. Prosjekteieren skrev så «lag PR for loggbranchen», og PR [#163](https://github.com/IBE160-2026/G80-abdulla/pull/163) er opprettet via REST-API-et. Vercel var grønn. Etter «flett PR #163» ble PR-en flettet 2026-12-14 kl. 11:31 (merge-commit `8f12966`), og den flettede branchen er slettet lokalt og på GitHub. Denne linjen ligger på `logg/refleksjonsrapport-pr-163-flettet` og venter til neste PR med reelt innhold.
 - Prosjekteieren kjørte `bmad-help` på nytt, og status var den samme som kl. 11:14. Deretter testet prosjekteieren den offentlige demoen selv. De logget inn som testbruker og som moderator, meldte inn en ny sak med eget bilde, åpnet saken som moderator og satte status til Løst. Innloggingen med testbrukerne og kjerneflyten er dermed prøvd i demoen av et menneske. Tiltak 12 fra retrospektiven for Epic 4, README på en ren maskin, står fortsatt som `in-progress`, fordi det handler om å kjøre appen lokalt. Saken og bildet ligger nå i demoen og er synlige for alle som har lenken.
 - Prosjekteieren kjørte `bmad-help` en gang til, uten endring i status. Deretter skrev prosjekteieren «lag PR for loggbranchen», og PR [#164](https://github.com/IBE160-2026/G80-abdulla/pull/164) er opprettet via REST-API-et. Vercel var grønn. Etter «flett PR #164» ble PR-en flettet 2026-12-14 kl. 11:41 (merge-commit `70083e7`), og den flettede branchen er slettet lokalt og på GitHub. Denne linjen ligger på `logg/refleksjonsrapport-pr-164-flettet` og venter til neste PR med reelt innhold.
-- Ny tilbakemelding: rapporten var uendret siden kl. 11:24, og det var ingen nye funn. Demotesten trenger ikke stå i rapporten. Prosjekteieren skrev så «lag PR for loggbranchen», og PR [#165](https://github.com/IBE160-2026/G80-abdulla/pull/165) er opprettet via REST-API-et. Den flettes ikke før prosjekteieren sier fra.
+- Ny tilbakemelding: rapporten var uendret siden kl. 11:24, og det var ingen nye funn. Demotesten trenger ikke stå i rapporten. Prosjekteieren skrev så «lag PR for loggbranchen», og PR [#165](https://github.com/IBE160-2026/G80-abdulla/pull/165) er opprettet via REST-API-et. Vercel var grønn. Etter «flett PR #165» ble PR-en flettet 2026-12-14 kl. 11:45 (merge-commit `e3cd211`), og den flettede branchen er slettet lokalt og på GitHub. Denne linjen ligger på `logg/refleksjonsrapport-pr-165-flettet` og venter til neste PR med reelt innhold.
+
+- Prosjekteieren skrev «commit og push og loggen». Alt arbeid var allerede committet og pushet. Seksjonen er avsluttet: Oppgave beskriver nå hele økten, og Åpne punkter er presisert. Rapporten ligger ferdig i `Documents\Programering med KI\Refleksjonsrapport G80-abdulla..md`. Loggbranchen `logg/refleksjonsrapport-pr-165-flettet` er pushet, men har ingen PR.
 
 ### Åpne punkter
-- Ingen nye. Det som gjenstår for rapporten, er ført på det eksisterende punktet i `issues.md`.
+- Ingen nye. Det som gjenstår for rapporten, står på det eksisterende punktet i `issues.md`: rapporten skal leveres i WISEflow innen 15.12.2026 kl. 15:00, og det må avklares hva «delvurdering 3» er.
+
+## 2026-12-14 kl. 11:52 — Ali Yousef Abdulla
+
+### Oppgave
+Prosjekteieren kjørte `bmad-help` og sa ja til forslaget om en språkgjennomgang av refleksjonsrapporten («ja, kjør review på rapporten»). Målet er en siste gjennomlesing for uklare setninger før leveringen i WISEflow.
+
+### Plan
+- `bmad-help`: lese katalogen, `sprint-status.yaml`, retroene og `issues.md`.
+- `bmad-review` med bare prose-linsen på `Documents\Programering med KI\Refleksjonsrapport G80-abdulla..md`. Det er den gjeldende rapporten. Fila med navnet `(sammenslått)` finnes ikke lenger, fordi prosjekteieren har gitt den nytt navn. Ingen subagenter. Stilguiden er Microsoft Writing Style Guide (standard), og leseren er sensor.
+- Innholdet endres ikke. Funnene er bare forslag, og ingenting er skrevet inn i rapporten.
+
+### Resultat
+- `bmad-help`: samme status som før. Alle fasene er fullført, og alle 18 stories er `done`. Bare tiltak 12 fra retroen for Epic 4 (README på en ren maskin) står som `in-progress`.
+- `word_metrics.py`: 5 181 ord i hele fila, del 1 og 8 inkludert.
+- Prose-linsen ga 18 rader og 12 mindre rettelser. Rapporten er ikke endret. Radene, i den rekkefølgen de ble lagt fram:
+  1. 2.4, linje 50 og 66: avsnittene som begynner med «11. oktober» og «27. november», blir nummererte lister når Markdown vises formatert. Rettelsen er å skrive «Den 11. oktober …». Linje 50 deles også, så «som» ikke kan vise til briefen.
+  2. 5.1: «… nettsider som hadde avvist den, ved å utgi seg for å være en vanlig nettleser» er tvetydig. Leddet flyttes.
+  3. 5.2: «Over 420 commits har Claude oppført som medforfatter» blir «Claude står som medforfatter på over 420 commits».
+  4. 3.1: «tok en meny som var på vei ut, for å være åpen» skrives om.
+  5. 3.1: «da det ble en egen oppgave» blir «da feilsøkingen ble en egen oppgave».
+  6. 2.2: «skriver kode og tester og fører logg» får komma.
+  7. 2.2: «sesjonslogg» blir «øktlogg», som i 4.2 og 5.2.
+  8. 3.1: overskriften «5 MB» blir «5 MiB», som i teksten.
+  9. 6.2: setningen om sperren mot åpen omdirigering, som er over 50 ord, deles i to.
+  10. 4.1: lista over feil KI-review fant, gjøres parallell.
+  11. 2.4: «… definert» med verbet sist, og gjentakelsen «utvide … utvidet statusrett».
+  12. 2.4: «epics og stories ble laget, med 4 epics, 18 stories» blir «fire epics og 18 stories».
+  13. 2.4: «Alle stegene, med dato, …» stokkes om, så subjekt og verb kommer først.
+  14. 6.2: «før fletting» står to ganger, og setningen deles.
+  15. 4.4: «også funn fra KI-review» blir «blant annet funn fra KI-review».
+  16. 4.2 og 7.2: «hurtigspor» er ikke forklart. Prosjekteieren må si hva det var.
+  17. Forslag: kort forklaring ved første bruk av BMAD, adversarial review og advanced elicitation, subagent, Fiks Gata og e2e.
+  18. 2.1: «legger hun inn» blir «Den som registrerer et problem, legger inn».
+  - De 12 mindre rettelsene: statusene i parentes i 2.1, «både» foran tre ledd i 4.1, forkortelsene v1, PR og CI ved første bruk, «gjennomført» to ganger i 2.1, «grensen» to ganger i 3.1, «der 25 ble avvist» i 3.3, «rundt» to ganger i 4.3, at prompten fra 25. november gjaldt code review, «funksjon» i 6.1, «Claude» og «Claude Code» om hverandre, og bindestrek i stedet for tankestrek i tittelen og i del 1.
+- 7.4 fikk ingen forslag. Det er prosjekteierens egen tekst, og den leser klart.
+- Prosjekteieren spurte hva som var anbefalt. Anbefalingen var rad 1–16 og 18, pluss fire av de mindre rettelsene: «både» i 4.1, «gjennomført» i 2.1, «rundt» i 4.3 og tankestrekene. Rad 17 ble frarådet, fordi forklaringene gir flere ord, rapporten er nær grensen på 5 000 ord, og sensor kjenner BMAD. Hva «hurtigspor» var, står i `docs/beslutninger/prd-beslutningslogg.md`, linje 8: bytte fra coaching-spor til antagelse-modus midt i Discovery. Det står også i `docs/ki-logg.md`, linje 36: antagelser som ble gått gjennom etterpå. Derfor trengte ikke prosjekteieren å svare.
+- Prosjekteieren skrev «ja, før inn de anbefalte rettelsene». Alle 23 tekstbitene er ført inn med et skript, som bare skriver hvis hver tekstbit finnes nøyaktig én gang. Rad 16 er satt inn i 4.2 som «… der KI skrev resten av PRD-en ut fra egne antakelser som jeg gikk gjennom etterpå», og setningen er delt der. Ingen avsnitt begynner lenger med et tall. Del 2–7 har gått fra 4 927 til 4 941 ord (målt med `word_metrics.py`), og linjen «Ca. 4 900 ord» stemmer fortsatt. Sikkerhetskopien fra før rettelsene ligger i scratchpad-mappen for økten, som ikke er varig.
+- Prosjekteieren skrev «lag PR for loggbranchen». PR [#166](https://github.com/IBE160-2026/G80-abdulla/pull/166) er opprettet mot `main` med `gh pr create`. Den inneholder linjen om at #165 er flettet, `bmad-help`, prose-reviewen og rettelsene, og oppdateringene av `issues.md`. Vercel var grønn. PR-en flettes ikke før prosjekteieren sier «flett PR #166».
+
+### Åpne punkter
+- Ingen nye. Valget av rettelser er gjort, og punktet er lukket i `issues.md`. Leveringen i WISEflow og spørsmålet om «delvurdering 3» står på det eksisterende punktet.
