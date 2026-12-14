@@ -286,3 +286,13 @@ Prosjekteieren kjørte `bmad-help` og sa ja til forslaget om en språkgjennomgan
 ### Åpne punkter
 - Ingen nye. Valget av rettelser er gjort, og punktet er lukket i `issues.md`. Leveringen i WISEflow og spørsmålet om «delvurdering 3» står på det eksisterende punktet.
 - Kl. 14:45 skrev prosjekteieren «ja, legg til punktet om mock-modus i del 8» (funn 15). Et nytt punkt står etter demolenken i del 8. Det sier at KI-en er i mock-modus i demoen og lokalt, og at mock-modusen ikke gjør nettverkskall. Den foreslår kategori etter nøkkelord og bruker første setning som oppsummering. Den ekte modellen (`gpt-oss-20b` hos Cloudflare) krever egen nøkkel, `AI_PROVIDER=openai` og de tre `AI_*`-variablene, med henvisning til «Velge KI-leverandør (SM-5)» i README. Teksten er sjekket mot README og `features/registrering/ai/mock.ts`. Del 8 teller ikke med, så del 2–7 er fortsatt 4 970 ord.
+- Kl. 14:49 kom en ny runde med tilbakemelding på rapporten. Rapporten er lest i sin helhet, og ingenting er endret. Datoene i 2.2 er sjekket mot repoet og stemmer:
+  - CI kjørte manuelt fra 18. november og på hver PR fra 22. november (`0d84818`).
+  - ESLint kom inn 26. november (PR #112).
+
+  Nye funn:
+  - «over 420 commits» i 5.2 er sant, men ser lavt ut ved siden av de nye tallene i 2.2. Claude er medforfatter på rundt 500 av de rundt 510 commitene som ikke er flettinger.
+  - Lærdommen «delt arbeidet i mindre commits» i 7.2 kan virke rar når det finnes over 100 PR-er. Den gjelder starten, da brief og PRD ble lastet opp samlet.
+  - «Over 1 600 tester» i 4.3 regner ikke med pgTAP (245), selv om pgTAP er med i de rundt 15 000 linjene testkode. Med pgTAP er det over 1 800.
+
+  Det viktigste som gjenstår fra før, er SM-5-resultatet og begrensningene. For å få dem inn uten å gå over 5 000 ord må noe kortes: setningen om «18 stories» som står to ganger, og overlappet mellom 6.3 og 7.3.
