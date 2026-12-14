@@ -151,7 +151,7 @@ Prosjekteieren skal skrive refleksjonsrapporten nå og ba om hjelp til å skrive
 - Tall per 14.12.2026 på `origin/main` (`c44bb08`): 563 commits, 125 flettede PR-er og 429 commits med Claude som medforfatter. Utkastet bruker «over 560», «125» og «over 420».
 - Lengde: del 2–6 med korte svar og cirka 600 ord i del 7 gir rundt 5 000 ord, som er taket i malen. Del 2 og 5 ble kortet ned med cirka 100 ord for å få plass.
 - Minnet om rapporten er oppdatert: KI-reglene er kjent, og utkastet ligger i kursmappen.
-- Prosjekteieren skrev «lag PR for loggbranchen». PR [#147](https://github.com/IBE160-2026/G80-abdulla/pull/147) er opprettet mot `main` via REST-API-et. Den inneholder linjen om at #146 er flettet, og denne økten. Den flettes ikke før prosjekteieren sier «flett PR #147».
+- Prosjekteieren skrev «lag PR for loggbranchen». PR [#147](https://github.com/IBE160-2026/G80-abdulla/pull/147) er opprettet mot `main` via REST-API-et. Den inneholder linjen om at #146 er flettet, og denne økten. Vercel var grønn. Etter «flett PR #147» ble PR-en flettet 2026-12-14 kl. 09:17 (merge-commit `ea3d52f`), og den flettede branchen er slettet lokalt og på GitHub. Denne linjen ligger på `logg/refleksjonsrapport-pr-147-flettet` og blir med i neste ordentlige PR.
 
 ### Åpne punkter
 - Ingen nye. Det som gjenstår for rapporten, er ført på det eksisterende punktet i `issues.md`.
