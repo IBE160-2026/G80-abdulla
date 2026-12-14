@@ -369,3 +369,8 @@ Prosjekteieren kjørte `bmad-help` og sa ja til forslaget om en språkgjennomgan
   - 6.2: prosjekteieren skrev selv at løsningen ikke ble sammenlignet systematisk med eksemplene fra undervisningen. Leddet «og sammenlignet med eksempler fra undervisningen» er fjernet, og teksten til prosjekteieren står ordrett som et eget avsnitt.
 
   Del 2–7 er nå 4 997 ord (`word_metrics.py`), eller 5 063 med overskrifter. «Ordantall» er endret til «Ca. 5 000». Sikkerhetskopi i scratchpad: `Refleksjonsrapport-backup-før-4-1-og-6-2.md`. Tre setninger skrevet av KI som gjentar andre deler, er foreslått fjernet for å komme under 5 000 også med overskrifter: én i 6.1 (27 ord), én i 7.3 (18 ord) og én i 2.2 (28 ord). Det er ikke gjort.
+- Kl. 15:48 skrev prosjekteieren «bare behold de og bli ferdig med rapporten nå». De tre setningene i 6.1, 7.3 og 2.2 står fortsatt, og rapporten er ferdig:
+  - Del 2–7 har 4 997 ord med `word_metrics.py` og 5 063 med overskrifter. «Ordantall» er «Ca. 5 000», og datoen er 15.12.2026.
+  - Funnene som bevisst ikke er tatt inn: 4 (at KI vurderte språket), 8 (de viktigste vurderingene med egne ord), 9 (11 dager før nøkkelen ble rotert), 10 (eget eksempel i 6.1), 13 (lærdommen om CI i 7.2) og 14 (spriket mellom 7.4 og loggene).
+  - Punktet om å velge funn er lukket i `issues.md`.
+  - Det som gjenstår, gjør prosjekteieren selv: levere i WISEflow innen 15.12.2026 kl. 15:00, og finne ut hva «delvurdering 3» er.
