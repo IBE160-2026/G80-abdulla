@@ -311,3 +311,13 @@ Prosjekteieren kjørte `bmad-help` og sa ja til forslaget om en språkgjennomgan
   - I 7.2 står «oftere» to ganger etter hverandre («committet oftere fra starten» og «tilbakemelding fra andre oftere»).
 
   Fra før gjenstår: ordtellingen i Word, som gir rundt 5 060 med overskrifter, funn 4, 9, 10, 11 og 13 fra adversarial-reviewen, og prosjekteierens egne deler: eksempel i 4.1, eksempel i 3.3 og 7.4.
+- Kl. 15:08, i samme økt:
+  - Fase 2 i 2.4 går nå til 14. desember.
+  - «oftere» nummer to i 7.2 er endret til «underveis».
+  - Rapporten er kortet med 74 ord (`word_metrics.py`), uten at noe innhold er borte. Dette er fjernet:
+    - i 2.2: «Prosjektet ble delt i fire epics og 18 stories», som står i 2.1 og 2.4
+    - i 4.1: setningen om at bekreftelser, moderering og KI-funksjon ikke ville blitt ferdige, som står i 4.3
+    - i 4.4: setningen om `getViewer`, som står i 3.3
+    - i 6.1: forklaringen av rotårsakene i innloggingstesten, som står i 3.1
+    - i 7.2: grunnen til at promptene fra september og oktober mangler, som står i 2.4 og 5.2
+  - Del 2–7 er nå 4 921 ord med `word_metrics.py`. Med overskriftene, slik Word teller, er det 4 987, så rapporten er under 5 000 begge veier. «Ordantall» er endret til «Ca. 4 920».
