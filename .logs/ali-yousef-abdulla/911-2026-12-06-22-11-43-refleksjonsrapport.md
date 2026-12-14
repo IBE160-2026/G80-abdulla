@@ -414,7 +414,8 @@ Prosjekteieren sa at refleksjonsrapporten er levert. Leveringen skal stå i logg
 ### Resultat
 - Kl. 00:00 sa prosjekteieren at rapporten er levert i WISEflow. Fila som skulle leveres, er `Documents\Programering med KI\Refleksjonsrapport G80-abdulla.md` (se seksjonen over). Leveringen er oppgitt av prosjekteieren og ikke sjekket av Claude.
 - Punktet om leveringen i `issues.md` er oppdatert. Det står fortsatt åpent, fordi det ikke er avklart hva «delvurdering 3» i oppgaveteksten er.
-- Rettelsene fra kl. 23:33 og 23:38 i går følger PR [#191](https://github.com/IBE160-2026/G80-abdulla/pull/191), se [sluttsjekk-kodebase](907-2026-12-14-12-06-46-sluttsjekk-kodebase.md).
+- Rettelsene fra kl. 23:33 og 23:38 i går følger PR [#191](https://github.com/IBE160-2026/G80-abdulla/pull/191), som ble flettet kl. 00:05, se [sluttsjekk-kodebase](907-2026-12-14-12-06-46-sluttsjekk-kodebase.md).
+- Etter flettingen skrev prosjekteieren «det var ikke noe viktig så bare glem delvurderingen». Punktet i `issues.md` er derfor lukket: rapporten er levert, og «delvurdering 3» skal ikke følges opp.
 
 ### Åpne punkter
-- Hva «delvurdering 3» i oppgaveteksten er, er fortsatt ukjent. Det står på det eksisterende punktet i `issues.md`.
+Ingen.
