@@ -42,6 +42,14 @@ Prosjekteieren skrev: «Siden kodebase teller 70 % av karakteren, så ville jeg 
 - Prosjekteieren skrev «lag PR for loggbranchen». PR [#172](https://github.com/IBE160-2026/G80-abdulla/pull/172) er opprettet mot `main` med `gh pr create`. Den inneholder linjen om at #171 er flettet, og den kritiske lesningen av rapporten. Den flettes ikke før prosjekteieren sier «flett PR #172».
 - Etter «flett PR #172» ble PR-en flettet 2026-12-14 kl. 13:12 (merge-commit `b98cbb6`). Vercel var grønn, og den flettede branchen er slettet lokalt og på GitHub. Denne linjen ligger på `logg/sluttsjekk-kodebase-pr-172-flettet` og venter til neste PR med reelt innhold.
 - Prosjekteieren skrev «lag PR for loggbranchen». PR [#173](https://github.com/IBE160-2026/G80-abdulla/pull/173) er opprettet mot `main` med `gh pr create`. Den inneholder linjen om at #172 er flettet, adversarial-reviewen av rapporten og rettelsen av funn 1 og 2. Den flettes ikke før prosjekteieren sier «flett PR #173».
+- Prosjekteieren skrev «flett PR #173». PR-en var `MERGEABLE`, og Vercel var grønn. CI hoppes over fordi PR-en bare endrer `.logs/**`. Den ble flettet med `gh pr merge 173 --merge --delete-branch` (2026-12-14 kl. 14:33, merge-commit `22178e3`), og branchen `logg/sluttsjekk-kodebase-pr-172-flettet` er slettet. Denne linjen ligger på `logg/sluttsjekk-kodebase-pr-173-flettet` og venter til neste PR med reelt innhold.
 
 ### Åpne punkter
 - Ingen nye. ESLint 10 står på det eksisterende punktet om ESLint i `issues.md`.
+- Kl. 14:40 ba prosjekteieren om en ny sjekk av koden («sjekk om det er feil i koder nå»). Ingen feil ble funnet, og ingenting er endret:
+  - Koden er uendret: utenom `.logs/` er `origin/main` identisk med `683e36e`, der hele CI-kjøringen var grønn i dag (enhetstester, pgTAP, db-tester og Playwright).
+  - Lokalt: `npm run lint` og `npx tsc --noEmit` gikk uten feil, og `npm run test:unit` ga 96 filer og 1 233 tester bestått, uten typefeil.
+  - `npm audit` fant 0 sårbarheter.
+  - Vercel-bygget av `22178e3` er grønt.
+  - Demoen svarer: `/` og `/auth/login` gir 200, og `/rapporter/ny` gir 307 (omdirigering til innlogging).
+- Prosjekteieren skrev «lag PR for loggbranchen». PR [#174](https://github.com/IBE160-2026/G80-abdulla/pull/174) er opprettet mot `main`. Den inneholder linjen om at #173 er flettet og den nye kodekontrollen. Den flettes ikke før prosjekteieren sier «flett PR #174».
