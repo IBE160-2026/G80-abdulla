@@ -4,7 +4,7 @@ Logg over hvordan KI (Claude Code med BMAD-skills) er brukt i prosjektet. Hver �
 
 **Verktøy:** Claude Code (CLI) med BMAD-skillene `bmad-product-brief`, `bmad-prd` og `bmad-ux` (september og oktober), og fra 28. oktober også `bmad-deep-recon`, `bmad-architecture`, `bmad-create-epics-and-stories`, `bmad-sprint-planning`, `bmad-build`, `bmad-code-review`, `bmad-review`, `bmad-walkthrough`, `bmad-retrospective`, `bmad-advanced-elicitation` og `bmad-help`, designskillen Impeccable og prosjektskillen `sesjonslogg`. Hver økt er også logget i [.logs/ali-yousef-abdulla/](../.logs/ali-yousef-abdulla/), og oppføringene under lenker dit.
 
-**Hvem som har skrevet loggen:** KI (Claude Code) har skrevet oppføringene, og jeg har bestemt formatet og godkjent hver PR før den ble flettet. Oppføringene for 2026-09-18 og 2026-10-11 ble skrevet 2026-10-11 (PR #1). Resten er stort sett skrevet samlet i etterkant fra øktloggene i `.logs/`: 2026-10-28 til 2026-11-26 ble skrevet 2026-11-27 (PR #120), 2026-11-29 til 2026-12-06 ble skrevet 2026-12-06 (PR #138), som jeg godkjente uten endringer, og den siste seksjonen ble skrevet 2026-12-11. Oppføringene for 2026-11-27 ble skrevet samme dag, bortsett fra retroen, som ble skrevet 2026-11-29.
+**Hvem som har skrevet loggen:** KI (Claude Code) har skrevet oppføringene, og jeg har bestemt formatet og godkjent hver PR før den ble flettet. Oppføringene for 2026-09-18 og 2026-10-11 ble skrevet 2026-10-11 (PR #1). Resten er stort sett skrevet samlet i etterkant fra øktloggene i `.logs/`: 2026-10-28 til 2026-11-26 ble skrevet 2026-11-27 (PR #120), 2026-11-29 til 2026-12-06 ble skrevet 2026-12-06 (PR #138), som jeg godkjente uten endringer, seksjonen for 2026-12-06 til 2026-12-11 ble skrevet 2026-12-11, og den siste seksjonen ble skrevet 2026-12-14. Oppføringene for 2026-11-27 ble skrevet samme dag, bortsett fra retroen, som ble skrevet 2026-11-29.
 
 **Prompts:** «Ba om» er et referat av det jeg ba om. Der det står «ordrett», er det mine egne ord fra Claude Code-øktene, med skrivefeilene. Øktfilene finnes bare fra 2026-11-06, så promptene fra september og oktober kan ikke siteres ordrett.
 
@@ -554,3 +554,34 @@ PR #134 (`de42bbc`).
 **KI gjorde:** Oppdaterte `docs/coaching-plan.md` med fristen og flyttet KI-leverandøren og belysningen fra «ikke bestemt» til «avklart». Fant i sensorveiledningen at refleksjonsrapporten teller 30 %, og tok vare på oppgaveteksten og malen til rapporten. PR #139 (`d9fcc7e`).
 
 **Detaljer:** [refleksjonsrapport](../.logs/ali-yousef-abdulla/911-2026-12-06-22-11-43-refleksjonsrapport.md), [innleveringsfrist](../.logs/ali-yousef-abdulla/909-2026-12-11-11-15-43-innleveringsfrist.md).
+
+---
+
+## 2026-12-11 til 2026-12-14: Sluttsjekker og refleksjonsrapport
+
+### Sluttsjekk mot sensorveiledningen
+**Ba om:** Sjekke repoet mot de sju kriteriene i sensorveiledningen for del 1, slik sensor gjør det, og etterpå rette funnene i én PR.
+
+**KI gjorde:** Søkte gjennom alle commits etter nøkler, uten treff, og sjekket ryddighet, prosess, kode, testing, demoen og README. Fant tre feil i dokumentasjonen: arkitekturen sa at det ikke fantes CI eller demo, README manglet en mappestruktur, og datoen i `docs/testdekning.md` var for gammel. Rettet alle tre i PR #144 (`ffea725`).
+
+**Jeg bestemte:** at alle tre funnene skulle rettes i én PR.
+
+**Detaljer:** [sluttsjekk-sensorveiledning](../.logs/ali-yousef-abdulla/908-2026-12-11-20-10-27-sluttsjekk-sensorveiledning.md).
+
+### Sluttsjekk av kodebasen
+**Ba om:** Sjekke hele kodebasen for avvik, feil og rot og rette det, siden koden teller 70 % av karakteren.
+
+**KI gjorde:** Kjørte ESLint, typesjekk, enhetstestene og `npm audit`, og leste koden for innlogging, tilgangsstyring, registrering, bekreftelser, moderering og KI-forslaget, og migreringene. Fant to ting: en feil sti i `.env.example`, og åtte kjente sårbarheter i utviklingsverktøyene (sju moderate og én kritisk). Ingen av dem var i pakkene appen kjører med. Rettet stien og kjørte `npm audit fix` uten `--force`, så ingen hovedversjon ble endret. ESLint 9 får ikke lenger oppdateringer, men KI anbefalte ikke å bytte til ESLint 10 dagen før fristen. CI var grønn med 1 233 enhetstester, 245 pgTAP-tester, 53 databasetester og 337 Playwright-tester. PR #167 (`a398d93`). En ny kontroll senere samme dag fant ingen feil.
+
+**Jeg bestemte:** Jeg ba om å flette PR #167 mens CI fortsatt kjørte. KI ventet med flettingen etter regelen om grønn CI, og jeg sa ja til å vente.
+
+**Detaljer:** [sluttsjekk-kodebase](../.logs/ali-yousef-abdulla/907-2026-12-14-12-06-46-sluttsjekk-kodebase.md).
+
+### Review av refleksjonsrapporten
+**Ba om:** Review av refleksjonsrapporten og flere runder med tilbakemelding. Rapporten ligger utenfor repoet.
+
+**KI gjorde:** En prose-review med 18 rader og en adversarial review med 15 funn, der påstandene ble sjekket mot repoet. Blant funnene var at commit-tallet regnet med øktloggene, at linjetallet for det meste var tester, og at SM-5-resultatet og begrensningene manglet.
+
+**Jeg bestemte:** hvilke funn som skulle tas inn. KI rettet tallene, la inn SM-5-resultatet, begrensningene og mock-modusen i demoen, og kortet teksten for å holde ordgrensen. Funnene som krever mine egne erfaringer, er ikke skrevet av KI.
+
+**Detaljer:** [refleksjonsrapport](../.logs/ali-yousef-abdulla/911-2026-12-06-22-11-43-refleksjonsrapport.md).
