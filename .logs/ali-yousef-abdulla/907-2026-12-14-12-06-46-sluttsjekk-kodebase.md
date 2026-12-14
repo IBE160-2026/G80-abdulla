@@ -24,6 +24,14 @@ Prosjekteieren skrev: «Siden kodebase teller 70 % av karakteren, så ville jeg 
 - **Funn 2:** `npm audit` meldte 1 kritisk og 7 moderate sårbarheter, alle i utviklingsverktøy. Den kritiske var `cross-spawn` 7.0.6 via `eslint`, og de moderate var `minimatch` via `typescript-eslint`. Dette vises etter `npm ci`. `npm audit fix` uten `--force` ga `cross-spawn` 7.1.2 og `typescript-eslint` 8.75.0 med `minimatch` 11.0.13, i `c0a6fe5`. Bare `package-lock.json` er endret. Alle pakkene er `dev` og kommer fra registry.npmjs.org. `npm audit` gir nå 0 sårbarheter, og lint, `tsc` og alle 1 233 enhetstestene er fortsatt grønne.
 - **Ikke rettet:** ESLint 9.39.5 er merket «no longer supported», fordi hele 9.x er utgått. Løsningen er ESLint 10, en ny hovedversjon, og den er ikke tatt inn dagen før fristen. Punktet i `issues.md` er oppdatert.
 - PR [#167](https://github.com/IBE160-2026/G80-abdulla/pull/167) er opprettet mot `main` fra `fix/sluttsjekk-kodebase`. Den er laget fra loggbranchen `logg/refleksjonsrapport-pr-166-flettet` og tar den med. CI (`npm test`) kjører på PR-en, og den flettes ikke før prosjekteieren sier det.
+- Prosjekteieren skrev «flett PR #167» mens CI fortsatt kjørte. Etter prosjektets regel (grønn CI før fletting) ble flettingen holdt tilbake, og prosjekteieren svarte «ok, vent på CI». CI ble grønn på `683e36e` etter 11 min 29 s:
+  - Vitest unit: 96 filer og 1 233 tester.
+  - pgTAP: 8 filer og 245 tester.
+  - Vitest db: 6 filer og 53 tester.
+  - Playwright: 337 tester.
+  - Vercel var også grønn.
+- PR-en ble flettet 2026-12-14 kl. 12:20 (merge-commit `a398d93`). `fix/sluttsjekk-kodebase` og den flettede loggbranchen `logg/refleksjonsrapport-pr-166-flettet` er slettet lokalt og på GitHub. Denne linjen ligger på `logg/sluttsjekk-kodebase-pr-167-flettet` og venter til neste PR med reelt innhold.
+- Prosjekteieren skrev «lag PR for loggbranchen». PR [#168](https://github.com/IBE160-2026/G80-abdulla/pull/168) er opprettet mot `main` med `gh pr create`. Den inneholder linjen om at #167 er flettet, og rettelsen til «over 600 commits» i rapporten. Den flettes ikke før prosjekteieren sier «flett PR #168».
 
 ### Åpne punkter
 - Ingen nye. ESLint 10 står på det eksisterende punktet om ESLint i `issues.md`.
