@@ -96,3 +96,21 @@ Prosjekteieren skrev: «Siden kodebase teller 70 % av karakteren, så ville jeg 
 - Prosjekteieren skrev «flett PR #189». PR-en var `MERGEABLE` og endret bare `.logs/**`, og Vercel-sjekken var grønn. Den ble flettet med `gh pr merge 189 --merge --delete-branch` (2026-12-14 kl. 23:30, merge-commit `033d165`), og branchen `logg/sluttsjekk-kodebase-pr-188-flettet` er slettet lokalt og på GitHub. Denne linjen ligger på `logg/sluttsjekk-kodebase-pr-189-flettet`, som er pushet uten egen PR. Den følger neste PR med reelt innhold, eller en egen PR hvis prosjekteieren ber om det.
 - Prosjekteieren skrev «lag PR for loggbranchen». PR [#190](https://github.com/IBE160-2026/G80-abdulla/pull/190) er opprettet mot `main` med `gh pr create`. Den har linjen om at #189 er flettet. Den flettes ikke før prosjekteieren sier «flett PR #190».
 - Prosjekteieren skrev «flett PR #190». PR-en var `MERGEABLE` og endret bare `.logs/**`, og Vercel-sjekken var grønn. Den ble flettet med `gh pr merge 190 --merge --delete-branch` (2026-12-14 kl. 23:32, merge-commit `8fa55e5`), og branchen `logg/sluttsjekk-kodebase-pr-189-flettet` er slettet lokalt og på GitHub. Denne linjen ligger på `logg/sluttsjekk-kodebase-pr-190-flettet`, som er pushet uten egen PR. Den følger neste PR med reelt innhold, eller en egen PR hvis prosjekteieren ber om det.
+
+## 2026-12-15 kl. 00:06 — Ali Yousef Abdulla
+
+### Oppgave
+Prosjekteieren skrev «ja, åpne en PR» for loggbranchen `logg/sluttsjekk-kodebase-pr-190-flettet`. Branchen var pushet, men hadde ingen PR, så loggcommitene lå ikke på `main`.
+
+### Plan
+- Sjekke at branchen er pushet, og at den ikke har en PR fra før (`gh pr list --head …`).
+- Opprette en PR mot `main` i samme form som PR #190: bare `.logs/**` og en kort beskrivelse.
+- Føre denne seksjonen og pushe den til samme branch, så den følger PR-en.
+
+### Resultat
+- Branchen var lik `origin/logg/sluttsjekk-kodebase-pr-190-flettet` og hadde ingen PR. Den hadde tre commits som ikke er på `main`: `2466a5d` (PR #190 flettet), `8ea3f1b` og `7a97533` (de to siste sjekkene av refleksjonsrapporten 14.12). Til sammen er det sju nye linjer i to loggfiler, og bare `.logs/**` er endret.
+- PR [#191](https://github.com/IBE160-2026/G80-abdulla/pull/191) «Logg: PR #190 flettet, siste sjekker av refleksjonsrapporten» er opprettet mot `main` med `gh pr create`. Den flettes ikke før prosjekteieren sier «flett PR #191».
+- I samme økt sa prosjekteieren at refleksjonsrapporten er levert, se [refleksjonsrapport](911-2026-12-06-22-11-43-refleksjonsrapport.md). Den linjen følger også PR #191.
+
+### Åpne punkter
+Ingen.
