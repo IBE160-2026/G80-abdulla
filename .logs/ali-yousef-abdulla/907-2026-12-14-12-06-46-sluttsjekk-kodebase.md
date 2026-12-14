@@ -1,0 +1,29 @@
+# Sluttsjekk av kodebasen
+
+## 2026-12-14 kl. 12:06 — Ali Yousef Abdulla
+
+### Oppgave
+Prosjekteieren skrev: «Siden kodebase teller 70 % av karakteren, så ville jeg at du sjekker hele kodebasen, finner om det finnes et avvik eller feil i kodebasen eller rot, og fikser det.» Sjekken skulle gjøres dagen før fristen 15.12.2026 kl. 15:00.
+
+### Plan
+- Kartlegge først, og rette bare det som faktisk er feil eller rot. Rettelsene får en egen branch og en egen PR, så CI kjører hele `npm test`. Ingen subagenter.
+- Sjekke statisk: `npm run lint`, `tsc --noEmit` og `npm run test:unit`.
+- Lese koden: alle Server Actions, `safeNextPath`, `getViewer` og `requireUser`, `proxy.ts`, queries, KI-adapteren (`ai/index.ts`, `openai.ts`, `validate.ts`), `prepareImage`, `env.ts`, sidene i `app/` og rotkonfigurasjonen.
+- Gå gjennom migrasjonene: RLS, granter, `security definer` og triggere.
+- Se etter rot: filer i Git som skulle vært ignorert, filer ingen importerer, ubrukte avhengigheter og filstier i kode og dokumentasjon som ikke finnes lenger. Lenkene og ankerne i README og dokumentene som skal være oppdaterte, ble sjekket med et skript i scratchpad. Beslutningsloggene, specene og retroene er historiske og ble ikke regnet med.
+- Avhengigheter: `npm audit`, med og uten utviklingsverktøy.
+
+### Resultat
+- **Kartleggingen på `main` (`8ed1b10`):**
+  - Lint, `tsc` og 96 testfiler med 1 233 enhetstester er grønne. `image-process.test.ts` kjørte også, så `sharp` blokkeres ikke lenger av programkontrollen.
+  - Ingen åpne issues, åpne PR-er eller Dependabot-varsler.
+  - Koden har ingen feil jeg fant. Sikkerhetsreglene ligger i databasen, og handlingene sjekker både `error` og antall rader.
+  - Ingen kildefil står uten import, og ingen avhengighet er ubrukt.
+  - Alle relative lenker og ankere i README og de oppdaterte dokumentene virker.
+- **Funn 1:** `.env.example` linje 2 viste til `lib/env.ts`, en sti fra før omleggingen til vertical slices. Rettet til `shared/lib/env.ts` i `ea5fa10`.
+- **Funn 2:** `npm audit` meldte 1 kritisk og 7 moderate sårbarheter, alle i utviklingsverktøy. Den kritiske var `cross-spawn` 7.0.6 via `eslint`, og de moderate var `minimatch` via `typescript-eslint`. Dette vises etter `npm ci`. `npm audit fix` uten `--force` ga `cross-spawn` 7.1.2 og `typescript-eslint` 8.75.0 med `minimatch` 11.0.13, i `c0a6fe5`. Bare `package-lock.json` er endret. Alle pakkene er `dev` og kommer fra registry.npmjs.org. `npm audit` gir nå 0 sårbarheter, og lint, `tsc` og alle 1 233 enhetstestene er fortsatt grønne.
+- **Ikke rettet:** ESLint 9.39.5 er merket «no longer supported», fordi hele 9.x er utgått. Løsningen er ESLint 10, en ny hovedversjon, og den er ikke tatt inn dagen før fristen. Punktet i `issues.md` er oppdatert.
+- PR [#167](https://github.com/IBE160-2026/G80-abdulla/pull/167) er opprettet mot `main` fra `fix/sluttsjekk-kodebase`. Den er laget fra loggbranchen `logg/refleksjonsrapport-pr-166-flettet` og tar den med. CI (`npm test`) kjører på PR-en, og den flettes ikke før prosjekteieren sier det.
+
+### Åpne punkter
+- Ingen nye. ESLint 10 står på det eksisterende punktet om ESLint i `issues.md`.
