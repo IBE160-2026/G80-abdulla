@@ -285,3 +285,4 @@ Prosjekteieren kjørte `bmad-help` og sa ja til forslaget om en språkgjennomgan
 
 ### Åpne punkter
 - Ingen nye. Valget av rettelser er gjort, og punktet er lukket i `issues.md`. Leveringen i WISEflow og spørsmålet om «delvurdering 3» står på det eksisterende punktet.
+- Kl. 14:45 skrev prosjekteieren «ja, legg til punktet om mock-modus i del 8» (funn 15). Et nytt punkt står etter demolenken i del 8. Det sier at KI-en er i mock-modus i demoen og lokalt, og at mock-modusen ikke gjør nettverkskall. Den foreslår kategori etter nøkkelord og bruker første setning som oppsummering. Den ekte modellen (`gpt-oss-20b` hos Cloudflare) krever egen nøkkel, `AI_PROVIDER=openai` og de tre `AI_*`-variablene, med henvisning til «Velge KI-leverandør (SM-5)» i README. Teksten er sjekket mot README og `features/registrering/ai/mock.ts`. Del 8 teller ikke med, så del 2–7 er fortsatt 4 970 ord.
