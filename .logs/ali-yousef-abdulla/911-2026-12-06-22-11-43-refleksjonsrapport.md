@@ -273,6 +273,15 @@ Prosjekteieren kjørte `bmad-help` og sa ja til forslaget om en språkgjennomgan
   13. 7.2: lærdommen om testpakken sier ikke hva som skulle vært gjort annerledes. CI på PR-er kom 22. november, samme dag som den siste storyen.
   14. 7.4 og loggene spriker (tatt opp før).
   15. Del 8: at KI-en i demoen er i mock-modus, står i README, men ikke i rapporten.
+- Prosjekteieren kjørte `bmad-help` (uendret status) og skrev så «rett funn 1 og 2». Tallene ble telt på nytt før endringen:
+  - Commits: 664 totalt, 155 merge, 302 logg og 207 med innhold, hvorav 2 bare endret `.logs/`.
+  - PR-er: 152 flettet, hvorav 44 logg-PR-er.
+  - Linjer: 6 947 med kode og 14 782 med tester.
+
+  Endringene i rapporten:
+  - 2.2 er delt i to setninger og sier nå «Per 15. desember har `main` over 200 commits med kode og dokumentasjon og over 100 flettede pull requests med innhold, i tillegg til rundt 300 commits og over 40 pull requests med bare øktlogger.»
+  - 4.3 sier nå «rundt 7 000 linjer kode, rundt 15 000 linjer testkode med over 1 600 automatiske tester og over 200 commits med kode og dokumentasjon».
+  - Del 2–7 er 4 970 ord, og linjen «Ordantall» er endret fra «Ca. 4 900» til «Ca. 4 970».
 
 ### Åpne punkter
 - Ingen nye. Valget av rettelser er gjort, og punktet er lukket i `issues.md`. Leveringen i WISEflow og spørsmålet om «delvurdering 3» står på det eksisterende punktet.
