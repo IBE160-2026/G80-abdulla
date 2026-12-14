@@ -338,3 +338,11 @@ Prosjekteieren kjørte `bmad-help` og sa ja til forslaget om en språkgjennomgan
   - 6.2: «Siden også reviewerne var KI …» er fjernet. Det står i 3.3 og 4.4.
 
   Del 2–7 er nå 4 918 ord, eller 4 984 med overskriftene. Sikkerhetskopi i scratchpad: `Refleksjonsrapport-backup-før-3-3.md`. 4.1 er ikke endret. Eksempelet der må komme fra prosjekteieren selv.
+- Kl. 15:28 ba prosjekteieren om å finne ekte hendelser i loggene til 4.1. Søkt i øktene, KI-loggen og beslutningsloggene, og ingenting er endret i rapporten. Kandidatene:
+  1. AD-1 (6. november, prosjekteierens valg av alternativ A): databasen eier reglene med RLS, og pgTAP viste 9. november at heller ikke forfatteren ser bildet til en skjult rapport.
+  2. SM-5 (10.–18. november): de første kjøringene ga `http_401` fordi `.env.groq` hadde en plassholder som nøkkel. `gpt-oss-20b` ga ett ugyldig svar før adapteren ble endret. Appen validerer alle svar og gir «ingen forslag» etter 5 s.
+  3. PR #119: testen for `updateSession` viste at et kast fra `getClaims()` ga 500 på alle sider. Dette er allerede nevnt i 4.1 under «Kvalitet på koden».
+  4. 23. november spurte prosjekteieren «hvorfor er supabase er blokkert i prosjektet ?». KI forklarte at det er programkontrollen i Windows som blokkerer `supabase.exe` ut fra filbanen.
+  5. 19. november ba prosjekteieren om en SVG-figur og «forklar hvorfor vi gjør dette steget» om epics, stories og sprint.
+
+  Hva prosjekteieren lærte, må prosjekteieren skrive selv.
