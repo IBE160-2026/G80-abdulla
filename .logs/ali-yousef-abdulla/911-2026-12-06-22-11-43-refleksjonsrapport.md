@@ -296,3 +296,12 @@ Prosjekteieren kjørte `bmad-help` og sa ja til forslaget om en språkgjennomgan
   - «Over 1 600 tester» i 4.3 regner ikke med pgTAP (245), selv om pgTAP er med i de rundt 15 000 linjene testkode. Med pgTAP er det over 1 800.
 
   Det viktigste som gjenstår fra før, er SM-5-resultatet og begrensningene. For å få dem inn uten å gå over 5 000 ord må noe kortes: setningen om «18 stories» som står to ganger, og overlappet mellom 6.3 og 7.3.
+- Prosjekteieren ba om å rette 5.2, 7.2 og 4.3 og å legge inn SM-5-resultatet og begrensningene, med kortinger i 2.4 og 6.3. Det er gjort. Tallene er sjekket i repoet først: Claude er medforfatter på 519 av 524 commits som ikke er flettinger, CI har 1 868 tester inkludert pgTAP, og de tre punktene om begrensninger står fortsatt åpne i `issues.md`. Sikkerhetskopi før endringene ligger i scratchpad: `Refleksjonsrapport-backup-før-sm5.md`. Endringene:
+  - 5.2: «over 500 commits, nesten alle utenom flettingene».
+  - 7.2: «committet oftere fra starten».
+  - 4.3: «over 1 800 automatiske tester».
+  - 4.4: en setning om SM-5 (19 av 20 i begge kjøringene, kravet var 16, litt over 1 s i snitt) og et nytt avsnitt om begrensningene: ingen ekte brukere, ingen samtaler med studenter eller ansatte, README ikke prøvd av andre, ikke kjørt på macOS og ikke prøvd med et ekte mobilbilde.
+  - 2.4: «Alle 18 stories ble bygd …» er fjernet (det står i 4.1), avsnittet om promptene fra før 6. november er kortet, og «Her beskrives hovedlinjene.» er fjernet.
+  - 6.3: anbefalingene handler nå om utviklingsprosessen (CI som krav før fletting, beslutningslogger, prøve antakelser og sjekke funn fra KI-review) og overlapper ikke lenger 7.3. Første avsnitt er kortet med tre ord.
+
+  Del 2–7 har 4 995 ord med `word_metrics.py`, og «Ordantall» er endret til «Ca. 4 995». En telling som Word gjør det, med overskriftene, gir rundt 5 060, og uten overskrifter rundt 4 965. Funn 1, 2, 3, 5, 12 og 15 er nå rettet, og 9 gjenstår.
