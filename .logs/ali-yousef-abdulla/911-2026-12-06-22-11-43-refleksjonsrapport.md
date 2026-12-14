@@ -257,6 +257,22 @@ Prosjekteieren kjørte `bmad-help` og sa ja til forslaget om en språkgjennomgan
   2. Anbefalingene i 6.3 og 7.3 er nesten den samme lista. Malen ber om anbefalinger begge steder, så de kan skilles: 6.3 kan handle om utviklingsprosesser, og 7.3 om råd til studenter.
   3. Setningen om at alle 18 stories ble bygd 7.–22. november, står både i 2.4 og 4.1.
   Fra før: spriket mellom 7.4 og loggene, og at 5.1 og 5.4 er generelle og uten kilder.
+- Kl. 13:40: prosjekteieren kjørte `bmad-help`, og statusen var uendret. Prosjekteieren sa så ja til en adversarial review. `bmad-review` er kjørt med bare adversarial-linsen på rapporten. Påstandene er sjekket mot repoet, og ingenting er endret i rapporten. Det ble 15 funn:
+  1. 2.2 og 4.3: av 664 commits på `main` er 302 «Logg:»-commits og 155 merge-commits, så bare 207 er kode og dokumentasjon. 44 av 152 flettede PR-er er rene logg-PR-er. «Over 600 commits» i 4.3 overdriver derfor mengden arbeid. Rettelsen fra «rundt» til «over» i dag ble anbefalt uten at dette ble sjekket.
+  2. 4.3: av «cirka 21 400 linjer kode» er rundt 14 800 tester og rundt 6 900 appkode.
+  3. SM-5 er ikke nevnt: `gpt-oss-20b` traff 19 av 20, alle 20 var gyldige, og snittet var cirka 1,1–1,2 s. Testsettet var 20 oppdiktede tekster.
+  4. 4.2: oppsummeringene fra KI-en i appen ble vurdert av Claude, ikke av et menneske.
+  5. Begrensningene mangler: ingen ekte brukere, ingen samtaler, README er ikke prøvd av en annen person, `npm test` er ikke prøvd på macOS, og et ekte mobilbilde er ikke prøvd.
+  6. 3.3 og lærdom 2 i 7.1: det finnes ikke noe eksempel på en kort prompt som ble misforstått. Det er heller ikke funnet i `ki-logg.md`.
+  7. 4.1 «Læring og forståelse» er generell.
+  8. 4.2: store deler av rapporten er skrevet av KI. Derfor bør de viktigste vurderingene stå med prosjekteierens egne ord.
+  9. 5.5: 10 av de 15 tegnene var prefikset `sb_secret_`, og nøkkelen ble rotert 11 dager senere. Ingen av delene er forklart.
+  10. 6.1: påstanden om «unødvendig lang kode» har ikke noe eksempel. `getViewer` i 3.3 kan brukes.
+  11. 6.2: «eksempler fra undervisningen» kan ikke etterprøves.
+  12. Anbefalingene i 6.3 og 7.3 er nesten like.
+  13. 7.2: lærdommen om testpakken sier ikke hva som skulle vært gjort annerledes. CI på PR-er kom 22. november, samme dag som den siste storyen.
+  14. 7.4 og loggene spriker (tatt opp før).
+  15. Del 8: at KI-en i demoen er i mock-modus, står i README, men ikke i rapporten.
 
 ### Åpne punkter
 - Ingen nye. Valget av rettelser er gjort, og punktet er lukket i `issues.md`. Leveringen i WISEflow og spørsmålet om «delvurdering 3» står på det eksisterende punktet.
