@@ -363,3 +363,4 @@ Prosjekteieren kjørte `bmad-help` og sa ja til forslaget om en språkgjennomgan
   - Claude er medforfatter på 543 av 548.
 
   Loggarbeidet i dag har gjort «rundt 300 commits og over 40 pull requests med bare øktlogger» for lavt. Forslaget er «over 300 commits og over 50 pull requests», uten nye ord. Ingenting er endret i rapporten.
+- Prosjekteieren sa ja til å rette tallene i 2.2. Tallene ble talt på nytt rett før endringen: 344 logg-commits og 55 logg-PR-er. 2.2 sier nå «i tillegg til over 300 commits og over 50 pull requests med bare øktlogger». Ordantallet er uendret, 4 920 ord. Sikkerhetskopi i scratchpad: `Refleksjonsrapport-backup-før-tall-2-2.md`.
