@@ -46,3 +46,9 @@ Prosjekteieren skrev: «Siden kodebase teller 70 % av karakteren, så ville jeg 
 
 ### Åpne punkter
 - Ingen nye. ESLint 10 står på det eksisterende punktet om ESLint i `issues.md`.
+- Kl. 14:40 ba prosjekteieren om en ny sjekk av koden («sjekk om det er feil i koder nå»). Ingen feil ble funnet, og ingenting er endret:
+  - Koden er uendret: utenom `.logs/` er `origin/main` identisk med `683e36e`, der hele CI-kjøringen var grønn i dag (enhetstester, pgTAP, db-tester og Playwright).
+  - Lokalt: `npm run lint` og `npx tsc --noEmit` gikk uten feil, og `npm run test:unit` ga 96 filer og 1 233 tester bestått, uten typefeil.
+  - `npm audit` fant 0 sårbarheter.
+  - Vercel-bygget av `22178e3` er grønt.
+  - Demoen svarer: `/` og `/auth/login` gir 200, og `/rapporter/ny` gir 307 (omdirigering til innlogging).
