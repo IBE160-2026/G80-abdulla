@@ -31,6 +31,7 @@ Prosjekteieren skrev: «Siden kodebase teller 70 % av karakteren, så ville jeg 
   - Playwright: 337 tester.
   - Vercel var også grønn.
 - PR-en ble flettet 2026-12-14 kl. 12:20 (merge-commit `a398d93`). `fix/sluttsjekk-kodebase` og den flettede loggbranchen `logg/refleksjonsrapport-pr-166-flettet` er slettet lokalt og på GitHub. Denne linjen ligger på `logg/sluttsjekk-kodebase-pr-167-flettet` og venter til neste PR med reelt innhold.
+- Prosjekteieren skrev «lag PR for loggbranchen». PR [#168](https://github.com/IBE160-2026/G80-abdulla/pull/168) er opprettet mot `main` med `gh pr create`. Den inneholder linjen om at #167 er flettet, og rettelsen til «over 600 commits» i rapporten. Den flettes ikke før prosjekteieren sier «flett PR #168».
 
 ### Åpne punkter
 - Ingen nye. ESLint 10 står på det eksisterende punktet om ESLint i `issues.md`.
