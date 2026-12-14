@@ -252,6 +252,11 @@ Prosjekteieren kjørte `bmad-help` og sa ja til forslaget om en språkgjennomgan
 - Ny tilbakemelding kl. 12:33. Rapporten var ikke endret etter rettelsen kl. 12:21, så det var ingen nye funn. Tallene stemmer fortsatt: `main` har 648 commits (over 600), 148 flettede PR-er (over 130) og 492 commits med Claude som medforfatter (over 420). CI kjørte i dag 1 868 tester med pgTAP og 1 623 uten (over 1 600), og demoen svarte 200. Rapporten er klar til levering.
 - Ny tilbakemelding kl. 12:41. Rapporten var fortsatt ikke endret etter kl. 12:21, og det var ingen nye filer i mappen. Ingen nye funn.
 - Ny tilbakemelding kl. 12:45. Rapporten var fortsatt uendret, så det var ingen nye funn. Prosjekteieren fikk tilbud om en adversarial review av rapporten (`bmad-review`, adversarial-linsen) som et nytt blikk fra sensors side.
+- Ny tilbakemelding kl. 12:49. Rapporten var uendret, så den ble lest kritisk som sensor, med malen (`Downloads\reflection-report-template.md`) som grunnlag. Rapporten kan leveres som den er. Det som ikke var tatt opp før, er forslag og ikke ført inn:
+  1. «Læring og forståelse» i 4.1 er det mest generelle avsnittet og har ingen konkrete eksempler. Det trenger prosjekteierens eget eksempel.
+  2. Anbefalingene i 6.3 og 7.3 er nesten den samme lista. Malen ber om anbefalinger begge steder, så de kan skilles: 6.3 kan handle om utviklingsprosesser, og 7.3 om råd til studenter.
+  3. Setningen om at alle 18 stories ble bygd 7.–22. november, står både i 2.4 og 4.1.
+  Fra før: spriket mellom 7.4 og loggene, og at 5.1 og 5.4 er generelle og uten kilder.
 
 ### Åpne punkter
 - Ingen nye. Valget av rettelser er gjort, og punktet er lukket i `issues.md`. Leveringen i WISEflow og spørsmålet om «delvurdering 3» står på det eksisterende punktet.
