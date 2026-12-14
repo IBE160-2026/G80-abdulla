@@ -53,3 +53,4 @@ Prosjekteieren skrev: «Siden kodebase teller 70 % av karakteren, så ville jeg 
   - Vercel-bygget av `22178e3` er grønt.
   - Demoen svarer: `/` og `/auth/login` gir 200, og `/rapporter/ny` gir 307 (omdirigering til innlogging).
 - Prosjekteieren skrev «lag PR for loggbranchen». PR [#174](https://github.com/IBE160-2026/G80-abdulla/pull/174) er opprettet mot `main`. Den inneholder linjen om at #173 er flettet og den nye kodekontrollen. Den flettes ikke før prosjekteieren sier «flett PR #174».
+- Prosjekteieren skrev «flett PR #174». PR-en var `MERGEABLE`, og Vercel var grønn. CI hoppes over fordi PR-en bare endrer `.logs/**`. Den ble flettet med `gh pr merge 174 --merge --delete-branch` (2026-12-14 kl. 14:41, merge-commit `e3ff36f`), og branchen `logg/sluttsjekk-kodebase-pr-173-flettet` er slettet. Denne linjen ligger på `logg/sluttsjekk-kodebase-pr-174-flettet` og venter til neste PR med reelt innhold.
