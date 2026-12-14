@@ -352,3 +352,8 @@ Prosjekteieren kjørte `bmad-help` og sa ja til forslaget om en språkgjennomgan
     - 2.2 sier «Etter hver økt ble det skrevet en øktlogg og en oppføring i KI-loggen». KI-loggen sier selv at oppføringene «stort sett [er] skrevet samlet i etterkant fra øktloggene».
     - Sitatet «hvor står liken til appen» i 3.3 er ikke merket som ordrett, så skrivefeilen kan se ut som en feil i rapporten.
   - Fra før gjenstår eksempelet i 4.1, som prosjekteieren skriver selv, «eksempler fra undervisningen» i 6.2, som prosjekteieren må bekrefte, nøkkelhendelsen i 5.5 og 7.4.
+- Prosjekteieren sa ja til å rette 2.2 og 3.3, og begge er rettet:
+  - 2.2 sier nå «Etter hver økt ble det skrevet en øktlogg, og KI-loggen ble skrevet ut fra øktloggene. Større valg ble ført i beslutningsloggene.» Det stemmer med det KI-loggen selv sier om at den er skrevet i etterkant.
+  - I 3.3 står det nå «skrev jeg ordrett «hvor står liken til appen»», slik at skrivefeilen er merket som sitat.
+
+  Del 2–7 er 4 920 ord, eller 4 986 med overskrifter. «Ordantall: Ca. 4 920» stemmer fortsatt. Sikkerhetskopi i scratchpad: `Refleksjonsrapport-backup-før-2-2.md`. Det som gjenstår, er eksempelet i 4.1, som prosjekteieren skriver selv, og «eksempler fra undervisningen» i 6.2, som prosjekteieren må bekrefte.
