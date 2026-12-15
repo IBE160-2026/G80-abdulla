@@ -28,11 +28,10 @@ export const metadata: Metadata = {
  * brukeren er moderator (Story 4.1). Siden leser den etter rapporten, så en
  * 404 gir ingen egne kall fra siden. `RootLayout` leser den uansett på hver
  * forespørsel, og `getViewer` er i `cache()`, så kallet deles. Siden setter
- * sammen slicene: `ReportDetail`
- * (rapporter) får `ConfirmSection` (bekreftelser) og, bare for moderatoren,
- * `StatusPanel` (moderering) som `children`, med status og `hidden` (Story
- * 4.2). Panelet er bare grensesnittet: databasen avgjør hvem som kan endre
- * status og skjule.
+ * sammen slicene: `ReportDetail` (rapporter) får `ConfirmSection`
+ * (bekreftelser) og, bare for moderatoren, `StatusPanel` (moderering) som
+ * `children`, med status og `hidden` (Story 4.2). Panelet er bare
+ * grensesnittet: databasen avgjør hvem som kan endre status og skjule.
  */
 export default async function ReportPage({
   params,

@@ -17,14 +17,16 @@ import { cn } from "@/shared/lib/utils";
 
 /**
  * Telleren «N har sett dette» og bekreftknappen på detaljsiden (FR-7, Story
- * 3.3, UX-DR14). Knappen har fem tilstander (`features/bekreftelser/confirm-state.ts`): en
- * besøkende sendes til innlogging og tilbake hit, mens «Skjult rapport»,
- * «Din rapport» og «Du har sett dette ✓» er deaktiverte.
+ * 3.3, UX-DR14). Knappen har fem tilstander
+ * (`features/bekreftelser/confirm-state.ts`): en besøkende sendes til
+ * innlogging og tilbake hit, mens «Skjult rapport», «Din rapport» og «Du har
+ * sett dette ✓» er deaktiverte.
  *
  * Trykk: telleren går opp med én og knappen blir «Du har sett dette ✓» med en
  * gang. Når svaret kommer, erstattes tallet av serverens `seen_count`. En feil
- * setter telleren og knappen tilbake og viser meldingen fra `shared/lib/errors.ts` som
- * toast, unntatt `already_confirmed`, som gir «Du har sett dette ✓» uten toast.
+ * setter telleren og knappen tilbake og viser meldingen fra
+ * `shared/lib/errors.ts` som toast, unntatt `already_confirmed`, som gir «Du
+ * har sett dette ✓» uten toast.
  *
  * De deaktiverte tilstandene bruker `aria-disabled`, ikke `disabled`, så
  * knappen beholder fokus når den blir «Du har sett dette ✓» etter trykket.

@@ -26,7 +26,6 @@ export const IMAGE_MESSAGES = {
 
 export type ImageProblem = keyof typeof IMAGE_MESSAGES;
 
-/** Teksten under «Legg til bilde» (UX-DR10). */
 /**
  * Statusteksten mens et bilde leses og gjøres mindre i skjemaet (beslutningen
  * 2026-11-29). Vises bare når det tar mer enn `IMAGE_RESIZING_DELAY_MS`.
@@ -34,8 +33,14 @@ export type ImageProblem = keyof typeof IMAGE_MESSAGES;
 export const IMAGE_RESIZING_TEXT = "Gjør bildet mindre …";
 export const IMAGE_RESIZING_DELAY_MS = 300;
 
+/** Teksten under «Legg til bilde» (UX-DR10). */
 export const IMAGE_HINT =
   "Unngå ansikter og bilskilt på bildet. JPEG, PNG eller WebP. Store bilder gjøres mindre før de sendes.";
+
+/** Det skjemaet trenger å vite om en fil. `name` mangler for en `Blob`. */
+type ImageFileInfo = { size: number; type: string; name?: string };
+
+const IMAGE_EXTENSION = /\.(?:jpe?g|png|webp)$/i;
 
 /**
  * Sjekker fila brukeren valgte, før bildet leses og eventuelt skaleres: tom fil
@@ -54,11 +59,6 @@ export function checkImageType(file: ImageFileInfo): "empty" | "type" | null {
   if (file.type === "" && file.name && IMAGE_EXTENSION.test(file.name)) return null;
   return "type";
 }
-
-/** Det skjemaet trenger å vite om en fil. `name` mangler for en `Blob`. */
-type ImageFileInfo = { size: number; type: string; name?: string };
-
-const IMAGE_EXTENSION = /\.(?:jpe?g|png|webp)$/i;
 
 /**
  * Sjekker fila som skal sendes, etter en eventuell skalering: tom fil, type og

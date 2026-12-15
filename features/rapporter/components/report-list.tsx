@@ -2,7 +2,12 @@ import Link from "next/link";
 import { ReportCard } from "@/features/rapporter/components/report-card";
 import { Button } from "@/shared/ui/button";
 import { formatReportCount } from "@/shared/lib/format";
-import { buildListHref, hasActiveFilter, resetFilters, type ListParams } from "@/features/rapporter/list-params";
+import {
+  buildListHref,
+  hasActiveFilter,
+  resetFilters,
+  type ListParams,
+} from "@/features/rapporter/list-params";
 import type { Report } from "@/shared/supabase/types";
 
 /**
@@ -10,8 +15,8 @@ import type { Report } from "@/shared/supabase/types";
  * kortene i en `ul`. En tom liste gir tomtilstanden uten antall: «Ingen
  * rapporter matcher filteret.» med «Nullstill filter» når et filter er aktivt
  * (Story 3.1). Bare «Mine rapporter» aktiv gir «Du har ingen rapporter å
- * vise.» med «Registrer problem» (Story 3.2), ellers beskjeden om
- * at det ikke finnes rapporter ennå.
+ * vise.» med «Registrer problem» (Story 3.2), ellers beskjeden om at det ikke
+ * finnes rapporter ennå.
  */
 export function ReportList({
   reports,

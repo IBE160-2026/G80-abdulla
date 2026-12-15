@@ -23,11 +23,11 @@ function entryFrom(): string | undefined {
  * «←» i topplinja på detaljsiden, 404-siden for en rapport og skjemaet, alle
  * på /rapporter/<én del> (beslutningen om topplinja i Story 1.5, rettet i
  * Epic 3 retro 15). Appens egen 404 for ukjente URL-er har den ikke. Er siden
- * før lista, går
- * lenken ett steg tilbake i historikken, som nettleserens tilbakeknapp, så
- * rulleposisjonen og filtrene i URL-en blir bevart. I alle andre tilfeller
- * går den til lista: en delt lenke, et bokmerke, en ny fane, innloggingen og
- * skjemaet etter innsending. Uten JavaScript er den en vanlig lenke til `/`.
+ * før lista, går lenken ett steg tilbake i historikken, som nettleserens
+ * tilbakeknapp, så rulleposisjonen og filtrene i URL-en blir bevart. I alle
+ * andre tilfeller går den til lista: en delt lenke, et bokmerke, en ny fane,
+ * innloggingen og skjemaet etter innsending. Uten JavaScript er den en vanlig
+ * lenke til `/`.
  *
  * Hver historikkoppføring får sin egen dybde, `localfixDepth` i
  * `history.state`: 0 for den første siden i appen og forrige dybde + 1 for

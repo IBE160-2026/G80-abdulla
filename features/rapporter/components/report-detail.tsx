@@ -19,8 +19,8 @@ import { HiddenBadge } from "./hidden-badge";
  * vises hele (`object-contain` på `bg-muted`), så ingenting av problemet
  * kuttes bort. Boksen har fast forhold 4:3 (`aspect-[4/3]`), så plassen er satt
  * av før bildet er lastet, og teksten under flytter seg ikke (beslutningen
- * 2026-11-29). Bilder med et annet forhold får grå kanter. Margen er 8 px over og 12 px under, som `.photo` i
- * `detalj.html`.
+ * 2026-11-29). Bilder med et annet forhold får grå kanter. Margen er 8 px over
+ * og 12 px under, som `.photo` i `detalj.html`.
  *
  * Telleren «N har sett dette» og bekreftknappen (Story 3.3, FR-7) kommer som
  * `children` og står sist. Siden i `app/` setter inn `ConfirmSection` fra

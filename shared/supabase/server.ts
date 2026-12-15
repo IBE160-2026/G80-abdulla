@@ -4,9 +4,9 @@ import { publicEnv } from "@/shared/lib/env";
 import type { Database } from "./types";
 
 /**
- * Especially important if using Fluid compute: Don't put this client in a
- * global variable. Always create a new client within each function when using
- * it.
+ * Serverklienten med brukerens sesjon fra informasjonskapslene. Lag en ny
+ * klient i hver funksjon som bruker den, aldri en global variabel (Fluid
+ * compute på Vercel deler prosessen mellom forespørsler).
  */
 export async function createClient() {
   const cookieStore = await cookies();
@@ -26,9 +26,8 @@ export async function createClient() {
               cookieStore.set(name, value, options),
             );
           } catch {
-            // The `setAll` method was called from a Server Component.
-            // This can be ignored if you have proxy refreshing
-            // user sessions.
+            // setAll ble kalt fra en Server Component, som ikke kan sette
+            // informasjonskapsler. Det går bra, fordi proxy.ts fornyer sesjonen.
           }
         },
       },

@@ -62,9 +62,9 @@ export async function suggestReport(
  * noen kan lese den (ingen DELETE-policy, utsatt i AD-9). Et `image_path` fra
  * klienten ignoreres.
  *
- * Feil oversettes i `shared/lib/errors.ts`. Bare feilkoden logges, med «createReport»
- * foran så linjen kan spores, aldri rapporttekst eller e-post, og tekst fra
- * databasen når aldri brukeren.
+ * Feil oversettes i `shared/lib/errors.ts`. Bare feilkoden logges, med
+ * «createReport» foran så linjen kan spores, aldri rapporttekst eller e-post,
+ * og tekst fra databasen når aldri brukeren.
  */
 export async function createReport(
   input: unknown,

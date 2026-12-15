@@ -9,8 +9,8 @@ export async function updateSession(request: NextRequest) {
     request,
   });
 
-  // With Fluid compute, don't put this client in a global environment
-  // variable. Always create a new one on each request.
+  // En ny klient for hver forespørsel, aldri en global variabel (Fluid compute
+  // på Vercel deler prosessen mellom forespørsler).
   const supabase = createServerClient(
     publicEnv.NEXT_PUBLIC_SUPABASE_URL,
     publicEnv.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
@@ -34,12 +34,9 @@ export async function updateSession(request: NextRequest) {
     },
   );
 
-  // Do not run code between createServerClient and
-  // supabase.auth.getClaims(). A simple mistake could make it very hard to debug
-  // issues with users being randomly logged out.
-
-  // IMPORTANT: If you remove getClaims() and you use server-side rendering
-  // with the Supabase client, your users may be randomly logged out.
+  // Ingen kode mellom createServerClient og getClaims(), og getClaims() må
+  // ikke fjernes: uten den fornyes ikke sesjonen, og brukere kan bli logget ut
+  // tilfeldig (advarselen fra Supabase sin startpakke).
   //
   // `getClaims` gir `AuthError` som data, også når nøklene (JWKS) ikke kan
   // hentes: nettverksfeil, 5xx og ugyldig JSON kom som data da det ble prøvd
@@ -56,18 +53,9 @@ export async function updateSession(request: NextRequest) {
     console.error(`Kunne ikke fornye sesjonen (${name}).`);
   }
 
-  // IMPORTANT: You *must* return the supabaseResponse object as it is.
-  // If you're creating a new response object with NextResponse.next() make sure to:
-  // 1. Pass the request in it, like so:
-  //    const myNewResponse = NextResponse.next({ request })
-  // 2. Copy over the cookies, like so:
-  //    myNewResponse.cookies.setAll(supabaseResponse.cookies.getAll())
-  // 3. Change the myNewResponse object to fit your needs, but avoid changing
-  //    the cookies!
-  // 4. Finally:
-  //    return myNewResponse
-  // If this is not done, you may be causing the browser and server to go out
-  // of sync and terminate the user's session prematurely!
-
+  // `supabaseResponse` må returneres som den er, med informasjonskapslene
+  // setAll har satt. Et nytt svar fra NextResponse.next() må få `request` og
+  // kopiere kapslene over, ellers kommer nettleseren og serveren ut av takt, og
+  // sesjonen kan avsluttes for tidlig.
   return supabaseResponse;
 }

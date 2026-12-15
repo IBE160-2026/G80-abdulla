@@ -4,10 +4,10 @@ import { IMAGE_MAX_BYTES, MAX_IMAGE_PIXELS } from "@/shared/lib/limits";
 
 // Behandlingen av et bilde på serveren (Story 2.4, AD-9, P-1). Bare for
 // Server Actions: `sharp` er en native pakke, og komponenter importerer ikke
-// denne filen (vakt i features/registrering/components/report-form.test.ts). `sharp` lastes først
-// når et bilde skal behandles, så en maskin der pakken ikke lar seg laste (for
-// eksempel blokkert av programkontroll), bare mister bildene og ikke hele
-// `actions.ts`: rapporter uten bilde virker som før.
+// denne filen (vakt i features/registrering/components/report-form.test.ts).
+// `sharp` lastes først når et bilde skal behandles, så en maskin der pakken
+// ikke lar seg laste (for eksempel blokkert av programkontroll), bare mister
+// bildene og ikke hele `actions.ts`: rapporter uten bilde virker som før.
 
 export type PreparedImage = {
   bytes: Buffer;

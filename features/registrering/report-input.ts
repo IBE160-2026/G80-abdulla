@@ -89,8 +89,7 @@ export type ReportInputResult =
 /**
  * Trimmer og validerer en ny rapport. Felt utenom de tre og den valgfrie
  * oppsummeringen (for eksempel `author_id` eller `status`) fjernes og sendes
- * aldri videre. Ved feil gir
- * den første feilmeldingen for hvert felt.
+ * aldri videre. Ved feil gir den første feilmeldingen for hvert felt.
  */
 export function parseReportInput(raw: unknown): ReportInputResult {
   const input = raw !== null && typeof raw === "object" ? raw : {};
