@@ -28,7 +28,6 @@ export type Database = MergeDeep<
 
 export type ReportCategory = Database["public"]["Enums"]["report_category"];
 export type ReportStatus = Database["public"]["Enums"]["report_status"];
-export type UserRole = Database["public"]["Enums"]["user_role"];
 
 /**
  * En rad fra visningen reports_with_counts, med alle kolonnene. Har author_id
