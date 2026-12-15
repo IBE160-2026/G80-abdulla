@@ -4,7 +4,7 @@ Logg over hvordan KI (Claude Code med BMAD-skills) er brukt i prosjektet. Hver �
 
 **Verktøy:** Claude Code (CLI) med BMAD-skillene `bmad-product-brief`, `bmad-prd` og `bmad-ux` (september og oktober), og fra 28. oktober også `bmad-deep-recon`, `bmad-architecture`, `bmad-create-epics-and-stories`, `bmad-sprint-planning`, `bmad-build`, `bmad-code-review`, `bmad-review`, `bmad-walkthrough`, `bmad-retrospective`, `bmad-advanced-elicitation` og `bmad-help`, designskillen Impeccable og prosjektskillen `sesjonslogg`. Hver økt er også logget i [.logs/ali-yousef-abdulla/](../.logs/ali-yousef-abdulla/), og oppføringene under lenker dit.
 
-**Hvem som har skrevet loggen:** KI (Claude Code) har skrevet oppføringene, og jeg har bestemt formatet og godkjent hver PR før den ble flettet. Oppføringene for 2026-09-18 og 2026-10-11 ble skrevet 2026-10-11 (PR #1). Resten er stort sett skrevet samlet i etterkant fra øktloggene i `.logs/`: 2026-10-28 til 2026-11-26 ble skrevet 2026-11-27 (PR #120), 2026-11-29 til 2026-12-06 ble skrevet 2026-12-06 (PR #138), som jeg godkjente uten endringer, seksjonen for 2026-12-06 til 2026-12-11 ble skrevet 2026-12-11, og den siste seksjonen ble skrevet 2026-12-14. Oppføringene for 2026-11-27 ble skrevet samme dag, bortsett fra retroen, som ble skrevet 2026-11-29.
+**Hvem som har skrevet loggen:** KI (Claude Code) har skrevet oppføringene, og jeg har bestemt formatet og godkjent hver PR før den ble flettet. Oppføringene for 2026-09-18 og 2026-10-11 ble skrevet 2026-10-11 (PR #1). Resten er stort sett skrevet samlet i etterkant fra øktloggene i `.logs/`: 2026-10-28 til 2026-11-26 ble skrevet 2026-11-27 (PR #120), 2026-11-29 til 2026-12-06 ble skrevet 2026-12-06 (PR #138), som jeg godkjente uten endringer, seksjonen for 2026-12-06 til 2026-12-11 ble skrevet 2026-12-11, seksjonen for 2026-12-11 til 2026-12-14 ble skrevet 2026-12-14, og den siste seksjonen ble skrevet 2026-12-15. Oppføringene for 2026-11-27 ble skrevet samme dag, bortsett fra retroen, som ble skrevet 2026-11-29.
 
 **Prompts:** «Ba om» er et referat av det jeg ba om. Der det står «ordrett», er det mine egne ord fra Claude Code-øktene, med skrivefeilene. Øktfilene finnes bare fra 2026-11-06, så promptene fra september og oktober kan ikke siteres ordrett.
 
@@ -585,3 +585,23 @@ PR #134 (`de42bbc`).
 **Jeg bestemte:** hvilke funn som skulle tas inn. KI rettet tallene, la inn SM-5-resultatet, begrensningene og mock-modusen i demoen, og kortet teksten for å holde ordgrensen. Funnene som krever mine egne erfaringer, er ikke skrevet av KI.
 
 **Detaljer:** [refleksjonsrapport](../.logs/ali-yousef-abdulla/911-2026-12-06-22-11-43-refleksjonsrapport.md).
+
+---
+
+## 2026-12-15: Rydding av koden
+
+### Rydding av kodebasen
+**Ba om:** En ny sjekk av all koden på fristdagen: rydde koden og se om noe var feil eller uryddig.
+
+**KI gjorde:** Leste all produksjonskode i `app/`, `features/`, `shared/` og rotfilene, og kjørte ESLint, typesjekken, enhetstestene og `next build`. Fant ingen feil i hva appen gjør, men fem ting som var rotete:
+- `next build` hadde siden 29.11. advart om at `instrumentation.ts` bruker `process.exit`, som Edge-kjøretiden ikke har. Ingen hadde lagt merke til det. KI la Node-koden i en egen gren, og bygget med den gamle fila viste at advarselen da kom tilbake.
+- To like kopier av `FieldError`, én i `auth` og én i `registrering`. Etter AD-16 skal slik kode ligge i `shared/`, så komponenten ble flyttet til `shared/ui/`.
+- `queries.ts` logget feilkoden uten å si hvilken funksjon den kom fra.
+- Typen `UserRole` ble ikke brukt noe sted.
+- Kommentarene: de fra startpakken var på engelsk, én sto over feil konstant, og 15 filer hadde linjeskift midt i setninger.
+
+Alt ble rettet i PR #194 (`65c60cf`) uten å endre hva appen gjør. CI var grønn med 1 233 enhetstester, 245 pgTAP-tester, 53 databasetester og 337 Playwright-tester.
+
+**Jeg bestemte:** at PR #194 skulle flettes når CI var grønn, og at økten skulle inn i KI-loggen.
+
+**Detaljer:** [rydding-kodebase](../.logs/ali-yousef-abdulla/906-2026-12-15-13-16-58-rydding-kodebase.md).
