@@ -8,13 +8,12 @@ export async function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     /*
-     * Match all request paths except:
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
+     * Alle stier unntatt:
+     * - _next/static (statiske filer)
+     * - _next/image (bildeoptimereren)
+     * - favicon.ico
      * - manifest.webmanifest (PWA-manifestet)
-     * - images - .svg, .png, .jpg, .jpeg, .gif, .webp
-     * Feel free to modify this pattern to include more paths.
+     * - bilder: .svg, .png, .jpg, .jpeg, .gif og .webp
      */
     "/((?!_next/static|_next/image|favicon.ico|manifest.webmanifest|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],

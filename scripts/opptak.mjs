@@ -1,8 +1,9 @@
 // Lager skjermopptaket av kjerneflyten (Story 4.3), reserven i README for den
 // som ikke får startet Docker: docs/skjermbilder/kjerneflyt.webm. Den viser en
 // del av flyten i e2e/core-flow.spec.ts (AD-15), med mus i stedet for tastatur,
-// i sakte tempo og uten tale, med en tekstlinje nederst som sier hva som skjer. Elementet som trykkes,
-// rammes inn rett før trykket. Opptaket er 1280 × 720 og under 3 minutter.
+// i sakte tempo og uten tale, med en tekstlinje nederst som sier hva som
+// skjer. Elementet som trykkes, rammes inn rett før trykket. Opptaket er
+// 1280 × 720 og under 3 minutter.
 //
 // Appen må kjøre med seed-dataene og med KI i mock-modus (standard i
 // .env.example). Skriptet starter ikke appen, kaller ikke Supabase CLI og er

@@ -9,11 +9,13 @@ import { configDefaults, defineConfig } from "vitest/config";
 //   playwright.config.test.ts (AD-15) og av dette oppsettet i
 //   vitest.config.test.ts. Trenger ikke Supabase.
 //   `npm run test:unit`.
-// - db: tester mot lokal Supabase (features/**/*.db.test.ts og shared/**/*.db.test.ts), kjørt av
-//   `npm run test:db` etter `db reset` og pgTAP.
+// - db: tester mot lokal Supabase (features/**/*.db.test.ts og
+//   shared/**/*.db.test.ts), kjørt av `npm run test:db` etter `db reset` og
+//   pgTAP.
 // - sm5: SM-5-kjøringen (evals/sm5/*.eval.ts, Story 2.5). Sender testsettet
-//   gjennom features/registrering/ai til leverandøren i .env (mock som standard), og er ikke en del
-//   av `npm test`. `npm run eval:sm5`; `-- --mode groq` leser i tillegg
+//   gjennom features/registrering/ai til leverandøren i .env (mock som
+//   standard), og er ikke en del av `npm test`. `npm run eval:sm5`;
+//   `-- --mode groq` leser i tillegg
 //   .env.groq (finnes ikke fila, stopper kjøringen). Vites `loadEnv` leser
 //   .env, .env.local, .env.<modus> og .env.<modus>.local (modus er `test` uten
 //   `--mode`), så en glemt .env.local kan endre leverandøren som måles. Bare

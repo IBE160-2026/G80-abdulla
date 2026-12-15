@@ -282,7 +282,7 @@ localfix/
     bekreftelser/       # bekreftknappen, actions.ts (confirmReport) og confirm-state.ts
     moderering/         # status og skjuling (Story 4.1 og 4.2): actions.ts (setReportStatus, setReportHidden) og status-steps.ts
   shared/               # det mer enn én slice bruker, uten kunnskap om noen slice (AD-16)
-    ui/                 # shadcn/ui
+    ui/                 # shadcn/ui og field-error (feilmeldingen under et felt i skjemaene)
     layout/             # site-header (tar innholdet til høyre som slot) og back-link
     report/             # labels.ts (norske visningsnavn for enum-verdier), status-badge og report-id.ts
     supabase/           # server (cookie-sesjon), client (kun innlogging), auth.ts (getViewer, requireUser), proxy.ts, images.ts, database.types.ts, types.ts (radtyper for visningen)

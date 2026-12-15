@@ -42,9 +42,9 @@ const TAG = /<\/?[a-zA-Z!][^>]*(?:>|$)/g;
 /**
  * Oppsummeringen som ren tekst: HTML-tagger fjernes, mellomrom trimmes, og
  * teksten kortes til `SUMMARY_MAX` tegn (kodepunkter) og trimmes igjen, så den
- * ikke ender med mellomrom. Tom blir `null`. Bare
- * tagger som starter med en bokstav, `/` eller `!` fjernes, også en tagg som
- * ikke er lukket (til slutten av teksten). «skilt < 30 og > 50» er vanlig tekst.
+ * ikke ender med mellomrom. Tom blir `null`. Bare tagger som starter med en
+ * bokstav, `/` eller `!` fjernes, også en tagg som ikke er lukket (til slutten
+ * av teksten). «skilt < 30 og > 50» er vanlig tekst.
  */
 function cleanSummary(value: unknown): string | null {
   if (typeof value !== "string") return null;

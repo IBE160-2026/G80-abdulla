@@ -20,8 +20,8 @@ import { Card } from "@/shared/ui/card";
  * Trykk sender `setReportStatus(reportId, status, to)`. Mens endringen lagres,
  * er knappene deaktivert med `aria-disabled` (ikke `disabled`, som ville tatt
  * fokuset og sendt det til `body`, som i `hide-control.tsx`): trykk gjør
- * ingenting. Den nye statusen kommer fra serveren: handlingen
- * revaliderer detaljsiden, og nye props synkes inn under rendering, som i
+ * ingenting. Den nye statusen kommer fra serveren: handlingen revaliderer
+ * detaljsiden, og nye props synkes inn under rendering, som i
  * `confirm-section.tsx`, så statusmerket og «Sist oppdatert» over panelet
  * følger med. En feil gir en toast med meldingen fra `shared/lib/errors.ts`,
  * og ved `stale_state` viser siden statusen som gjelder nå.

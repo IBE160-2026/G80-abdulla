@@ -3,8 +3,8 @@ import { Constants } from "@/shared/supabase/database.types";
 import type { ReportCategory, ReportStatus } from "@/shared/supabase/types";
 
 // Filter og sortering i lista (Story 3.1 og 3.2, FR-6, AR-12). Tilstanden bor
-// i URL-en med kodeverdiene
-// (`?category=lighting&status=new&mine=true&sort=confirmations`).
+// i URL-en med kodeverdiene, for eksempel
+// `?category=lighting&status=new&mine=true&sort=confirmations`.
 // `parseListParams` er eneste tolkning av URL-en, og `buildListHref` eneste
 // bygger av lenker: spørringen, brikkene, `aria-pressed`, tomtilstandene og
 // lenkene lages bare fra resultatet av parseren.

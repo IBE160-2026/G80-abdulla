@@ -40,25 +40,25 @@ function toReport(row: ServerRow): Report {
 }
 
 /**
- * Logger bare feilkoden, aldri rapporttekst, og kaster feilen videre til
- * feilsiden (`app/error.tsx`).
+ * Logger bare feilkoden, med funksjonsnavnet foran som i Server Actions, aldri
+ * rapporttekst, og kaster feilen videre til feilsiden (`app/error.tsx`).
  */
-function fail(error: { code: string }, what: string): never {
+function fail(error: { code: string }, source: string, what: string): never {
   // postgrest-js setter code til "" når selve kallet feiler (nettverk).
   const code = error.code || "ukjent";
-  console.error(code);
+  console.error(source, code);
   throw new Error(`Kunne ikke hente ${what} (${code}).`);
 }
 
 /**
  * Rapportlista, filtrert på kategori, status og «Mine rapporter»
  * (`authored_by_me`) og sortert etter `params` (Story 3.1 og 3.2), lest med
- * brukerens sesjon. `newest` sorterer på
- * `created_at DESC, id DESC`, `confirmations` på `confirmation_count DESC,
- * created_at DESC, id DESC`, så likt antall gir nyeste først og `id` avgjør
- * resten. RLS bestemmer hvilke rapporter som er synlige, så her filtreres det
- * aldri på `hidden` (AR-11). `truncated` er sann når lista har nådd
- * grensen, også når det finnes nøyaktig LIST_LIMIT rapporter.
+ * brukerens sesjon. `newest` sorterer på `created_at DESC, id DESC`, og
+ * `confirmations` på `confirmation_count DESC, created_at DESC, id DESC`, så
+ * likt antall gir nyeste først og `id` avgjør resten. RLS bestemmer hvilke
+ * rapporter som er synlige, så her filtreres det aldri på `hidden` (AR-11).
+ * `truncated` er sann når lista har nådd grensen, også når det finnes
+ * nøyaktig LIST_LIMIT rapporter.
  */
 export async function listReports(params: ListParams): Promise<{
   reports: Report[];
@@ -79,7 +79,7 @@ export async function listReports(params: ListParams): Promise<{
     .order("id", { ascending: false })
     .limit(LIST_LIMIT);
 
-  if (error) fail(error, "rapportene");
+  if (error) fail(error, "listReports", "rapportene");
 
   return {
     reports: data.map(toReport),
@@ -105,7 +105,7 @@ export async function getReport(
     .eq("id", id)
     .maybeSingle();
 
-  if (error) fail(error, "rapporten");
+  if (error) fail(error, "getReport", "rapporten");
   if (!data) return null;
 
   const imageUrl =
