@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleAlert, LoaderCircle } from "lucide-react";
+import { LoaderCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
@@ -9,6 +9,7 @@ import { createReport, suggestReport } from "@/features/registrering/actions";
 import { AiTag } from "@/features/registrering/components/ai-tag";
 import { ImageField } from "@/features/registrering/components/image-field";
 import { Button } from "@/shared/ui/button";
+import { FieldError } from "@/shared/ui/field-error";
 import { Input } from "@/shared/ui/input";
 import { Label } from "@/shared/ui/label";
 import {
@@ -64,9 +65,9 @@ const FIELD =
  *
  * Bilde (Story 2.4, FR-3, UX-DR10): `ImageField` er valgfritt, avviser feil
  * fil med en gang og gjør store bilder mindre før de velges. Bildet sendes med
- * `createReport`, og serveren sjekker og
- * renser det på nytt. Avvises det likevel (`invalid_image`), står meldingen ved
- * bildefeltet. Alle andre feil gir toasten, og skjemaet beholder alt, også bildet.
+ * `createReport`, og serveren sjekker og renser det på nytt. Avvises det
+ * likevel (`invalid_image`), står meldingen ved bildefeltet. Alle andre feil
+ * gir toasten, og skjemaet beholder alt, også bildet.
  *
  * Etter innsending går brukeren til detaljsiden med `router.replace`, så
  * lista ligger rett før den i historikken og «←» havner der. Feiler
@@ -483,14 +484,5 @@ export function ReportForm() {
         {pending ? "Sender …" : "Send inn"}
       </Button>
     </form>
-  );
-}
-
-function FieldError({ id, children }: { id: string; children: React.ReactNode }) {
-  return (
-    <p id={id} className="flex items-start gap-1.5 text-sm">
-      <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-destructive" />
-      {children}
-    </p>
   );
 }
