@@ -223,7 +223,7 @@ describe("listReports", () => {
     };
     await expect(listReports(NEWEST)).rejects.toThrow("PGRST000");
     expect(log).toHaveBeenCalledTimes(1);
-    expect(log).toHaveBeenCalledWith("PGRST000");
+    expect(log).toHaveBeenCalledWith("listReports", "PGRST000");
     expect(JSON.stringify(log.mock.calls)).not.toContain("Hemmelig");
   });
 
@@ -238,7 +238,7 @@ describe("listReports", () => {
       "Kunne ikke hente rapportene (ukjent).",
     );
     expect(log).toHaveBeenCalledTimes(1);
-    expect(log).toHaveBeenCalledWith("ukjent");
+    expect(log).toHaveBeenCalledWith("listReports", "ukjent");
   });
 });
 
@@ -315,7 +315,7 @@ describe("getReport", () => {
       "Kunne ikke hente rapporten (22P02).",
     );
     expect(log).toHaveBeenCalledTimes(1);
-    expect(log).toHaveBeenCalledWith("22P02");
+    expect(log).toHaveBeenCalledWith("getReport", "22P02");
     expect(JSON.stringify(log.mock.calls)).not.toContain("Hemmelig");
     expect(signReportImage).not.toHaveBeenCalled();
   });
@@ -329,6 +329,6 @@ describe("getReport", () => {
     await expect(getReport(ID)).rejects.toThrow(
       "Kunne ikke hente rapporten (ukjent).",
     );
-    expect(log).toHaveBeenCalledWith("ukjent");
+    expect(log).toHaveBeenCalledWith("getReport", "ukjent");
   });
 });
